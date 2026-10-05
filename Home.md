@@ -31,8 +31,9 @@ Website: [mistgate.app](https://mistgate.app) · Repository: [Mistgate/mistgate]
 - [WARP](WARP): How to send a profile's traffic out through Cloudflare WARP, how to get an account for a node, what fail-closed means, and how to read and fix the WARP link.
 - [Users and groups](Users-and-groups): How to create and manage users (limits, term, traffic, devices, access), what a group gives, and how to move people between groups.
 - [Subscriptions](Subscriptions): One link per person for every app: which format each app gets and how the panel decides, how servers are named, what the apps show, and the settings of the subscription.
+- [Client apps](Client-apps): Which app to recommend on each platform, what each one receives from the subscription, the one-tap add links and their fallbacks, and how to set the apps up in the admin and through MCP. kl!ck is the desktop app Mistgate recommends.
 - [User page](User-page): What a person sees when they open their link in a browser, how the page password works, and how the admin previews the page.
-- [DNS](DNS): What a DNS preset is, how split DNS works, which preset applies to a person, how each app receives it, and when a change reaches people.
+- [DNS](DNS): What a DNS preset is, how split DNS works, which preset applies to a person, DNS per server, how each app receives it, and when a change reaches people.
 - [Torrent protection](Torrent-protection): The per-node BitTorrent blocker, what it recognises, how it blocks on AmneziaWG and Hysteria2, what its events show and what it cannot catch.
 
 ### Operations
@@ -80,8 +81,9 @@ Website: [mistgate.app](https://mistgate.app) · Repository: [Mistgate/mistgate]
 - [WARP](WARP-%28RU%29): Как выпустить трафик профиля через Cloudflare WARP, как получить аккаунт для ноды, что значит «закрыто при сбое» и как читать и чинить связь WARP.
 - [Пользователи и группы](Пользователи-и-группы): Как создавать пользователей и управлять ими (лимиты, срок, трафик, устройства, доступ), что даёт группа и как переводить людей между группами.
 - [Подписки](Подписки): Одна ссылка на человека для всех приложений: какой формат получает каждое приложение и как панель это решает, как называются серверы, что показывают приложения и какие у подписки настройки.
+- [Приложения-клиенты](Приложения-клиенты): Какое приложение рекомендовать на какой платформе, что получает каждое из подписки, ссылки «добавить в одно касание» и что делать, если они не сработали, как настроить приложения в админке и через MCP. kl!ck — десктопное приложение, которое рекомендует Mistgate.
 - [Страница пользователя](Страница-пользователя): Что видит человек, когда открывает свою ссылку в браузере, как работает пароль страницы и как админ смотрит предпросмотр страницы.
-- [DNS](DNS-%28RU%29): Что такое DNS-пресет, как работает раздельный DNS (сплит), какой пресет действует у человека, как его получает каждое приложение и когда изменения доходят до людей.
+- [DNS](DNS-%28RU%29): Что такое DNS-пресет, как работает раздельный DNS (сплит), какой пресет действует у человека, DNS по серверам, как его получает каждое приложение и когда изменения доходят до людей.
 - [Защита от торрентов](Защита-от-торрентов): Блокировка BitTorrent на отдельной ноде — что она распознаёт, как блокирует на AmneziaWG и Hysteria2, что показывают её события и чего она поймать не может.
 
 ### Эксплуатация

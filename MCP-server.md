@@ -96,7 +96,7 @@ Read tools change nothing. Arguments are ids and plain words, never URLs: no too
 | `user_traffic` | Read only | Used and quota, the last 14 days, the split per node and protocol. |
 | `user_devices` | Read only | Devices with platform, model, last seen, online, and for AmneziaWG the profile and tunnel address. Never a key or a config. |
 | `subscription_preview` | Read only | Which format a client (a client id or a User-Agent) would get and which profiles and nodes the user's access gives. Not the subscription itself, and no link. |
-| `subscription_settings_get` | Read only | The subscription page every user sees: the apps per platform in display order (name, kind, download link, add-link template, description, recommended), the page options, the server-name template, and the subscription title, announcement, support link and refresh interval. No user's link. |
+| `subscription_settings_get` | Read only | The subscription page every user sees: the apps per platform in display order (name, kind, download link, add-link template, description, recommended), the page options (including `dns_choice`, the switch for DNS choice on the page), the server-name template, and the subscription title, announcement, support link and refresh interval. No user's link. |
 | `alerts_list` | Read only | Active alerts; with `include_history` also the closed ones (`window_s` up to 30 days). |
 | `events_search` | Read only | The event feed by node, user, `min_severity` (`info`, `warning`, `error`) or exact `code`; paged with `before_id`. |
 | `checks_results` | Read only | The client-eye checks: nodes by profiles, the last result, the failure streak and 24 hours of history. |
@@ -184,6 +184,31 @@ Such a plan appears in **Integrations → Waiting for you**, with a badge in the
 For `node_install`, the approval card shows the SHA-256 host key fingerprint the panel read and its key type (the agent's copy of the plan has the fingerprint redacted, like any key-shaped value). The owner compares it with a trusted copy, ticks the confirmation and types the server's SSH password there; **Approve** stays disabled until both are done. The panel seals the password to that plan, and the agent's apply, which carries only the confirm token, installs with it and with exactly the confirmed host key, once. The password never passes through the agent, its transcript or the model provider. Password rotation has the same owner-approval boundary: the panel generates the new password and never returns it.
 
 A token can never confirm its own plan. Undecided plans expire 10 minutes after they were made. **Recent decisions** keeps the history with the outcome: done, error, expired, cancelled (the token was revoked) and so on. The agent should not poll more often than once every 30 seconds.
+
+### Example: add kl!ck for Windows and macOS
+
+[kl!ck](Client-apps#klck) is the desktop app Mistgate recommends. To put it on the user page for Windows and macOS, an agent with the Operator profile does this. The plan remembers the state of the whole settings, so make each plan after the previous one is applied.
+
+1. `subscription_settings_get`: read the current apps, so you know what is already there and which Happ entries are recommended.
+2. `subscription_app_upsert_plan` for Windows:
+
+   ```json
+   {
+     "platform": "windows",
+     "name": "kl!ck",
+     "kind": "happ",
+     "download_url": "https://github.com/vbu00/klick/releases/latest",
+     "add_link_template": "klick://add?url={url_enc}&name={name_enc}",
+     "recommended": true,
+     "reason": "kl!ck is the recommended desktop app"
+   }
+   ```
+
+   The plan has `needs_approval` and the danger `user_page`. Show it, ask the owner to approve it in **Integrations → Waiting for you**, then call `subscription_app_upsert_apply` with the `confirm_token`.
+3. The same for macOS: the same arguments with `"platform": "macos"`.
+4. So that kl!ck leads, take the badge off Happ on both platforms, one plan each: `{"platform": "windows", "name": "Happ", "recommended": false, "reason": "kl!ck leads on the desktop"}`, then the same with `"macos"`. Only the fields that change are given for an app that already exists.
+
+`kind: "happ"` means "by the subscription link", whatever app opens it. The download link is the release page, because the file names carry the version and the Windows and macOS builds are released separately. The one-tap link works only in kl!ck builds newer than 0.4.0; older builds use **Copy link** on the page. A new app goes to the end of the list; the recommended app leads its platform wherever it stands. `subscription_settings_get` afterwards shows the result (link query strings read `[redacted]` for the agent).
 
 ## Untrusted data in results
 
