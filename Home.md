@@ -16,9 +16,10 @@ Website: [mistgate.app](https://mistgate.app) · Repository: [Mistgate/mistgate]
 
 - [Overview](Overview): What Mistgate is and is not, who it is for, and how its parts fit together.
 - [Requirements](Requirements): What the panel server, the node servers and the build machine need, and what the agent changes on a node.
-- [Install the panel](Install-the-panel): Build Mistgate, prepare the panel with mistgate setup, run it under systemd and sign in for the first time.
-- [Add a node](Add-a-node): Enroll a Linux server with the node agent, watch it come online, and remove it cleanly later.
-- [Install Mistgate with an AI agent](Install-Mistgate-with-an-AI-agent): Give a coding or MCP agent a short, safe path to install the panel, enroll new nodes, and rotate SSH passwords.
+- [Install the panel](Install-the-panel): Download or build Mistgate, prepare the panel with mistgate setup, run it under systemd and sign in for the first time.
+- [Add a node](Add-a-node): Choose between the SSH installation and the manual install, enroll a server with a one-time command, watch it come online, and remove it cleanly later.
+- [Install a node over SSH](Install-a-node-over-SSH): Let the panel install the node agent on a fresh server over SSH, follow, cancel and retry install jobs, and manage the saved SSH access.
+- [AI agent guide](AI-agent-guide): Three ready prompts; install the panel with a shell-capable agent, add nodes and run the fleet through MCP, and contribute to the code with a coding agent.
 - [First users](First-users): The shortest path from a panel with one connected node to a person with a working connection.
 
 ### Guide
@@ -32,18 +33,20 @@ Website: [mistgate.app](https://mistgate.app) · Repository: [Mistgate/mistgate]
 - [Subscriptions](Subscriptions): One link per person for every app: which format each app gets and how the panel decides, how servers are named, what the apps show, and the settings of the subscription.
 - [User page](User-page): What a person sees when they open their link in a browser, how the page password works, and how the admin previews the page.
 - [DNS](DNS): What a DNS preset is, how split DNS works, which preset applies to a person, how each app receives it, and when a change reaches people.
+- [Torrent protection](Torrent-protection): The per-node BitTorrent blocker, what it recognises, how it blocks on AmneziaWG and Hysteria2, what its events show and what it cannot catch.
 
 ### Operations
 
 - [Health](Health): How the panel checks every profile as a real client, what the node doctor looks at and can fix, and how alerts open, close and stay quiet.
-- [Updates](Updates): How node agents update themselves from bundles you sign, how to update or schedule each node, and how the panel installs GitHub releases.
+- [Updates](Updates): How node agents update themselves from signed bundles, how to update a node now or on a schedule, what protects an update, and how the panel updates itself.
+- [Releases and signing](Releases-and-signing): For maintainers and for anyone who builds Mistgate with a key of their own; the release key, reproducible builds, signing and publishing a release, a bundle of your own, and rotating the key.
 - [Encrypted panel backups](Encrypted-panel-backups): Configure Cloudflare R2 backups, keep the recovery identity offline, and restore a panel into a fresh data directory.
 - [Security](Security): Who can do what in the admin, how sign-in, step-up and sessions work, how the panel hides behind a decoy site, what the data directory holds and how to get back in.
 - [Troubleshooting](Troubleshooting): Common problems by symptom, how each one shows in the panel, and what to do about it.
 
 ### Roadmap
 
-- [M2: SSH installation and recovery](M2-SSH-installation-and-recovery): M2 status and design for node installation over SSH, saved access, cancellation, and encrypted panel backups.
+- [Status and roadmap](Status-and-roadmap): What Mistgate does in the current release, what is being tested now, what comes next, and the known limits.
 
 ### Reference
 
@@ -62,9 +65,10 @@ Website: [mistgate.app](https://mistgate.app) · Repository: [Mistgate/mistgate]
 
 - [Обзор](Обзор): Что такое Mistgate и чем он не является, для кого он и как связаны его части.
 - [Требования](Требования): Что нужно серверу панели, серверам нод и машине для сборки, и что агент меняет на ноде.
-- [Установка панели](Установка-панели): Как собрать Mistgate, подготовить панель командой mistgate setup, запустить её под systemd и войти в первый раз.
-- [Добавление ноды](Добавление-ноды): Как подключить Linux-сервер с агентом ноды, дождаться, пока он выйдет на связь, и потом аккуратно его убрать.
-- [Установка Mistgate с AI-агентом](Установка-Mistgate-с-AI-агентом): Короткий и безопасный путь для coding- и MCP-агентов: установить панель, подключить ноду и сменить SSH-пароль.
+- [Установка панели](Установка-панели): Как скачать или собрать Mistgate, подготовить панель командой mistgate setup, запустить её под systemd и войти в первый раз.
+- [Добавление ноды](Добавление-ноды): Как выбрать между установкой по SSH и ручной установкой, подключить сервер одноразовой командой, дождаться, пока он выйдет на связь, и потом аккуратно его убрать.
+- [Установка ноды по SSH](Установка-ноды-по-SSH): Как панель сама ставит агента ноды на новый сервер по SSH, как следить за заданиями установки, отменять и повторять их и как устроен сохранённый SSH-доступ.
+- [Инструкция для AI-агента](Инструкция-для-AI-агента): Три готовых промпта; установить панель с агентом, который умеет выполнять команды, подключать ноды и вести флот через MCP и дорабатывать код с coding-агентом.
 - [Первые пользователи](Первые-пользователи): Самый короткий путь от панели с одной подключённой нодой до человека с рабочим подключением.
 
 ### Руководство
@@ -78,18 +82,20 @@ Website: [mistgate.app](https://mistgate.app) · Repository: [Mistgate/mistgate]
 - [Подписки](Подписки): Одна ссылка на человека для всех приложений: какой формат получает каждое приложение и как панель это решает, как называются серверы, что показывают приложения и какие у подписки настройки.
 - [Страница пользователя](Страница-пользователя): Что видит человек, когда открывает свою ссылку в браузере, как работает пароль страницы и как админ смотрит предпросмотр страницы.
 - [DNS](DNS-%28RU%29): Что такое DNS-пресет, как работает раздельный DNS (сплит), какой пресет действует у человека, как его получает каждое приложение и когда изменения доходят до людей.
+- [Защита от торрентов](Защита-от-торрентов): Блокировка BitTorrent на отдельной ноде — что она распознаёт, как блокирует на AmneziaWG и Hysteria2, что показывают её события и чего она поймать не может.
 
 ### Эксплуатация
 
 - [Здоровье](Здоровье): Как панель проверяет каждый профиль как настоящий клиент, что смотрит и что умеет исправлять доктор ноды и как алерты открываются, закрываются и глушатся.
-- [Обновления](Обновления): Как агенты нод обновляются из подписанных пакетов, как обновить или запланировать обновление каждой ноды и как панель устанавливает GitHub-релизы.
+- [Обновления](Обновления): Как агенты нод обновляются из подписанных пакетов, как обновить ноду сейчас или по расписанию, что страхует обновление и как обновляется сама панель.
+- [Релизы и подпись](Релизы-и-подпись): Для мейнтейнеров и для тех, кто собирает Mistgate со своим ключом; ключ релиза, воспроизводимая сборка, подпись и публикация релиза, свой пакет и смена ключа.
 - [Зашифрованные резервные копии панели](Зашифрованные-резервные-копии-панели): Настройка бэкапов в Cloudflare R2, хранение ключа восстановления офлайн и восстановление панели в чистый каталог данных.
 - [Безопасность](Безопасность): Кто что может в админке, как устроены вход, повторное подтверждение и сессии, как панель прячется за сайтом-ширмой, что лежит в каталоге данных и как вернуть доступ.
 - [Решение проблем](Решение-проблем): Частые проблемы по симптомам, как каждая из них выглядит в панели и что с ней делать.
 
 ### План развития
 
-- [M2: установка по SSH и восстановление](M2-установка-по-SSH-и-восстановление): Статус M2 и устройство установки нод по SSH, хранения доступа, отмены заданий и зашифрованных бэкапов панели.
+- [Статус и план развития](Статус-и-план-развития): Что Mistgate умеет в текущем релизе, что сейчас проходит проверку, что дальше и какие есть известные ограничения.
 
 ### Справочник
 

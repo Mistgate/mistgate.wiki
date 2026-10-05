@@ -11,7 +11,8 @@
 - [Requirements](Requirements)
 - [Install the panel](Install-the-panel)
 - [Add a node](Add-a-node)
-- [Install Mistgate with an AI agent](Install-Mistgate-with-an-AI-agent)
+- [Install a node over SSH](Install-a-node-over-SSH)
+- [AI agent guide](AI-agent-guide)
 - [First users](First-users)
 
 **Guide**
@@ -25,18 +26,20 @@
 - [Subscriptions](Subscriptions)
 - [User page](User-page)
 - [DNS](DNS)
+- [Torrent protection](Torrent-protection)
 
 **Operations**
 
 - [Health](Health)
 - [Updates](Updates)
+- [Releases and signing](Releases-and-signing)
 - [Encrypted panel backups](Encrypted-panel-backups)
 - [Security](Security)
 - [Troubleshooting](Troubleshooting)
 
 **Roadmap**
 
-- [M2: SSH installation and recovery](M2-SSH-installation-and-recovery)
+- [Status and roadmap](Status-and-roadmap)
 
 **Reference**
 
@@ -60,7 +63,8 @@
 - [Требования](Требования)
 - [Установка панели](Установка-панели)
 - [Добавление ноды](Добавление-ноды)
-- [Установка Mistgate с AI-агентом](Установка-Mistgate-с-AI-агентом)
+- [Установка ноды по SSH](Установка-ноды-по-SSH)
+- [Инструкция для AI-агента](Инструкция-для-AI-агента)
 - [Первые пользователи](Первые-пользователи)
 
 **Руководство**
@@ -74,18 +78,20 @@
 - [Подписки](Подписки)
 - [Страница пользователя](Страница-пользователя)
 - [DNS](DNS-%28RU%29)
+- [Защита от торрентов](Защита-от-торрентов)
 
 **Эксплуатация**
 
 - [Здоровье](Здоровье)
 - [Обновления](Обновления)
+- [Релизы и подпись](Релизы-и-подпись)
 - [Зашифрованные резервные копии панели](Зашифрованные-резервные-копии-панели)
 - [Безопасность](Безопасность)
 - [Решение проблем](Решение-проблем)
 
 **План развития**
 
-- [M2: установка по SSH и восстановление](M2-установка-по-SSH-и-восстановление)
+- [Статус и план развития](Статус-и-план-развития)
 
 **Справочник**
 

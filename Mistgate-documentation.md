@@ -9,16 +9,17 @@ Mistgate is a self-hosted panel for your own VPN fleet: one binary for the panel
 | Getting started | The concepts, what you need, and the path from an empty server to the first user with a working subscription. |
 | Guide | Day-to-day work in the admin: nodes, profiles, protocols, WARP, users, subscriptions, the user page, DNS. |
 | Operations | Keeping the fleet healthy, updated and safe, and what to do when something breaks. |
-| Roadmap | Planned milestones and their acceptance criteria. |
+| Roadmap | What is done, what is being tested, what comes next, and the known limits. |
 | Reference | Exact commands, flags, environment variables, the API, the MCP server and how the parts fit together. |
 
 ## Reading order for a new admin
 
 1. [Overview](Overview) and [Requirements](Requirements): what a panel, a node and a profile are, and what servers you need.
-2. [Install the panel](Install-the-panel), then [Add a node](Add-a-node) manually or with the [AI agent guide](Install-Mistgate-with-an-AI-agent).
-3. [First users](First-users): a profile on the node, a group, a user, a subscription link.
-4. [Health](Health), [Security](Security) and [encrypted backups](Encrypted-panel-backups) before you give links to other people.
-5. The Guide pages as you need them; the Reference when you script or automate.
+2. [Install the panel](Install-the-panel) from the official release, by hand or with the install prompt of the [AI agent guide](AI-agent-guide).
+3. [Install a node over SSH](Install-a-node-over-SSH), or [add a node](Add-a-node) with a command you run yourself.
+4. [First users](First-users): a profile on the node, a group, a user, a subscription link.
+5. [Health](Health), [Security](Security) and [encrypted backups](Encrypted-panel-backups) before you give links to other people.
+6. The Guide pages as you need them; the Reference when you script or automate.
 
 ## All pages
 
@@ -27,8 +28,9 @@ Mistgate is a self-hosted panel for your own VPN fleet: one binary for the panel
 - [Overview](Overview): what Mistgate is and its concepts: panel, node, profile, server on a node, user, group, device, subscription, user page.
 - [Requirements](Requirements): what the panel and the nodes need, and what you need to build from source.
 - [Install the panel](Install-the-panel): from a fresh Linux server to the owner account in the admin.
-- [Add a node](Add-a-node): enroll a server with the agent and see it come online.
-- [AI agent guide](Install-Mistgate-with-an-AI-agent): install nodes and rotate SSH passwords through the owner-approved MCP tools.
+- [Add a node](Add-a-node): the two ways to add a node, the manual install command, and removing a node.
+- [Install a node over SSH](Install-a-node-over-SSH): the panel installs the agent itself; install jobs and the saved SSH access.
+- [AI agent guide](AI-agent-guide): ready prompts to install the panel, run the fleet through MCP and contribute to the code.
 - [First users](First-users): put a profile on a node, give it to a group, create a user and send the link.
 
 ### Guide
@@ -42,18 +44,20 @@ Mistgate is a self-hosted panel for your own VPN fleet: one binary for the panel
 - [Subscriptions](Subscriptions): one link per person and which format each app gets.
 - [User page](User-page): the person's own page with instructions, a QR code and traffic.
 - [DNS](DNS): DNS presets for users and groups, and the DNS of the nodes.
+- [Torrent protection](Torrent-protection): the per-node BitTorrent blocker, what it catches and what its events show.
 
 ### Operations
 
 - [Health](Health): client-eye checks, the node doctor and alerts.
-- [Updates](Updates): node self-update, release keys, rollouts, and updating the panel.
+- [Updates](Updates): node self-update, updating a node now or on a schedule, rollbacks, and updating the panel.
+- [Releases and signing](Releases-and-signing): the release key, reproducible builds, signing and publishing, a bundle of your own.
 - [Encrypted backups](Encrypted-panel-backups): configure R2, protect the offline recovery identity and restore a panel.
 - [Security](Security): admin sign-in, roles, step-up, sessions, audit, the decoy site and the hidden admin, the data directory and backups, recovering access.
 - [Troubleshooting](Troubleshooting): common problems and how to find their cause.
 
 ### Roadmap
 
-- [M2: SSH provisioning and recovery](M2-SSH-installation-and-recovery): SSH installation, encrypted access, password rotation, cancellation and encrypted backup/restore.
+- [Status and roadmap](Status-and-roadmap): what the current release does, what comes next, and the known limits.
 
 ### Reference
 
