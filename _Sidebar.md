@@ -33,6 +33,7 @@
 
 - [Health](Health)
 - [Telegram alerts](Telegram-alerts)
+- [Panel watcher](Panel-watcher)
 - [Updates](Updates)
 - [Releases and signing](Releases-and-signing)
 - [Encrypted panel backups](Encrypted-panel-backups)
@@ -87,6 +88,7 @@
 
 - [Здоровье](Здоровье)
 - [Алерты в Telegram](Алерты-в-Telegram)
+- [Наблюдатель панели](Наблюдатель-панели)
 - [Обновления](Обновления)
 - [Релизы и подпись](Релизы-и-подпись)
 - [Зашифрованные резервные копии панели](Зашифрованные-резервные-копии-панели)

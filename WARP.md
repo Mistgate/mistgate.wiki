@@ -7,6 +7,7 @@ By default a profile's traffic leaves a node from the node's own address. With W
 - **The exit is a profile setting.** **Exit** (in **Advanced** for Hysteria2, in **Basics** for AmneziaWG) is **Direct** or **WARP**.
 - **The account belongs to a node.** It is set up on the WARP card of the node: node → **Settings**, the first card. The WARP chip in the node's header leads there too.
 - **A profile with the WARP exit needs an account on every node it runs on.** The editor lists the nodes of the profile that have no working WARP, each a link to its WARP card.
+- **MCP tools.** `warp_status` reads the account and the node's last probes. With an Admin token, `warp_restart_plan` / `_apply` restart the tunnel; `warp_reregister_plan` / `_apply` replace the account after the owner approves the plan and sees the terms link.
 
 To offer people both exits, make a twin of the profile with the other exit ("WARP copy"): see [Profiles](Profiles).
 
@@ -89,8 +90,8 @@ After the last step it rests for 10 minutes, still trying the next address after
 
 | Button | When | What it does |
 |:--|:--|:--|
-| **Restart WARP** | The tunnel is down | Pauses and resumes in one step: the node tears the tunnel down and brings it up again with the ladder from the start. If the node did not confirm the pause in time, the resume goes out anyway: "WARP is on again, but the node did not confirm the pause: look again in a minute". |
-| **Register again** | Cloudflare no longer knows the account (revoked) | Registers a new account and puts it in the old one's place in one step; the old device is deleted at Cloudflare. Same terms window as **Enable WARP**. |
+| **Restart WARP** | The account is on and not revoked; the main button when the tunnel is down | Pauses and resumes in one step: the node tears the tunnel down and brings it up again with the ladder from the start. If the node did not confirm the pause in time, the resume goes out anyway: "WARP is on again, but the node did not confirm the pause: look again in a minute". |
+| **Register again** | Always; the main button when Cloudflare no longer knows the account (revoked) | Registers a new account and puts it in the old one's place in one step; the old device is deleted at Cloudflare. Same terms window as **Enable WARP**. Use it, not **Delete account** followed by a new registration, to get a fresh device for a slow or flaky exit: the node keeps its WARP until the new account arrives, so nothing stops and no alert opens. |
 | **Read from Cloudflare again** | The account has an access token | Re-reads the endpoint, addresses and client id from Cloudflare. Creates nothing. |
 | **Pause** / **Resume** | Always | Pause tears the tunnel down. The window names the profiles that stop and how many connections go through them now. A paused account is resumed, not restarted. |
 | **Delete account** | Always | Type the node name to confirm; needs a step-up. The node loses WARP; WARP-exit profiles stop. The device is deleted at Cloudflare too when a token is stored. You can register or import another account afterwards. |

@@ -39,7 +39,8 @@ Website: [mistgate.app](https://mistgate.app) · Repository: [Mistgate/mistgate]
 ### Operations
 
 - [Health](Health): How the panel checks every profile as a real client, what the node doctor looks at and can fix, and how alerts open, close and stay quiet.
-- [Telegram alerts](Telegram-alerts): Send the panel's alerts to Telegram. Set up the bot with BotFather, link your chat, what is sent and to whom, and how the mirror Worker can use the same bot.
+- [Telegram alerts](Telegram-alerts): Send the panel's alerts to Telegram. Set up the bot with BotFather, link your chat, what is sent and to whom, and use the panel watcher for outage alerts.
+- [Panel watcher](Panel-watcher): Use a Cloudflare Worker to check the panel once a minute and send Telegram alerts when it stops answering and recovers.
 - [Updates](Updates): How node agents update themselves from signed bundles, how to update a node now or on a schedule, what protects an update, and how the panel updates itself.
 - [Releases and signing](Releases-and-signing): For maintainers and for anyone who builds Mistgate with a key of their own; the release key, reproducible builds, signing and publishing a release, a bundle of your own, and rotating the key.
 - [Encrypted panel backups](Encrypted-panel-backups): Configure Cloudflare R2 backups, keep the recovery identity offline, and restore a panel into a fresh data directory.
@@ -90,7 +91,8 @@ Website: [mistgate.app](https://mistgate.app) · Repository: [Mistgate/mistgate]
 ### Эксплуатация
 
 - [Здоровье](Здоровье): Как панель проверяет каждый профиль как настоящий клиент, что смотрит и что умеет исправлять доктор ноды и как алерты открываются, закрываются и глушатся.
-- [Алерты в Telegram](Алерты-в-Telegram): Как отправлять алерты панели в Telegram. Бот через BotFather, привязка чата, что и кому приходит, и как воркер зеркала может использовать того же бота.
+- [Алерты в Telegram](Алерты-в-Telegram): Как отправлять алерты панели в Telegram. Бот через BotFather, привязка чата, что и кому приходит, и наблюдатель панели для уведомлений о сбое.
+- [Наблюдатель панели](Наблюдатель-панели): Настройте Cloudflare Worker, который проверяет панель раз в минуту и присылает уведомления о сбое и восстановлении в Telegram.
 - [Обновления](Обновления): Как агенты нод обновляются из подписанных пакетов, как обновить ноду сейчас или по расписанию, что страхует обновление и как обновляется сама панель.
 - [Релизы и подпись](Релизы-и-подпись): Для мейнтейнеров и для тех, кто собирает Mistgate со своим ключом; ключ релиза, воспроизводимая сборка, подпись и публикация релиза, свой пакет и смена ключа.
 - [Зашифрованные резервные копии панели](Зашифрованные-резервные-копии-панели): Настройка бэкапов в Cloudflare R2, хранение ключа восстановления офлайн и восстановление панели в чистый каталог данных.
