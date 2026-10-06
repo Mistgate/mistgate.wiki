@@ -237,7 +237,7 @@ Depending on what the alert says, its card offers:
 - Muting is written to the audit log.
 
 > [!NOTE]
-> The panel sends no notifications yet. A Telegram bot for the fleet is **Planned**. Today alerts are seen in the admin (the header badge, the Overview, the Health page) and through the [API](Admin-API) and [MCP](MCP-server).
+> Alerts are seen in the admin (the header badge, the Overview, the Health page) and through the [API](Admin-API) and [MCP](MCP-server). The panel can also send them to Telegram when they open and when they resolve: see [Telegram alerts](Telegram-alerts). A muted alert stays quiet there too.
 
 ### Events on the node page
 

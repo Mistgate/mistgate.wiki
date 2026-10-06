@@ -32,6 +32,7 @@
 **Operations**
 
 - [Health](Health)
+- [Telegram alerts](Telegram-alerts)
 - [Updates](Updates)
 - [Releases and signing](Releases-and-signing)
 - [Encrypted panel backups](Encrypted-panel-backups)
@@ -85,6 +86,7 @@
 **Эксплуатация**
 
 - [Здоровье](Здоровье)
+- [Алерты в Telegram](Алерты-в-Telegram)
 - [Обновления](Обновления)
 - [Релизы и подпись](Релизы-и-подпись)
 - [Зашифрованные резервные копии панели](Зашифрованные-резервные-копии-панели)
