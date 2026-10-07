@@ -128,6 +128,8 @@ Everything the panel knows is in its data directory, `/var/lib/mistgate` by defa
 | `dist/` | The node-agent release bundle (see [Updates](Updates)). |
 | `release.pub` | The installation's release public key: the first build with a release key stores it, and node bundles are checked against it. A panel binary with another compiled-in key trusts nothing until `mistgate release trust-key`. |
 
+The node agent does not send VPN client IP addresses in session reports, and the panel does not store them in its live session view.
+
 The stored secrets include profile secrets and device keys, the authenticator secrets, the Turnstile secret key, WARP keys, saved SSH passwords and the R2 secret access key of the backups. The users' page passwords are not stored: they are derived from the master key. A new master key therefore changes every page password and makes every stored secret unreadable. Losing the data directory means enrolling every node again (the nodes trust the panel's CA) and giving users new links.
 
 > [!WARNING]
