@@ -53,6 +53,7 @@
 - [MCP server](MCP-server)
 - [Architecture](Architecture)
 - [FAQ](FAQ)
+- [Comparison with other panels](Comparison-with-other-panels)
 
 </details>
 
@@ -109,5 +110,6 @@
 - [MCP-сервер](MCP-сервер)
 - [Архитектура](Архитектура)
 - [Частые вопросы](Частые-вопросы)
+- [Сравнение с другими панелями](Сравнение-с-другими-панелями)
 
 </details>
