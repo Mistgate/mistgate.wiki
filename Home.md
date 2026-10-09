@@ -35,6 +35,7 @@ Website: [mistgate.app](https://mistgate.app) · Repository: [Mistgate/mistgate]
 - [User page](User-page): What a person sees when they open their link in a browser, how the page password works, and how the admin previews the page.
 - [DNS](DNS): What a DNS preset is, how split DNS works, which preset applies to a person, DNS per server, how each app receives it, and when a change reaches people.
 - [Torrent protection](Torrent-protection): The per-node BitTorrent blocker, what it recognises, how it blocks on AmneziaWG and Hysteria2, what its events show and what it cannot catch.
+- [Your own decoy site](Your-own-decoy-site): Why to replace the built-in decoy page with a small site of your own, what a good one looks like, how to install it with --decoy-dir, and a ready prompt that has an AI agent invent a unique site.
 
 ### Operations
 
@@ -87,6 +88,7 @@ Website: [mistgate.app](https://mistgate.app) · Repository: [Mistgate/mistgate]
 - [Страница пользователя](Страница-пользователя): Что видит человек, когда открывает свою ссылку в браузере, как работает пароль страницы и как админ смотрит предпросмотр страницы.
 - [DNS](DNS-%28RU%29): Что такое DNS-пресет, как работает раздельный DNS (сплит), какой пресет действует у человека, DNS по серверам, как его получает каждое приложение и когда изменения доходят до людей.
 - [Защита от торрентов](Защита-от-торрентов): Блокировка BitTorrent на отдельной ноде — что она распознаёт, как блокирует на AmneziaWG и Hysteria2, что показывают её события и чего она поймать не может.
+- [Свой сайт-ширма](Свой-сайт-ширма): Зачем заменить встроенную страницу-ширму своим небольшим сайтом, каким он должен быть, как подключить его через --decoy-dir и готовый промпт, по которому AI-агент придумает уникальный сайт.
 
 ### Эксплуатация
 

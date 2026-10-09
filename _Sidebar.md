@@ -28,6 +28,7 @@
 - [User page](User-page)
 - [DNS](DNS)
 - [Torrent protection](Torrent-protection)
+- [Your own decoy site](Your-own-decoy-site)
 
 **Operations**
 
@@ -83,6 +84,7 @@
 - [Страница пользователя](Страница-пользователя)
 - [DNS](DNS-%28RU%29)
 - [Защита от торрентов](Защита-от-торрентов)
+- [Свой сайт-ширма](Свой-сайт-ширма)
 
 **Эксплуатация**
 
