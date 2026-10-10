@@ -54,6 +54,7 @@
 - [Architecture](Architecture)
 - [FAQ](FAQ)
 - [Comparison with other panels](Comparison-with-other-panels)
+- [Benchmarks](Benchmarks)
 
 </details>
 
@@ -111,5 +112,6 @@
 - [Архитектура](Архитектура)
 - [Частые вопросы](Частые-вопросы)
 - [Сравнение с другими панелями](Сравнение-с-другими-панелями)
+- [Бенчмарки](Бенчмарки)
 
 </details>
