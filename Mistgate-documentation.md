@@ -15,7 +15,7 @@ Mistgate is a self-hosted panel for your own VPN fleet: one binary for the panel
 ## Reading order for a new admin
 
 1. [Overview](Overview) and [Requirements](Requirements): what a panel, a node and a profile are, and what servers you need.
-2. [Install the panel](Install-the-panel) from the official release, by hand or with the install prompt of the [AI agent guide](AI-agent-guide).
+2. [Install the panel](Install-the-panel) from the official release, by hand or with the install prompt of the [AI agent guide](AI-agent-guide). Or, as a preview, [on Cloudflare Workers](Install-the-Cloudflare-edition) with no server of your own.
 3. [Install a node over SSH](Install-a-node-over-SSH), or [add a node](Add-a-node) with a command you run yourself.
 4. [First users](First-users): a profile on the node, a group, a user, a subscription link.
 5. [Health](Health), [Security](Security) and [encrypted backups](Encrypted-panel-backups) before you give links to other people.
@@ -28,6 +28,7 @@ Mistgate is a self-hosted panel for your own VPN fleet: one binary for the panel
 - [Overview](Overview): what Mistgate is and its concepts: panel, node, profile, server on a node, user, group, device, subscription, user page.
 - [Requirements](Requirements): what the panel and the nodes need, and what you need to build from source.
 - [Install the panel](Install-the-panel): from a fresh Linux server to the owner account in the admin.
+- [Install the Cloudflare edition](Install-the-Cloudflare-edition): the panel on Cloudflare Workers instead of a server, with `mistgate edge deploy` (a preview).
 - [Add a node](Add-a-node): the two ways to add a node, the manual install command, and removing a node.
 - [Install a node over SSH](Install-a-node-over-SSH): the panel installs the agent itself; install jobs and the saved SSH access.
 - [AI agent guide](AI-agent-guide): ready prompts to install the panel, run the fleet through MCP and contribute to the code.

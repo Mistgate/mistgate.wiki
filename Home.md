@@ -17,6 +17,7 @@ Website: [mistgate.app](https://mistgate.app) · Repository: [Mistgate/mistgate]
 - [Overview](Overview): What Mistgate is and is not, who it is for, and how its parts fit together.
 - [Requirements](Requirements): What the panel server, the node servers and the build machine need, and what the agent changes on a node.
 - [Install the panel](Install-the-panel): Download or build Mistgate, prepare the panel with mistgate setup, run it under systemd and sign in for the first time.
+- [Install the Cloudflare edition](Install-the-Cloudflare-edition): Run the panel on Cloudflare Workers instead of a server with mistgate edge deploy: what you need, the API token, the key file you must back up, the first sign-in and what is not available yet. A preview.
 - [Add a node](Add-a-node): Choose between the SSH installation and the manual install, enroll a server with a one-time command, watch it come online, and remove it cleanly later.
 - [Install a node over SSH](Install-a-node-over-SSH): Let the panel install the node agent on a fresh server over SSH, follow, cancel and retry install jobs, and manage the saved SSH access.
 - [AI agent guide](AI-agent-guide): Three ready prompts; install the panel with a shell-capable agent, add nodes and run the fleet through MCP, and contribute to the code with a coding agent.
@@ -74,6 +75,7 @@ Website: [mistgate.app](https://mistgate.app) · Repository: [Mistgate/mistgate]
 - [Обзор](Обзор): Что такое Mistgate и чем он не является, для кого он и как связаны его части.
 - [Требования](Требования): Что нужно серверу панели, серверам нод и машине для сборки, и что агент меняет на ноде.
 - [Установка панели](Установка-панели): Как скачать или собрать Mistgate, подготовить панель командой mistgate setup, запустить её под systemd и войти в первый раз.
+- [Установка Cloudflare-версии](Установка-Cloudflare-версии): Как запустить панель на Cloudflare Workers вместо сервера командой mistgate edge deploy: что нужно, API-токен, файл с ключами, который обязательно сохранить, первый вход и что пока недоступно. Предварительная версия.
 - [Добавление ноды](Добавление-ноды): Как выбрать между установкой по SSH и ручной установкой, подключить сервер одноразовой командой, дождаться, пока он выйдет на связь, и потом аккуратно его убрать.
 - [Установка ноды по SSH](Установка-ноды-по-SSH): Как панель сама ставит агента ноды на новый сервер по SSH, как следить за заданиями установки, отменять и повторять их и как устроен сохранённый SSH-доступ.
 - [Инструкция для AI-агента](Инструкция-для-AI-агента): Три готовых промпта; установить панель с агентом, который умеет выполнять команды, подключать ноды и вести флот через MCP и дорабатывать код с coding-агентом.
