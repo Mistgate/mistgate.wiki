@@ -38,6 +38,8 @@ Mistgate is a self-hosted panel for your own VPN fleet: one binary for the panel
 - [Nodes](Nodes): node settings, status and what the agent does on the host.
 - [Profiles](Profiles): what a profile is and how it becomes a server on a node.
 - [Hysteria2](Hysteria2): Hysteria2 profile settings, certificates and obfuscation.
+- [VLESS REALITY](VLESS-REALITY): VLESS profiles over TCP and XHTTP, when to choose them over Hysteria2, how to pick a REALITY target, ports and apps.
+- [VLESS and Hysteria2 on one node](VLESS-and-Hysteria2-on-one-node): who listens where, what happens to the Hysteria2 site and to Let's Encrypt when VLESS takes TCP 443, and how to try VLESS with a few people.
 - [AmneziaWG](AmneziaWG): AmneziaWG 2.0 and 3.1 profiles, userspace or the kernel module, devices and keys.
 - [WARP](WARP): sending a profile's traffic out through Cloudflare WARP.
 - [Users and groups](Users-and-groups): users, groups, devices, traffic limits and terms.
