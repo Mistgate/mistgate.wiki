@@ -27,7 +27,7 @@ Website: [mistgate.app](https://mistgate.app) · Repository: [Mistgate/mistgate]
 - [Nodes](Nodes): What the Nodes list and a node's page show, what each status means, and how to change, restart or retire a node.
 - [Profiles](Profiles): What a profile is, how the editor works, how a profile is put on nodes with its port and certificate, and which changes break existing users.
 - [Hysteria2](Hysteria2): Every Hysteria2 setting in the profile editor, how the node handles the traffic, and what the apps receive and need.
-- [VLESS REALITY](VLESS-REALITY): The VLESS profile with REALITY on TCP: when to choose it over Hysteria2, every setting, how to pick a REALITY target, ports, and what the apps receive and need.
+- [VLESS REALITY](VLESS-REALITY): The VLESS profile with REALITY on TCP: when to choose it over Hysteria2, every setting, the node's own site or another site as the REALITY target, ports, and what the apps receive and need.
 - [VLESS and Hysteria2 on one node](VLESS-and-Hysteria2-on-one-node): Where Hysteria2 and VLESS listen on a shared node, what happens when both want TCP 443, how Let's Encrypt renewal depends on it, and how to try VLESS with a few people first.
 - [AmneziaWG](AmneziaWG): AmneziaWG 3.1 and 2.0 profiles, their parameters and mimicry looks, the userspace and kernel backends of a node, and the per-device keys people import into AmneziaVPN.
 - [WARP](WARP): How to send a profile's traffic out through Cloudflare WARP, how to get an account for a node, what fail-closed means, and how to read and fix the WARP link.
