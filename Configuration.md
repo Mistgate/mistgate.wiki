@@ -144,7 +144,7 @@ The panel updater also writes next to the data directory and the binary: `<data-
 
 The database is migrated forward automatically whenever `serve`, `setup`, an `auth` command or `backup restore` opens it.
 
-> [!WARNING]
+> [!CAUTION]
 > losing `master.key` makes every encrypted secret unreadable, the panel CA's key and the saved SSH passwords of nodes included; losing the whole directory means enrolling every node again. Back it up as described in [Install the panel](Install-the-panel), step 9, and set up [encrypted backups](Encrypted-panel-backups).
 
 ## The node's state directory
