@@ -53,7 +53,7 @@ Website: [mistgate.app](https://mistgate.app) · Repository: [Mistgate/mistgate]
 
 ### Roadmap
 
-- [Status and roadmap](Status-and-roadmap): What Mistgate does in the current release, what is being tested now, what comes next, and the known limits.
+- [Status and roadmap](Status-and-roadmap): What Mistgate releases already do, what is being tested now, what comes next and what 1.0 needs, and the known limits of the current release.
 
 ### Reference
 
@@ -111,7 +111,7 @@ Website: [mistgate.app](https://mistgate.app) · Repository: [Mistgate/mistgate]
 
 ### План развития
 
-- [Статус и план развития](Статус-и-план-развития): Что Mistgate умеет в текущем релизе, что сейчас проходит проверку, что дальше и какие есть известные ограничения.
+- [Статус и план развития](Статус-и-план-развития): Что уже есть в релизах Mistgate, что проверяется сейчас, что будет дальше и что нужно для 1.0, а также известные ограничения текущего релиза.
 
 ### Справочник
 
