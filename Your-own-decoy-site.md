@@ -6,13 +6,38 @@ The public address of the panel shows a decoy site to everyone who is not the ad
 
 Without `--decoy-dir` the panel shows a built-in "Coming soon" page. Every installation ships the same page, so anyone who has seen it once can recognise it, and a prober can tell that the address belongs to a Mistgate panel. A site of your own, with its own text and look, makes the address look like an ordinary small site that nobody has a reason to look at twice.
 
-Nodes are a separate matter. Today a node serves one fixed built-in site (see [Masquerade](Hysteria2#masquerade) in the Hysteria2 page), the same on every installation. A custom node site is **Planned**: the panel will push the same bundle of files to the nodes. It is not available yet, and `--decoy-dir` only changes what the panel serves.
+## Nodes: three options
+
+Every node serves a decoy site to anyone who is not a client: the Hysteria2 masquerade (HTTP/3 and the TCP site) and the VLESS REALITY site in `self` mode. Choose which site each node shows, in the node's settings or for several nodes at once on the Nodes page (select the nodes, then set the decoy site):
+
+- **Built-in** keeps the fixed Mistgate page. Every installation ships the same page, so it is recognisable. Nodes that existed before the upgrade stay on it until you change them.
+- **Panel's site** copies the panel's `--decoy-dir` bundle to the node. Use it for one domain with subdomains: the subdomains are linked anyway (Certificate Transparency logs list them), and one company's site on its regional hosts looks natural. New nodes default to this option when the panel has a usable decoy directory.
+- **Own site** is a bundle you upload for that one node. Use it for nodes on separate domains or on bare IPs that must not be linkable to each other. Give every node its own subject and look, and never repeat those of a site already made for another node.
+
+### What a bundle may contain
+
+The same rules apply to an uploaded Own bundle and to the panel's `--decoy-dir` when it is copied to nodes:
+
+- **Size:** at most **2 MiB** of files in total. The limit applies to **both** Own bundles and the panel's `--decoy-dir`. An Own upload is also limited to 2 MiB as an archive. A decoy directory over 2 MiB still works for the panel itself, but it is not offered to nodes: the node settings say the panel's site is too large, and the node keeps serving what it had. At most 4096 files.
+- **Format of an upload:** ZIP, TAR or TAR.GZ. Zip a folder as you normally would: a single wrapping folder is removed when it holds `index.html`.
+- **`index.html`** must be at the top of the site. `404.html` is used for every unknown address; without a `robots.txt` the built-in one is served.
+- **Static files only.** Symbolic links, devices and other non-files are refused, as are paths with `..`, absolute paths and names with a backslash or a colon. Dot-files and macOS `__MACOSX` entries are left out, as the panel hides them too. The executable bit is ignored: files are only ever served as data.
+
+If a bundle is refused, the panel says why (no `index.html`, too large, an unsafe path, a link in the archive).
+
+### How a node gets its site
+
+The panel stores each bundle by its SHA-256 and sends a node only its own bundle, and only when the node does not already have it: an unchanged bundle is not sent again. The node checks the bundle again, saves it on disk and switches without restarting its listeners, so open connections and the Hysteria2 and VLESS ports are not interrupted. After a restart the node serves the saved site at once, before it reconnects to the panel. The node settings show the configured mode next to the mode and hash the node reports, and say why they differ: the node is offline, the change is on its way, an earlier push failed (the panel tries again every few minutes), or the panel's site is unavailable. A changed `--decoy-dir` reaches the connected nodes within about a minute.
+
+A node whose agent is too old (it predates this feature) keeps the built-in page, and the panel shows "agent too old": update the node, then choose its site. The edge edition does not store Own bundles, so Own is unavailable there. Every change is recorded in the audit log.
+
+An AI agent connected over [MCP](MCP-server) can set a node's site with `node_decoy_plan` and `node_decoy_apply`; the owner approves each change. The agent prompt in [AI agents](AI-agent-guide) tells it never to repeat the subject or look of the sites made for other nodes.
 
 ## What a good decoy looks like
 
 - **A few static pages**, three to five, on a plausible and boring topic that fits the domain name: a small local business or a hobby project. A home page, an "about" page, a page with services or prices, a contact page with an address and opening hours.
 - **Text written for this site.** Do not copy a template or text found elsewhere: a search engine can find copied text, and then the site stands out. No "lorem ipsum", no "under construction".
-- **Everything local and small.** No external scripts, fonts, CDNs, analytics, maps, embeds or social buttons. The whole site is well under 2 MB; a handful of pages with one style sheet is a few tens of kilobytes.
+- **Everything local and small.** No external scripts, fonts, CDNs, analytics, maps, embeds or social buttons. The whole site is well under 2 MiB; a handful of pages with one style sheet is a few tens of kilobytes.
 - **Nothing that needs a backend.** No forms, no logins, no contact form, no shop. Give an email address instead.
 - **Light images.** Small local SVG drawings or optimised files, each a few tens of kilobytes at most.
 - **A realistic `404.html`** in the same style as the site. The panel answers every unknown path with it, so a visitor who guesses a wrong address sees what a small site would show. Add a `429.html` the same way if you like.
