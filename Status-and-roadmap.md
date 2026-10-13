@@ -64,7 +64,7 @@ Everything below is in a release and in the docs. First what the current release
 
 ### Settings
 
-- The admin in English and Russian; sign-in with a passkey or a password with an authenticator code, optional Cloudflare Turnstile, an audit log. See [Security](Security).
+- The admin in English, Russian and Simplified Chinese; sign-in with a passkey or a password with an authenticator code, optional Cloudflare Turnstile, an audit log. See [Security](Security).
 - A [decoy site](Your-own-decoy-site) at the panel's address hides the admin from strangers.
 - [Encrypted backups](Encrypted-panel-backups) to Cloudflare R2 on a schedule, with retention, and an offline restore.
 

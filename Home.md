@@ -1,12 +1,14 @@
-# Mistgate documentation · Документация Mistgate
+# Mistgate documentation · Документация Mistgate · Mistgate 文档
 
 **Mistgate** is a self-hosted panel for your own VPN fleet: one binary for the panel, one for the node agent, Hysteria2 and AmneziaWG in one subscription.
 
 **Mistgate** — панель для собственного VPN-флота: один бинарь для панели, один для агента ноды, Hysteria2 и AmneziaWG в одной подписке.
 
-**English:** [Start page](Mistgate-documentation) · **Русский:** [Начальная страница](Документация-Mistgate)
+**Mistgate** 是用于自建 VPN 集群的自托管面板：面板和节点 Agent 各一个二进制文件，一份订阅同时提供 Hysteria2 和 AmneziaWG。
 
-Website: [mistgate.app](https://mistgate.app) · Repository: [Mistgate/mistgate](https://github.com/Mistgate/mistgate) · Сайт: [mistgate.app/ru/](https://mistgate.app/ru/)
+**English:** [Start page](Mistgate-documentation) · **Русский:** [Начальная страница](Документация-Mistgate) · **简体中文:** [起始页](Mistgate-文档)
+
+Website: [mistgate.app](https://mistgate.app) · Repository: [Mistgate/mistgate](https://github.com/Mistgate/mistgate) · Русский: [mistgate.app/ru/](https://mistgate.app/ru/) · 简体中文: [mistgate.app/zh/](https://mistgate.app/zh/)
 
 ## English
 
@@ -123,3 +125,61 @@ Website: [mistgate.app](https://mistgate.app) · Repository: [Mistgate/mistgate]
 - [Частые вопросы](Частые-вопросы): Короткие ответы на частые вопросы о Mistgate: Docker, память, приложения, размер флота, IPv6, Cloudflare, переезд, лицензия и куда сообщать о проблемах.
 - [Сравнение с другими панелями](Сравнение-с-другими-панелями): Чем Mistgate отличается от 3x-ui, Marzban, PasarGuard, Remnawave, Hiddify Manager и s-ui, в чём другие впереди и откуда данные; проверено 9 октября 2026 года.
 - [Бенчмарки](Бенчмарки): Память, процессор, диск, время старта и нагрузка на подписки у Mistgate, 3x-ui, Remnawave и PasarGuard на одном небольшом сервере, а также тест, где панель, ядро VPN и трафик Hysteria2 работают на одной машине. Методика, версии и ограничения.
+
+## 简体中文
+
+- [Mistgate 文档](Mistgate-文档): 文档包含哪些内容、在哪里查找，以及阅读顺序。
+
+### 入门
+
+- [概览](概览): Mistgate 是什么、不是什么、适合谁使用，以及各部分如何配合。
+- [系统要求](系统要求): 面板服务器、节点服务器和构建机器的要求，以及 Agent 对节点所做的更改。
+- [安装面板](安装面板): 下载或构建 Mistgate，使用 mistgate setup 准备面板，通过 systemd 运行，并首次登录。
+- [安装 Cloudflare 版](安装-Cloudflare-版): 使用 mistgate edge deploy 在 Cloudflare 上运行面板，无需服务器；介绍所需条件、API 令牌、必须备份的密钥文件、首次登录和当前不可用的功能。这是预览版。
+- [添加节点](添加节点): 选择 SSH 安装或手动安装，使用一次性命令注册服务器，查看节点上线情况，并在之后彻底移除节点。
+- [通过 SSH 安装节点](通过-SSH-安装节点): 让面板通过 SSH 在新服务器上安装节点 Agent，跟踪、取消和重试安装任务，并管理已保存的 SSH 凭据。
+- [AI 智能体指南](AI-智能体指南): 三段现成提示词：使用可运行 shell 命令的智能体安装面板，通过 MCP 添加节点并管理集群，以及使用编码智能体参与代码开发。
+- [首批用户](首批用户): 从已有一台已连接节点的面板开始，尽快让用户建立可用连接。
+
+### 使用指南
+
+- [节点](节点): 了解节点列表和节点页面中的信息、各状态的含义，以及如何更改、重启或退役节点。
+- [协议配置](协议配置): 了解协议配置的含义、编辑器的使用方法、如何设置协议配置在节点上的端口和证书，以及哪些更改会影响现有用户。
+- [Hysteria2](Hysteria2-%28ZH%29): 了解 Hysteria2 协议配置编辑器中的所有设置、节点如何处理流量，以及应用会收到和需要什么。
+- [VLESS REALITY](VLESS-REALITY-%28ZH%29): VLESS 协议配置：通过 TCP 和 XHTTP 使用 REALITY，或通过 XHTTP 和 WebSocket 使用 TLS，可直连或经 CDN 连接。了解何时选择它而不是 Hysteria2、各项设置、REALITY 目标、端口，以及应用会收到和需要什么。
+- [在同一节点上运行 VLESS 和 Hysteria2](在同一节点上运行-VLESS-和-Hysteria2): 了解 Hysteria2 和 VLESS 在同一节点上使用哪些端口、两者同时需要 TCP 443 时会发生什么、Let’s Encrypt 续期与端口的关系，以及如何先让少数用户试用 VLESS。
+- [AmneziaWG](AmneziaWG-%28ZH%29): 了解 AmneziaWG 3.1 和 2.0 协议配置、参数和伪装样式、节点的用户态与内核后端，以及用户导入 AmneziaVPN 的设备密钥。
+- [WARP](WARP-%28ZH%29): 了解如何让协议配置的流量经 Cloudflare WARP 出口、如何为节点获取账户、「停止转发（不回退直连）」的含义，以及如何查看和修复 WARP 连接。
+- [用户与分组](用户与分组): 如何创建和管理用户（配额、有效期、流量、设备和访问权限）、分组的作用，以及如何在分组间移动用户。
+- [订阅](订阅): 每位用户使用一个链接访问所有应用：每个应用会获取哪种格式、面板如何决定、服务器如何命名、应用会显示什么，以及订阅的各项设置。
+- [客户端应用](客户端应用): 各个平台适合推荐哪些应用、每个应用从订阅中获取什么内容、一键添加链接及其备用方式，以及如何在管理后台和通过 MCP 配置应用。Mistgate 推荐的桌面应用是 kl!ck。
+- [用户页面](用户页面): 用户在浏览器中打开订阅链接时会看到什么、页面密码如何工作，以及管理员如何预览页面。
+- [DNS](DNS-%28ZH%29): DNS 预设是什么、DNS 分流如何工作、用户适用哪个预设、每台服务器的 DNS 设置、各应用如何获取 DNS，以及更改何时会生效。
+- [BT 下载拦截](BT-下载拦截): 按节点启用的 BitTorrent 拦截功能、可识别的流量、它如何拦截 AmneziaWG 和 Hysteria2 流量、事件显示的内容，以及它无法拦截的情况。
+- [自有伪装站点](自有伪装站点): 为什么要用自有小型站点替换内置伪装页面、怎样的站点比较合适、如何通过 --decoy-dir 安装，以及可供 AI 智能体创建独特站点的现成提示词。
+
+### 运维
+
+- [运行状况](运行状况): 了解面板如何像真实客户端一样检查每个协议配置、节点诊断会检查和修复什么，以及告警如何打开、关闭和静默。
+- [Telegram 告警](Telegram-告警): 将面板告警发送到 Telegram。使用 BotFather 设置机器人、关联聊天，了解会发送哪些内容及接收对象，并使用面板监视器接收停机告警。
+- [面板监视器](面板监视器): 使用 Cloudflare Worker 每分钟检查一次面板，并在面板停止响应和恢复时发送 Telegram 告警。
+- [更新](更新): 了解节点 Agent 如何从已签名发布包自我更新，如何立即或定时更新节点、更新保护机制，以及面板如何自我更新。
+- [发布版本和签名](发布版本和签名): 面向维护者和使用自有密钥构建 Mistgate 的用户：发布密钥、可复现构建、发布版本的签名与发布、自有发布包以及密钥轮换。
+- [面板加密备份](面板加密备份): 配置 Cloudflare R2 备份，将恢复私钥（identity）保存在离线位置，并将面板恢复到新的数据目录。
+- [安全](安全): 了解管理后台的权限、登录、重新验证和会话机制，面板如何通过伪装站点隐藏管理后台，数据目录包含哪些内容，以及如何从面板服务器恢复访问权限。
+- [故障排查](故障排查): 按症状查找常见问题，了解它们在面板中的显示方式以及处理方法。
+
+### 路线图
+
+- [状态和路线图](状态和路线图): 了解 Mistgate 已发布版本的功能、当前测试内容、后续计划、1.0 发布条件，以及当前版本的已知限制。
+
+### 参考
+
+- [命令行](命令行): mistgate 和 mistgate-node 的所有命令及其标志、环境变量、默认值和示例。
+- [配置](配置): mistgate serve 和 mistgate setup 的所有标志、对应的环境变量和默认值、其他可配置命令、节点 Agent 的标志，以及数据目录布局。
+- [管理 API](管理-API): 管理后台使用的 Connect-RPC API、如何通过 curl 或生成的客户端调用、API 令牌及其权限级别，以及令牌可以和不可以执行的操作。
+- [MCP 服务器](MCP-服务器): 面向 AI 智能体的面板内置 MCP 服务器、客户端连接方式、全部工具、计划与执行流程，以及哪些变更需要等待所有者审批。
+- [架构](架构): Mistgate 的组件、面板与节点 Agent 如何通信、数据存放位置，以及各部分落入不当人员手中时能做什么、不能做什么。
+- [常见问题](常见问题): 关于 Mistgate 常见问题的简短回答：Docker、内存、应用、规模、IPv6、Cloudflare、迁移、许可证以及问题反馈渠道。
+- [与其他面板对比](与其他面板对比): Mistgate 与 3x-ui、Marzban、PasarGuard、Remnawave、Hiddify Manager 和 s-ui 的对比、其他项目领先之处，以及截至 2026-10-09 核对过的来源。
+- [基准测试](基准测试): 在同一台小型服务器上测试 Mistgate、3x-ui、Remnawave 和 PasarGuard 的内存、CPU、磁盘、启动时间和订阅负载，并在单服务器上测试 VPN 核心和 Hysteria2 流量。包含方法、版本和限制。
