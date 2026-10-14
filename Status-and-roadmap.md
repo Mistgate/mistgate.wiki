@@ -1,21 +1,21 @@
 *What Mistgate releases already do, what is being tested now, what comes next and what 1.0 needs, and the known limits of the current release.*
 
-Mistgate is in **beta**; the current release is `v0.1.39`. It runs in production, but the API, the stored settings and the node protocol may still change before 1.0. The rest of these docs describe only what the code does today; the plans are on this page. The plans have no dates: "Next" and "Later" give the order, not a schedule.
+Mistgate is in **beta**; the current release is `v0.1.40`. It runs in production, but the API, the stored settings and the node protocol may still change before 1.0. The rest of these docs describe only what the code does today; the plans are on this page. The plans have no dates: "Next" and "Later" give the order, not a schedule.
 
 ## Released
 
-*v0.1.0 – v0.1.39*
+*v0.1.0 – v0.1.40*
 
 Everything below is in a release and in the docs. First what the current release brought, then the rest by admin section.
 
 ### New in the current release
 
-`v0.1.39`
+`v0.1.40`
 
-- **Devices by device ID**: each app that reports an ID gets its own device, keys, online status and traffic; apps without one share one place. The limit has three modes, **Only count** / **Limit** / **Strict**, and existing panels start in **Only count**. You can block and unblock a device, and people remove and rename their own. See [Devices and the device limit](Users-and-groups#devices-and-the-device-limit).
-- **Speed per person and speed per device**: the per-person limit counts all of a person's devices on one node. See [Limits](Users-and-groups#limits).
-- **The Users list sorts by any column** and counts devices; the filter **Over device limit** shows who is over. See [The People tab](Users-and-groups#the-people-tab).
-- **What's new** on the Updates page: the release notes between your version and the available one. See [What's new](Updates#whats-new).
+- **Xray JSON and sing-box JSON** next to the link list and Mihomo YAML. Xray JSON goes out only by a rule you add, for example `v2rayng`; panels get the rule `sing-box` → sing-box JSON for the official sing-box apps. See [Xray JSON and sing-box JSON](Subscriptions#xray-json-and-sing-box-json).
+- **Subscription formats** on every profile card and in the editor: where a server drops out of a format, a mark gives the reason. See [Subscription formats of a profile](Profiles#subscription-formats-of-a-profile).
+- **`?format=`** at the end of a link picks the format for one request, to try an app before writing a rule. See [Who gets what](Subscriptions#who-gets-what).
+- **Happ 6** shows as Happ 6.0.0, and the admin's device line starts with the system.
 
 ### Profiles
 
@@ -40,7 +40,7 @@ Everything below is in a release and in the docs. First what the current release
 
 ### Subscriptions
 
-- One [subscription link](Subscriptions) per person: a link list for Happ and similar apps, Mihomo YAML for apps on the mihomo core.
+- One [subscription link](Subscriptions) per person: a link list for Happ and similar apps, Mihomo YAML for apps on the mihomo core, [Xray JSON and sing-box JSON](Subscriptions#xray-json-and-sing-box-json) for apps on those cores.
 - The [device limit for apps on the link](Subscriptions#device-limit-for-apps-on-the-link) in the modes **Only count**, **Limit** and **Strict**.
 - The [user page](User-page): per-platform instructions, QR codes, `vpn://` keys for AmneziaVPN, and the person's own devices, which they can [rename and remove](User-page#self-service-devices), with a button to copy the link.
 - [DNS presets](DNS) and a DNS choice per server on the user page.
@@ -74,7 +74,7 @@ Everything below is in a release and in the docs. First what the current release
 
 ## Now
 
-*v0.1.34 – v0.1.39*
+*v0.1.34 – v0.1.40*
 
 What the latest releases added is being tested in production; fixes and corrections to the docs come out of it.
 
@@ -85,6 +85,10 @@ REALITY since v0.1.34, the node's own site as the target since v0.1.35, TLS and 
 ### Devices by device ID in production
 
 Existing panels run in **Only count**, so you see who is over the limit before you switch to **Limit**. See [How to move from Only count to Limit](Subscriptions#how-to-move-from-only-count-to-limit).
+
+### Xray JSON and sing-box JSON in production
+
+No rule hands out Xray JSON by default: add one for the apps you want, or try an app first with `?format=xray-json` on its link. See [Who gets what](Subscriptions#who-gets-what).
 
 ### A decoy site on every node
 
@@ -110,10 +114,6 @@ Bring over what it does not have yet:
 - client-eye tunnel checks;
 - node and panel updates from the admin;
 - live node logs, an Own site decoy for a node, and WARP registration.
-
-### Xray JSON and sing-box subscriptions
-
-Ready configs for apps on the Xray and sing-box cores, next to the link list and Mihomo YAML. See [Subscriptions](Subscriptions#formats).
 
 ## Later
 
@@ -159,6 +159,7 @@ The API, API tokens and MCP tools without breaking changes within 1.x. See [API]
 - A device ID is what the app reports. Blocking refuses that ID; an app that reports another ID is a new device and takes a free place. To cut off a link that was passed on, issue a new link as well.
 - **Speed per person** is per node, so a person on two nodes at once can get up to twice the limit. Node agents before v0.1.39 hold each device to the smaller of the two limits.
 - In the Cloudflare edition the digest of what was sent to a node must fit one D1 row (2 MB), about 38,000 credentials per node. See [the limits of this edition](Install-the-Cloudflare-edition#not-available-in-this-edition-yet).
+- sing-box JSON has no XHTTP and cannot pin a self-signed Hysteria2 certificate; Gecko and AmneziaWG go out only in Mihomo YAML. A server a format cannot carry is left out of that format. See [What works where](Subscriptions#what-works-where).
 - Some defaults lean towards users in Russia (Yandex DNS for nodes in Russia, the doctor's control domains, split-DNS presets); all of them are settings.
 
 ---
