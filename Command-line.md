@@ -184,7 +184,7 @@ mistgate release build --version V [--built UNIX] [--key PUBLIC] [--source DIR] 
 | `--source` | `.` | The source checkout. |
 | `--out` | none | Directory for the binaries. |
 
-`NAME` is `mistgate-linux-amd64`, `mistgate-linux-arm64`, `mistgate-node-linux-amd64`, `mistgate-node-linux-arm64` or `mistgate-edge.tar.gz` (the Cloudflare edition: `panel.wasm`, the two Worker scripts bundled with the pinned esbuild, `web/dist` and `edge.json`, in a deterministic tarball; it needs `pnpm install --frozen-lockfile` in `edge/worker` besides the SPA). The build is reproducible: `CGO_ENABLED=0`, `-trimpath`, `-buildvcs=false`, the Go toolchain named in `go.mod` (downloaded when the local Go is another version), `GOAMD64=v1`/`GOARM64=v8.0` and the version, build time and key as the only `-ldflags` values. The panel binary embeds `web/dist`: build the SPA first (`cd web && pnpm install --frozen-lockfile && pnpm build`). The release workflow and `make build` call this command; it prints the SHA-256 of every binary.
+`NAME` is `mistgate-linux-amd64`, `mistgate-linux-arm64`, `mistgate-node-linux-amd64`, `mistgate-node-linux-arm64` or `mistgate-edge.tar.gz` (the Cloudflare edition: the five role wasm files, the six Worker scripts bundled with the pinned esbuild, `web/dist` and `edge.json`, in a deterministic tarball; it needs `pnpm install --frozen-lockfile` in `edge/worker` besides the SPA). The build is reproducible: `CGO_ENABLED=0`, `-trimpath`, `-buildvcs=false`, the Go toolchain named in `go.mod` (downloaded when the local Go is another version), `GOAMD64=v1`/`GOARM64=v8.0` and the version, build time and key as the only `-ldflags` values. The panel binary embeds `web/dist`: build the SPA first (`cd web && pnpm install --frozen-lockfile && pnpm build`). The release workflow and `make build` call this command; it prints the SHA-256 of every binary.
 
 ### mistgate release sign
 
@@ -223,10 +223,11 @@ Run on the panel server, as the panel's service user or root, after you rotated 
 
 ```text
 mistgate edge deploy --host HOST [--name NAME] [--d1-location LOC] [--bundle DIR | --version vX.Y.Z] [--resume] [--dry-run] [--insecure-skip-signature]
+mistgate edge deploy --host HOST [--name NAME] --rollback [--dry-run]
 mistgate edge setup-link --file FILE
 ```
 
-`edge deploy` creates the D1 database and the two Worker scripts of the Cloudflare edition, attaches `HOST` as a custom domain and prints the admin address and a one-time setup link. It reads the API token only from `CLOUDFLARE_API_TOKEN`, and writes the keys of the new panel to `mistgate-edge-<name>.json` in the current directory: back that file up. `--dry-run` only reads from Cloudflare and prints the plan; `--resume` continues a run that stopped. Run again without `--resume`, it updates the deployment. `edge setup-link` prints the stored setup link of a key file. Every flag, the token's permissions and the first sign-in are in [Install the Cloudflare edition](Install-the-Cloudflare-edition).
+`edge deploy` creates the D1 database and the six Worker scripts of the Cloudflare edition, attaches `HOST` as a custom domain and prints the admin address and a one-time setup link. It reads the API token only from `CLOUDFLARE_API_TOKEN`, and writes the keys of the new panel to `mistgate-edge-<name>.json` in the current directory: back that file up. `--dry-run` only reads from Cloudflare and prints the plan; `--resume` continues a run that stopped. Run again without `--resume`, it updates the deployment and uploads only the scripts that changed; `--rollback` puts every script back on the version it had before the last update. `edge setup-link` prints the stored setup link of a key file. Every flag, the token's permissions and the first sign-in are in [Install the Cloudflare edition](Install-the-Cloudflare-edition).
 
 ### mistgate version
 
