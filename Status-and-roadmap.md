@@ -1,20 +1,21 @@
 *What Mistgate releases already do, what is being tested now, what comes next and what 1.0 needs, and the known limits of the current release.*
 
-Mistgate is in **beta**; the current release is `v0.1.36`. It runs in production, but the API, the stored settings and the node protocol may still change before 1.0. The rest of these docs describe only what the code does today; the plans are on this page. The plans have no dates: "Next" and "Later" give the order, not a schedule.
+Mistgate is in **beta**; the current release is `v0.1.39`. It runs in production, but the API, the stored settings and the node protocol may still change before 1.0. The rest of these docs describe only what the code does today; the plans are on this page. The plans have no dates: "Next" and "Later" give the order, not a schedule.
 
 ## Released
 
-*v0.1.0 – v0.1.36*
+*v0.1.0 – v0.1.39*
 
 Everything below is in a release and in the docs. First what the current release brought, then the rest by admin section.
 
 ### New in the current release
 
-`v0.1.36`
+`v0.1.39`
 
-- **VLESS over TLS**, direct or behind a CDN: XHTTP and WebSocket over TLS next to REALITY. See [VLESS behind a CDN](VLESS-REALITY#vless-behind-a-cdn).
-- **A decoy site per node**: the built-in one, the panel's site or an archive of its own, for one node or several at once. See [Your own decoy site](Your-own-decoy-site#nodes-three-options).
-- **The Cloudflare edition in a release for the first time**, as a preview: the signed `mistgate-edge.tar.gz` bundle, installed with `mistgate edge deploy`, and SSH installation of nodes from the edition itself. It has not run on a real Cloudflare account yet. See [Install the Cloudflare edition](Install-the-Cloudflare-edition).
+- **Devices by device ID**: each app that reports an ID gets its own device, keys, online status and traffic; apps without one share one place. The limit has three modes, **Only count** / **Limit** / **Strict**, and existing panels start in **Only count**. You can block and unblock a device, and people remove and rename their own. See [Devices and the device limit](Users-and-groups#devices-and-the-device-limit).
+- **Speed per person and speed per device**: the per-person limit counts all of a person's devices on one node. See [Limits](Users-and-groups#limits).
+- **The Users list sorts by any column** and counts devices; the filter **Over device limit** shows who is over. See [The People tab](Users-and-groups#the-people-tab).
+- **What's new** on the Updates page: the release notes between your version and the available one. See [What's new](Updates#whats-new).
 
 ### Profiles
 
@@ -30,27 +31,30 @@ Everything below is in a release and in the docs. First what the current release
 - [WARP egress](WARP) that fails closed when the WARP link drops, and [torrent protection](Torrent-protection) on every node.
 - [Check ports](Nodes#ports): UDP delivery and a TCP connection to every port of the node from another node of the fleet.
 - [Measuring the network capacity](Nodes#measuring-the-network-capacity) of a node's link.
+- [A decoy site per node](Your-own-decoy-site#nodes-three-options): the built-in one, the panel's site or an archive of its own.
 
 ### Users
 
-- [Users and groups](Users-and-groups): traffic quotas with periods, terms, device limits.
-- The People tab and bulk actions on several users at once.
+- [Users and groups](Users-and-groups): traffic quotas with periods, terms, [devices by device ID](Users-and-groups#devices-and-the-device-limit) with a limit in three modes, speed per person and per device.
+- The People tab sorted by any column, with device counts, and bulk actions on several users at once.
 
 ### Subscriptions
 
 - One [subscription link](Subscriptions) per person: a link list for Happ and similar apps, Mihomo YAML for apps on the mihomo core.
-- The [user page](User-page): per-platform instructions, QR codes, the person's own devices, `vpn://` keys for AmneziaVPN.
+- The [device limit for apps on the link](Subscriptions#device-limit-for-apps-on-the-link) in the modes **Only count**, **Limit** and **Strict**.
+- The [user page](User-page): per-platform instructions, QR codes, `vpn://` keys for AmneziaVPN, and the person's own devices, which they can [rename and remove](User-page#self-service-devices), with a button to copy the link.
 - [DNS presets](DNS) and a DNS choice per server on the user page.
 
 ### Health
 
-- [Client-eye checks](Health#client-eye-checks): every 5 minutes the panel connects to the servers the way an app does.
-- The [node doctor](Health#node-doctor): host checks and safe fixes.
+- [Client-eye checks](Health#client-eye-checks): every 5 minutes the panel connects to the servers the way an app does, VLESS included (REALITY and TLS, directly or through the CDN).
+- The [node doctor](Health#node-doctor): host checks and safe fixes, among them [**Refresh the service**](Health#fixes), which rewrites the agent's systemd unit from the admin.
 - [Alerts](Health#alerts) in the admin and in Telegram.
 - The [panel watcher](Panel-watcher): a Cloudflare Worker checks the panel every minute and writes to Telegram when it does not answer.
 
 ### Updates
 
+- [What's new](Updates#whats-new): the release notes between your version and the available one, in the interface language.
 - [Signed node agent updates](Updates), one node at a time, now or on a schedule, with a health gate and automatic rollback.
 - Panel self-update from signed GitHub releases, with a rollback when the new panel does not stay up.
 - [A one-line panel install](Install-the-panel#one-line-install) that verifies the release signature.
@@ -64,19 +68,23 @@ Everything below is in a release and in the docs. First what the current release
 
 ### Settings
 
-- The admin in English, Russian and Simplified Chinese; sign-in with a passkey or a password with an authenticator code, optional Cloudflare Turnstile, an audit log. See [Security](Security).
+- The admin, the user page, the node install page, Telegram messages and these docs in English, Russian and Simplified Chinese; sign-in with a passkey or a password with an authenticator code, optional Cloudflare Turnstile, an audit log. See [Security](Security).
 - A [decoy site](Your-own-decoy-site) at the panel's address hides the admin from strangers.
 - [Encrypted backups](Encrypted-panel-backups) to Cloudflare R2 on a schedule, with retention, and an offline restore.
 
 ## Now
 
-*v0.1.34 – v0.1.36*
+*v0.1.34 – v0.1.39*
 
 What the latest releases added is being tested in production; fixes and corrections to the docs come out of it.
 
 ### VLESS in production
 
 REALITY since v0.1.34, the node's own site as the target since v0.1.35, TLS and a CDN since v0.1.36. VLESS has not been tried behind a real CDN yet: in the end-to-end test the node itself stands in for the CDN. See [VLESS behind a CDN](VLESS-REALITY#vless-behind-a-cdn).
+
+### Devices by device ID in production
+
+Existing panels run in **Only count**, so you see who is over the limit before you switch to **Limit**. See [How to move from Only count to Limit](Subscriptions#how-to-move-from-only-count-to-limit).
 
 ### A decoy site on every node
 
@@ -148,6 +156,9 @@ The API, API tokens and MCP tools without breaking changes within 1.x. See [API]
 - Backups go to Cloudflare R2 only, and a restore is the offline `mistgate backup restore` command into a new data directory.
 - The panel does not create a Cloudflare account, a bucket or a token: you supply a bucket-scoped token with read, write and delete access.
 - The Cloudflare edition is a preview: some features are not available in it yet (see [the list](Install-the-Cloudflare-edition#not-available-in-this-edition-yet)), and a fleet cannot be moved between it and a VPS panel.
+- A device ID is what the app reports. Blocking refuses that ID; an app that reports another ID is a new device and takes a free place. To cut off a link that was passed on, issue a new link as well.
+- **Speed per person** is per node, so a person on two nodes at once can get up to twice the limit. Node agents before v0.1.39 hold each device to the smaller of the two limits.
+- In the Cloudflare edition the digest of what was sent to a node must fit one D1 row (2 MB), about 38,000 credentials per node. See [the limits of this edition](Install-the-Cloudflare-edition#not-available-in-this-edition-yet).
 - Some defaults lean towards users in Russia (Yandex DNS for nodes in Russia, the doctor's control domains, split-DNS presets); all of them are settings.
 
 ---
