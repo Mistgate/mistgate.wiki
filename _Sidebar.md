@@ -36,6 +36,7 @@
 **Operations**
 
 - [Health](Health)
+- [Reachability](Reachability)
 - [Telegram alerts](Telegram-alerts)
 - [Panel watcher](Panel-watcher)
 - [Updates](Updates)
@@ -97,6 +98,7 @@
 **Эксплуатация**
 
 - [Здоровье](Здоровье)
+- [Доступность](Доступность)
 - [Алерты в Telegram](Алерты-в-Telegram)
 - [Наблюдатель панели](Наблюдатель-панели)
 - [Обновления](Обновления)
@@ -158,6 +160,7 @@
 **运维**
 
 - [运行状况](运行状况)
+- [可达性](可达性)
 - [Telegram 告警](Telegram-告警)
 - [面板监视器](面板监视器)
 - [更新](更新)

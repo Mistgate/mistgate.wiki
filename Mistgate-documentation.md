@@ -54,6 +54,7 @@ Mistgate is a self-hosted panel for your own VPN fleet: one binary for the panel
 ### Operations
 
 - [Health](Health): client-eye checks, the node doctor and alerts.
+- [Reachability](Reachability): whether the nodes open from inside a country: Globalping, the block lists, the TSPU probe, each node's week and the alert.
 - [Telegram alerts](Telegram-alerts): the bot, linking your chat, what is sent and to whom, and the panel watcher.
 - [Panel watcher](Panel-watcher): Cloudflare checks the panel once a minute and reports outages in Telegram.
 - [Updates](Updates): node self-update, updating a node now or on a schedule, rollbacks, and updating the panel.

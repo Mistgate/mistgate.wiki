@@ -45,6 +45,7 @@ Website: [mistgate.app](https://mistgate.app) · Repository: [Mistgate/mistgate]
 ### Operations
 
 - [Health](Health): How the panel checks every profile as a real client, what the node doctor looks at and can fix, and how alerts open, close and stay quiet.
+- [Reachability](Reachability): Whether the nodes open from inside a country, Russia by default; the Reachability section, its three sources (Globalping, the block lists, the TSPU probe), the verdict of every node with its week, and the alert.
 - [Telegram alerts](Telegram-alerts): Send the panel's alerts to Telegram. Set up the bot with BotFather, link your chat, what is sent and to whom, and use the panel watcher for outage alerts.
 - [Panel watcher](Panel-watcher): Use a Cloudflare Worker to check the panel once a minute and send Telegram alerts when it stops answering and recovers.
 - [Updates](Updates): How node agents update themselves from signed bundles, how to update a node now or on a schedule, what protects an update, and how the panel updates itself.
@@ -103,6 +104,7 @@ Website: [mistgate.app](https://mistgate.app) · Repository: [Mistgate/mistgate]
 ### Эксплуатация
 
 - [Здоровье](Здоровье): Как панель проверяет каждый профиль как настоящий клиент, что смотрит и что умеет исправлять доктор ноды и как алерты открываются, закрываются и глушатся.
+- [Доступность](Доступность): Открываются ли ноды изнутри страны, по умолчанию России; раздел «Доступность», три его источника (Globalping, списки блокировок, ТСПУ-зонд), вердикт каждой ноды с её неделей и алерт.
 - [Алерты в Telegram](Алерты-в-Telegram): Как отправлять алерты панели в Telegram. Бот через BotFather, привязка чата, что и кому приходит, и наблюдатель панели для уведомлений о сбое.
 - [Наблюдатель панели](Наблюдатель-панели): Настройте Cloudflare Worker, который проверяет панель раз в минуту и присылает уведомления о сбое и восстановлении в Telegram.
 - [Обновления](Обновления): Как агенты нод обновляются из подписанных пакетов, как обновить ноду сейчас или по расписанию, что страхует обновление и как обновляется сама панель.
@@ -161,6 +163,7 @@ Website: [mistgate.app](https://mistgate.app) · Repository: [Mistgate/mistgate]
 ### 运维
 
 - [运行状况](运行状况): 了解面板如何像真实客户端一样检查每个协议配置、节点诊断会检查和修复什么，以及告警如何打开、关闭和静默。
+- [可达性](可达性): 能否从某个国家境内（默认俄罗斯）访问节点；「可达性」部分、它的三个来源（Globalping、封锁名单、TSPU 探测）、每个节点的结论及其最近一周，以及告警。
 - [Telegram 告警](Telegram-告警): 将面板告警发送到 Telegram。使用 BotFather 设置机器人、关联聊天，了解会发送哪些内容及接收对象，并使用面板监视器接收停机告警。
 - [面板监视器](面板监视器): 使用 Cloudflare Worker 每分钟检查一次面板，并在面板停止响应和恢复时发送 Telegram 告警。
 - [更新](更新): 了解节点 Agent 如何从已签名发布包自我更新，如何立即或定时更新节点、更新保护机制，以及面板如何自我更新。

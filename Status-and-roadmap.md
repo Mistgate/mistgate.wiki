@@ -12,7 +12,7 @@ Everything below is in a release and in the docs. First what the current release
 
 `v0.1.42`
 
-- **TSPU probe**, a third source for reachability from Russia: one of your own nodes inside Russia finds the filtering box on its path and checks, port by port, whether TCP to each node dies there. Off by default, every 2 hours, node addresses go only to your probe node; a datacenter view, TCP only. See [TSPU probe](Health#tspu-probe).
+- **TSPU probe**, a third source for reachability from Russia: one of your own nodes inside Russia finds the filtering box on its path and checks, port by port, whether TCP to each node dies there. Off by default, every 2 hours, node addresses go only to your probe node; a datacenter view, TCP only. See [TSPU probe](Reachability#tspu-probe).
 - **Sources that disagree** show the worse verdict marked *sources disagree*, with what each source saw; the alert says which source saw the block.
 
 ### Profiles
@@ -47,7 +47,7 @@ Everything below is in a release and in the docs. First what the current release
 
 - [Client-eye checks](Health#client-eye-checks): every 5 minutes the panel connects to the servers the way an app does, VLESS included (REALITY and TLS, directly or through the CDN).
 - The [node doctor](Health#node-doctor): host checks and safe fixes, among them [**Refresh the service**](Health#fixes), which rewrites the agent's systemd unit from the admin.
-- The [country check](Health#country-check): probes inside Russia through Globalping and the antifilter block lists, each an integration of its own and off by default, with an alert when a node is unreachable from the country.
+- The [country check](Reachability): probes inside Russia through Globalping and the antifilter block lists, each switched on separately and off by default, with an alert when a node is unreachable from the country.
 - [Response time through an open tunnel and connect time apart from it](Health#what-the-numbers-mean), and a [notice when the panel's host loses UDP](Health#when-the-panels-server-loses-udp).
 - [Alerts](Health#alerts) in the admin and in Telegram.
 - The [panel watcher](Panel-watcher): a Cloudflare Worker checks the panel every minute and writes to Telegram when it does not answer.
@@ -96,7 +96,7 @@ The built-in site, the panel's site or an archive of its own for each node. Node
 
 ### The country check in production
 
-Globalping and the block lists are off by default. Switch one on and watch the *From Russia* column before you rely on its alert: the probes are not the panel's own, and `listed` is a registry mark, not a measurement. See [Country check](Health#country-check).
+Globalping and the block lists are off by default. Switch one on and watch the *From Russia* column before you rely on its alert: the probes are not the panel's own, and `listed` is a registry mark, not a measurement. See [Country check](Reachability).
 
 ## Next
 
