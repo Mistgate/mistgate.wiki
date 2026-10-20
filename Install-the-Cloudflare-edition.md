@@ -120,6 +120,10 @@ If the link has expired, or you closed the page before the account existed:
 
 If the last line of the output says that the host did not answer HTTP 200 yet, the custom domain may take a few minutes to resolve, and Cloudflare may still be issuing its certificate. The deploy itself is finished: open the link in a few minutes.
 
+## Locked out
+
+Set `CLOUDFLARE_API_TOKEN` to a token with Workers Scripts Edit, then run `mistgate edge reset-login --file mistgate-edge-mistgate-edge.json` (add `--admin LOGIN` to prefill a login). It uploads a one-time token hash and prints a recovery link; open it within 30 minutes. The new password and authenticator QR appear once, all sessions end, and passkeys stay registered. Remove a lost passkey later in **Settings → Security**. `--dry-run` shows the upload plan without uploading a secret or creating a link. The token is never saved in the key file.
+
 ## Add nodes
 
 Add nodes in **Nodes → Add node** as on a VPS panel; see [Add a node](Add-a-node). Installing over SSH works on this edition too, with these differences (the details are in [Install a node over SSH](Install-a-node-over-SSH)):
@@ -135,9 +139,9 @@ The admin shows "Not available in the Cloudflare edition yet" in the places belo
 | Feature | What is missing |
 |:--|:--|
 | Backups | No encrypted backups and no restore. Cloudflare's own D1 recovery (Time Travel) can restore the database, but it has not been tried with the panel. Keep the key file. |
-| Telegram alerts | No messages are sent. |
+| Alerts and Telegram | Health alerts are evaluated and shown in the panel. Telegram messages are not sent yet. |
 | MCP and API tokens | The MCP server is not served. Tokens you already have are listed and can be revoked; new ones cannot be created. |
-| Tunnel checks | The panel's checks of the servers' tunnels, and the alerts built on them, do not run. |
+| Tunnel checks | The panel does not run client-eye checks of the servers' tunnels. |
 | Updating nodes | The panel does not update node agents: no rollouts, no scheduled updates. |
 | Node logs | The live log of a node's agent is not shown. |
 | Updating the panel | There is no self-update: update by running the command again (below). |
