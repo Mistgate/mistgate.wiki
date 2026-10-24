@@ -1,18 +1,19 @@
 *What Mistgate releases already do, what is being tested now, what comes next and what 1.0 needs, and the known limits of the current release.*
 
-Mistgate is in **beta**; the current release is `v0.1.54`. It runs in production, but the API, the stored settings and the node protocol may still change before 1.0. The rest of these docs describe only what the code does today; the plans are on this page. The plans have no dates: "Next" and "Later" give the order, not a schedule.
+Mistgate is in **beta**; the current release is `v0.1.55`. It runs in production, but the API, the stored settings and the node protocol may still change before 1.0. The rest of these docs describe only what the code does today; the plans are on this page. The plans have no dates: "Next" and "Later" give the order, not a schedule.
 
 ## Released
 
-*v0.1.0 – v0.1.54*
+*v0.1.0 – v0.1.55*
 
 Everything below is in a release and in the docs. First what the current release brought, then the rest by admin section.
 
 ### New in the current release
 
-`v0.1.54`
+`v0.1.55`
 
-- **Connection counters without the panel's own checks.** The handshakes under a node's profiles no longer include the panel's client-eye checks, so a profile nobody uses shows no handshakes. Panel only: the agents stay as they are. See [Nodes](Nodes#profiles).
+- **Node journal.** The warnings and errors of every node's agent and engines, kept 7 days: the node's Journal tab (on the Cloudflare edition the Logs tab leads there) and `node_journal` in MCP. Client addresses are cut out on the node and again in the panel, so every admin can read it. Update the node agents. See [Nodes](Nodes#journal).
+- **Hysteria2 sessions end when the client's address moves.** With port hopping a connection's address changes on the way; the node now ends such a session anyway, so drops are counted and nobody stays online after leaving. Update the node agents.
 
 ### Profiles
 
@@ -46,6 +47,7 @@ Everything below is in a release and in the docs. First what the current release
 
 - [Client-eye checks](Health#client-eye-checks): every 5 minutes the panel connects to the servers the way an app does, VLESS included (REALITY and TLS, directly or through the CDN).
 - [Connection counters](Nodes#profiles) from the nodes: connections, drops right after connecting, refused keys, handshakes that never complete, time online and unknown keys, per device on a person's page and per profile on the node. Hysteria2 and AmneziaWG; counts only, kept 48 hours.
+- The [node journal](Nodes#journal): the warnings and errors of each node's agent and engines for 7 days, without client addresses, for every admin and in MCP.
 - The [node doctor](Health#node-doctor): host checks and safe fixes, among them [**Refresh the service**](Health#fixes), which rewrites the agent's systemd unit from the admin.
 - [Reachability](Reachability), a section of its own with each node's week: probes inside Russia through Globalping, the antifilter block lists a TSPU probe from your own node in Russia and the reports of kl!ck users from their own networks, each switched on separately and off by default, with an alert when a node is unreachable from the country.
 - [Response time through an open tunnel and connect time apart from it](Health#what-the-numbers-mean), and a [notice when the panel's host loses UDP](Health#when-the-panels-server-loses-udp).
@@ -74,7 +76,7 @@ Everything below is in a release and in the docs. First what the current release
 
 ## Now
 
-*v0.1.34 – v0.1.54*
+*v0.1.34 – v0.1.55*
 
 What the latest releases added is being tested in production; fixes and corrections to the docs come out of it.
 
