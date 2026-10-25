@@ -1,18 +1,18 @@
 *What Mistgate releases already do, what is being tested now, what comes next and what 1.0 needs, and the known limits of the current release.*
 
-Mistgate is in **beta**; the current release is `v0.1.58`. It runs in production, but the API, the stored settings and the node protocol may still change before 1.0. The rest of these docs describe only what the code does today; the plans are on this page. The plans have no dates: "Next" and "Later" give the order, not a schedule.
+Mistgate is in **beta**; the current release is `v0.1.59`. It runs in production, but the API, the stored settings and the node protocol may still change before 1.0. The rest of these docs describe only what the code does today; the plans are on this page. The plans have no dates: "Next" and "Later" give the order, not a schedule.
 
 ## Released
 
-*v0.1.0 – v0.1.58*
+*v0.1.0 – v0.1.59*
 
 Everything below is in a release and in the docs. First what the current release brought, then the rest by admin section.
 
 ### New in the current release
 
-`v0.1.58`
+`v0.1.59`
 
-- **A shorter person's page.** The **Connection** block now closes the page and shows six rows a page; the traffic per node and protocol shows the five biggest rows and **Show all**. See [The user card](Users-and-groups#traffic).
+- **Hysteria2 connects without the extra second.** The node and the panel no longer mark their QUIC packets for ECN: on a path that drops such packets every new Hysteria2 connection waited a second or more, and the panel's checks showed it as a slow connect to every remote node. Update the panel and the node agents. `QUIC_GO_DISABLE_ECN=0` in the environment keeps ECN on.
 
 ### Profiles
 
@@ -75,7 +75,7 @@ Everything below is in a release and in the docs. First what the current release
 
 ## Now
 
-*v0.1.34 – v0.1.58*
+*v0.1.34 – v0.1.59*
 
 What the latest releases added is being tested in production; fixes and corrections to the docs come out of it.
 
