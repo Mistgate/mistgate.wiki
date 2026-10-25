@@ -1,19 +1,18 @@
 *What Mistgate releases already do, what is being tested now, what comes next and what 1.0 needs, and the known limits of the current release.*
 
-Mistgate is in **beta**; the current release is `v0.1.57`. It runs in production, but the API, the stored settings and the node protocol may still change before 1.0. The rest of these docs describe only what the code does today; the plans are on this page. The plans have no dates: "Next" and "Later" give the order, not a schedule.
+Mistgate is in **beta**; the current release is `v0.1.58`. It runs in production, but the API, the stored settings and the node protocol may still change before 1.0. The rest of these docs describe only what the code does today; the plans are on this page. The plans have no dates: "Next" and "Later" give the order, not a schedule.
 
 ## Released
 
-*v0.1.0 – v0.1.57*
+*v0.1.0 – v0.1.58*
 
 Everything below is in a release and in the docs. First what the current release brought, then the rest by admin section.
 
 ### New in the current release
 
-`v0.1.57`
+`v0.1.58`
 
-- **How Hysteria2 connections end.** The node now tells a **frozen** path (it kept sending and nothing came back: how a TSPU freeze looks) from a client that went **quiet** (an app check, a phone asleep) and from one that closed, and measures the **RTT** and **loss** of each connection. The node's Profiles tab and a person's page show freezes, RTT and loss; early drops are no longer marked as trouble, most being app checks. In MCP too. Update the node agents. See [Nodes](Nodes#profiles).
-- **Hysteria2 sessions follow the connection, not its address**, so port hopping never loses one.
+- **A shorter person's page.** The **Connection** block now closes the page and shows six rows a page; the traffic per node and protocol shows the five biggest rows and **Show all**. See [The user card](Users-and-groups#traffic).
 
 ### Profiles
 
@@ -46,7 +45,7 @@ Everything below is in a release and in the docs. First what the current release
 ### Health
 
 - [Client-eye checks](Health#client-eye-checks): every 5 minutes the panel connects to the servers the way an app does, VLESS included (REALITY and TLS, directly or through the CDN).
-- [Connection counters](Nodes#profiles) from the nodes: connections, drops right after connecting, refused keys, handshakes that never complete, time online and unknown keys, per device on a person's page and per profile on the node. Hysteria2 and AmneziaWG event counters, plus VLESS session time; counts only, kept 7 days (168 hours).
+- [Connection counters](Nodes#profiles) from the nodes: connections, drops right after connecting, refused keys, handshakes that never complete, time online and unknown keys, per device on a person's page and per profile on the node. Hysteria2 and AmneziaWG event counters, plus VLESS session time; for Hysteria2 also how connections end (a **frozen** path, a **quiet** client, a close), RTT and loss; counts only, kept 7 days (168 hours).
 - The [node journal](Nodes#journal): the warnings and errors of each node's agent and engines for 7 days, without client addresses, for every admin and in MCP.
 - The [node doctor](Health#node-doctor): host checks and safe fixes, among them [**Refresh the service**](Health#fixes), which rewrites the agent's systemd unit from the admin.
 - [Reachability](Reachability), a section of its own with each node's week: probes inside Russia through Globalping, the antifilter block lists a TSPU probe from your own node in Russia and the reports of kl!ck users from their own networks, each switched on separately and off by default, with an alert when a node is unreachable from the country.
@@ -76,7 +75,7 @@ Everything below is in a release and in the docs. First what the current release
 
 ## Now
 
-*v0.1.34 – v0.1.57*
+*v0.1.34 – v0.1.58*
 
 What the latest releases added is being tested in production; fixes and corrections to the docs come out of it.
 
