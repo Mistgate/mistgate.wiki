@@ -1,18 +1,19 @@
 *What Mistgate releases already do, what is being tested now, what comes next and what 1.0 needs, and the known limits of the current release.*
 
-Mistgate is in **beta**; the current release is `v0.1.61`. It runs in production, but the API, the stored settings and the node protocol may still change before 1.0. The rest of these docs describe only what the code does today; the plans are on this page. The plans have no dates: "Next" and "Later" give the order, not a schedule.
+Mistgate is in **beta**; the current release is `v0.1.62`. It runs in production, but the API, the stored settings and the node protocol may still change before 1.0. The rest of these docs describe only what the code does today; the plans are on this page. The plans have no dates: "Next" and "Later" give the order, not a schedule.
 
 ## Released
 
-*v0.1.0 – v0.1.61*
+*v0.1.0 – v0.1.62*
 
 Everything below is in a release and in the docs. First what the current release brought, then the rest by admin section.
 
 ### New in the current release
 
-`v0.1.61`
+`v0.1.62`
 
-- **The checks count lost Hysteria2 packets both ways.** On the way to the node the panel's QUIC client now counts the handshake too; on the way back the node's own count for the check's key is shown, in the checks and in the notice about the panel's server losing UDP. The nodes count the packets of a connection's handshake as well. In MCP too. Update the panel and the node agents. See [Health](Health#when-the-panels-server-loses-udp).
+- **Blocked on some networks.** The country check asks the big Russian operators by name, in turns, and a node that some home networks cannot reach while others can is now "some networks" instead of ok, with its own alert and Telegram message. The panel names the networks that see the node and those that do not. See [Reachability](Reachability).
+- **Profiles through MCP.** An agent can create a profile with its nodes and groups, change it, and move it between nodes and groups; every such change waits for the owner's approval in the panel. See [MCP](MCP-server).
 
 ### Profiles
 
@@ -75,7 +76,7 @@ Everything below is in a release and in the docs. First what the current release
 
 ## Now
 
-*v0.1.34 – v0.1.61*
+*v0.1.34 – v0.1.62*
 
 What the latest releases added is being tested in production; fixes and corrections to the docs come out of it.
 
