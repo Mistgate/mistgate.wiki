@@ -71,82 +71,40 @@ The command of the "Unreachable" banner, to run on the node over SSH:
 systemctl restart mistgate-node && journalctl -u mistgate-node -n 50 --no-pager
 ```
 
-The page has seven tabs: **Overview**, **Profiles**, **Users**, **Logs**, **Events**, **Doctor** and **Settings**. The **Profiles** tab shows how many profiles failed to start, the **Doctor** tab how many items need attention.
+The page has seven tabs, each answering one question: **Overview** (is all well?), **Ways in** (how do people reach this node?), **Profiles** (what runs here?), **Exit** (where does people's traffic leave?), **History** (what happened?), **Doctor** (what is wrong on the host?) and **Server** (what is this machine?). The **Ways in** tab carries a red badge with the number of lanes broken on our side (a relay that is down, a port that does not answer); a block by a country does not count, that is an alert and the amber colour of the lane. The **Profiles** tab shows how many profiles failed to start, the **Doctor** tab how many items need attention. A retired node keeps **Overview**, **History** and **Server**. Links and bookmarks made for the tabs of earlier versions (**Users**, **Logs**, **Journal**, **Events**, **Settings**) open the place those moved to.
 
 ### Overview
 
 - **CPU**, **RAM**, **DISK**, **NETWORK**: the latest readings. The CPU bar shows the softirq part (network interrupts) in a second colour, with the vCPU count and the load. Readings arrive a few seconds after the agent connects; an offline node keeps its last readings and says since when it is offline.
 - **Traffic · 24 h**: hourly traffic through the node.
+- **Ways in**: a one-line strip with a chip per lane; a chip opens that lane on the **Ways in** tab, and **All ways in ›** opens the tab.
 - **Alerts**: the open alerts of this node, with the same buttons as on the Health page, and the last three that closed. **All alerts** opens the Health page. The card is hidden when there was nothing.
 - **Client-eye checks**: one row per profile with its latency and exit IP, or why it fails. A click on a row opens its 24-hour history. **Check now** starts a round for this node.
-- **Online by protocol**: people connected now, per protocol.
-- **Host facts**: hostname, OS, kernel, architecture, CPUs, RAM, disk, virtualization, IPv6, boot time and the engine versions.
+- **On this node now**: how many people are connected, per protocol, and who they are, with the device model, the protocol and the current download speed. Six people show; **All N** opens the rest in place.
+- **Top today**: the people with the most traffic through this node since 00:00 UTC, five at first; **All 10** shows the ten.
 
 The checks, alerts and the doctor are described in [Health](Health).
 
-### Profiles
+### Ways in
 
-Every profile on the node is a row. The name links to the profile; under it is the protocol.
+This tab shows every way people reach the node as one "metro line". On top is a chip **People · Russia** (the country of the [country check](Reachability)), under it a vertical line with one branch per lane, and at the bottom the node itself. The lanes:
 
-For Hysteria2 the row shows:
+- **Direct**: the node's own address and the number of ports, with a line under it: "From Russia: all networks", "Dark on MTS, Tele2", "Does not open from Russia" or "From Russia: no data".
+- **Through msk1**: one lane per entry node that relays this node, with the number of servers and a line saying whether people reach the entry on the networks where this node is dark ("msk1 is seen from MTS"). Only the owner sees these lanes.
+- **IPv6 entry**: shown only when the server has IPv6. It is switched off and says "soon": the IPv6 entry is not in Mistgate yet. Its detail says why: the server's IPv6 works, or IPv6 does not work at the hoster.
+- **Add a way in…**: a dashed row, for the owner only. When Direct is dark on some networks it turns amber: "Dark on MTS — add a way around". With no other ways yet it says: "If people's network does not see this node, give them another way in: through another node or over IPv6."
 
-- **Port**: the UDP port on this node;
-- **Domain (SNI)**: the server name in the certificate;
-- **Certificate**: the expiry date (amber with less than 14 days left, red with less than 3), **self-signed, pinned**, or **none: the profile is not running**.
+On an **entry** node, below the line, the group **Reached through msk1** has one row per exit ("→ DE de1 · 2 servers"), then **Relay another node…** and a footer: relayed traffic crosses the server twice, so it counts twice in the server's traffic and load.
 
-For AmneziaWG the row shows **Port**, **Backend** (kernel or userspace, with its version), **Egress** (**Direct** or **WARP**) and **Devices** ("5 · 2 online"), and a status line with the last handshake.
+Each lane has a ring: green, works and every network sees it; half amber, works but part of the country does not see it; red, down or blocked; grey and hollow, off. A click on a lane opens its detail on the right; on a phone the list and the detail take turns, and **‹ All ways in** goes back. The open lane is kept in the address (`?tab=ways&way=direct`, `ipv6`, `via:<entry id>` or `out:<exit id>`), so a link or a reload opens it again; without it the first lane with a problem opens, else **Direct**. The arrow keys, **Home** and **End** walk the list. The old link `?tab=profiles#ports` opens **Ways in** → **Direct**.
 
-Under each profile a **24 h** line says what the node counted of connection attempts on it: connections, **dropped at once** (accepted, then frozen or cut within seconds: what the TSPU's freeze looks like), **key refused** (the key's term ended; a removed or rotated key is unknown to the node and counts among the unknown keys), for Hysteria2 the share of started handshakes that never authenticated (the panel's own checks are left out), for AmneziaWG how many devices never completed a handshake, and unknown keys (scanners send them too). With an agent from v0.1.57, Hysteria2 profiles also say how many connections **froze** (the node kept sending and nothing came back: how a TSPU freeze looks), the average **RTT** and the **loss**; early drops are then not marked as trouble, because most are short checks of the app. Counts only, never an address. A node whose agent does not count connections yet says so once above the profiles: update the agent.
+#### Direct
 
-On the right is the state: **Running**, **Starting**, **Failed to start** or **Off**. A profile that failed shows the cause in words and the agent's own error text under it. When the cause is clear, a button fixes it: **Change port** (the dialog opens on a free port), **Set the domain**, or **Open WARP**.
+"People connect to 203.0.113.7." Under it come the [Ports](Nodes#ports) block, then **Is de1 seen from Russia**: the country check row and, when the block is partial, the breakdown by network. Buttons: **Check ports** and a link **Profiles ›**. With no profiles it says "No profiles: people have nothing to open." and offers **Add profile**. While the country check has nothing on the node it says "The country check has nothing on this node yet." and, for the owner, links **Sources on Reachability**.
 
-Each row has:
+#### Ports
 
-- **Edit**: the port and the **Domain (SNI)** for this node only, and the **Enabled** switch. A profile switched off stays on the node but leaves the subscriptions.
-- **Restart**: restarts only this profile. Its connections drop for a couple of seconds.
-- **Remove**: takes the profile off the node. The dialog says who notices: the users who lose the node at their next subscription update, or, for AmneziaWG, the devices that stop working. Their keys work again if you put the profile back on the same node.
-
-**Add profile** opens the dialog that puts a profile on this node: see [Profiles](Profiles). When the panel has no profile at all, the dialog offers to create a Hysteria2 profile on port 443 (or the first free port) and put it on the node in one go, with **Set up by hand** as the other way.
-
-**Relays.** On a node that can forward, the Profiles tab also has a **Relays** block: the ports of this node that pass a server of another node on, unchanged, for people whose network blocks that node. See [Relays through an entry node](Relays-through-an-entry-node).
-
-### Users
-
-- **On this node now**: who is connected, with the device model, the protocol and the current download speed.
-- **Top today**: the ten people with the most traffic through this node since 00:00 UTC.
-
-### Logs
-
-A live tail of the agent and its engines, relayed by the panel. The last 200 lines arrive first, then new lines as they are written; up to 1000 lines stay on screen.
-
-- **All**, **Info**, **Warn**, **Errors** filter by level; **Search the log** filters by text.
-- **Pause** freezes the screen while new lines keep arriving; **Resume** shows them.
-- **Download** saves what was received as `<node>-agent.log`.
-
-The tab works while the agent is connected (**Healthy** or **No traffic**). If the link drops, it reconnects every 5 seconds. Only the owner can read the logs: they contain client addresses. Every admin can read the [Journal](Nodes#journal).
-
-### Journal
-
-The node's warnings and errors, saved by the panel for 7 days: what the agent and its engines (Hysteria2, VLESS, AmneziaWG, xray, WARP) wrote at the **Warn** and **Error** levels. Each row is one kind of record in one hour: the time of the latest, the level, the source, the profile when the record names one, how many times it came (**×12**), the message and its details. Client addresses are cut out on the node and again in the panel, so every admin can read the journal; the message is the template the engine logs, without the values of a single connection.
-
-- **24 hours** or **7 days**; **Warnings and errors** or **Errors only**.
-- **Search the journal** looks in the messages and the details on the panel, across all the rows of the period. At most 200 rows are shown, newest first; when there are more, the tab says so.
-
-A node whose agent does not send the journal yet says so: update the agent. On the Cloudflare edition, where the live tail is not available, the **Logs** tab leads here. The same journal is in MCP as `node_journal`.
-
-### Events
-
-The history of the node, grouped by day: connected, went quiet, came back, profiles added, started, failed and restarted, settings applied, agent updates and rollbacks, certificate renewals, the AmneziaWG module build, and recognized BitTorrent attempts. Related events are joined into one line. A torrent event includes the inbound and the protocol, never an address (neither the client's nor the destination); the panel adds a user's name only when the node can identify that user reliably.
-
-The chips **All**, **Problems**, **Profiles** and **Agent** filter the list. **Details** opens the raw events behind a line: the event code, the exact time, the source (**node agent**, **panel** or **admin action**) and the parameters. The log is paged: 50 events at a time (25 or 100 on request), newest first, **Older** goes back in time and **Newer** returns to the page you came from; the page is in the address, so a reload or a copied link keeps it. When a filter finds nothing on a page, **Search further** goes to the next, older one.
-
-### Doctor
-
-The node's own host checks, grouped into **Needs attention**, **Accepted as normal**, **All good** and **Not checked**, with the fixes the panel can apply and the manual steps for the rest. **Run again** asks the node for a fresh report. The first report comes about 30 seconds after the agent connects; an agent that is too old for the doctor gets a link to **Updates**. See [Health](Health).
-
-### Ports
-
-**Check ports** runs two checks from one connected fleet node (or the panel host when available): UDP delivery and TCP reach. Each row shows the port, the verdict, when and from where it was checked, and the profile that listens there.
+The **Ports** block sits in the **Direct** lane of the **Ways in** tab (it used to be on the **Profiles** tab). **Check ports** runs two checks from one connected fleet node (or the panel host when available): UDP delivery and TCP reach. Each row shows the port, the verdict, when and from where it was checked, and the profile that listens there.
 
 **UDP.** The check sends probe packets from one connected fleet node (or the panel host when available) to this node and asks its agent how many arrived. It checks delivery from that sender's network path. A passing result does not prove that every client can reach the port, and a failure can depend on the sender, route or source-dependent filtering. Use it as one vantage point when investigating UDP reachability.
 
@@ -172,9 +130,118 @@ There is no line for a node without an ACME certificate name, or when port 80 co
 
 On VPS installations, the panel repeats the check every six hours for each online node with the `udpcheck` capability and an enabled inbound. It immediately confirms a lossy or broken result with one more check; the alert follows the latest verdict. The TCP rows are refreshed by the same scheduled run; they raise no alert of their own.
 
-### Settings
+#### Through another node
 
-The tab holds, top to bottom, the WARP card, the node's fields, the **SSH access** card (a node installed over SSH), the **AmneziaWG backend** card, **New install command** (the owner only) and the **Danger zone**. WARP is described in [WARP](WARP), the backend in [AmneziaWG](AmneziaWG). **New install command** is for a lost certificate or a reinstalled server: see [Add a node](Add-a-node). The **SSH access** card shows the saved SSH server and login, and **Reveal password** shows the password after a fresh sign-in confirmation; how the password is kept and changed is in [Install a node over SSH](Install-a-node-over-SSH).
+The lane **Through msk1** says: "People connect to msk1; it passes their traffic to de1 unchanged. The keys stay the same." The block **Servers** holds the relay rows: the profile, the port on the entry, where it forwards to, the state, the two checks (see [Relays](Relays-through-an-entry-node#how-it-works)), the buttons **Turn on**, **Turn off**, **Check now** and **Remove**, and the supervision line ([Supervision](Relays-through-an-entry-node#supervision)). Next comes **Is msk1 seen from Russia**. Buttons: **Check all**, **Add server…** and a link **Open msk1 ›**.
+
+On the entry node the lane **→ de1** is the same: the relay rows for that exit, **Check all**, **Add server…** and **Open de1 ›**.
+
+#### IPv6 entry
+
+"An extra way in for people whose network blocks this node's IPv4 address. Not the same as the IPv6 exit for people's traffic." (see [Exit](Nodes#exit)). The lane is not available yet, and its detail says so and says why: the server's IPv6 works, or IPv6 does not work at the hoster. When Globalping's IPv6 rounds are on, it also shows whether the node is seen over IPv6 from the country ([IPv6](Reachability#ipv6)).
+
+#### Add a way in
+
+For the owner. **Add a way in…** opens the dialog "A new way in to de1" (`?tab=ways&add=1`):
+
+1. When the node is dark it starts: "From Russia, de1 does not open on MTS. Give those people another way in — the node and its keys stay the same." Choose **Through another node** ("People connect to a node their network sees; it passes their traffic to de1 unchanged.", with the best hint: "Good fit: msk1, seen from MTS") or **IPv6 entry** (greyed out, with the reason for now).
+2. **Through which node**: **Good fits: seen from MTS** come first, then **Other nodes**. Each shows its country code, whether people see it and, where the TSPU probe runs from it, whether it reaches this node. A node that already relays servers of this one says "Already passes on 2 servers of de1".
+3. The relay dialog, limited to this node's servers: tick the servers, the port on the entry (auto), **Only check** or **Check and turn on**, then the progress and the result per server. **Back** returns to step 2.
+
+The mechanism is still called a **relay** in the dialogs and in [Relays](Relays-through-an-entry-node); "way in" is what you look for on the node's page.
+
+#### Who sees what
+
+The owner sees every lane. A helper sees **Direct** and **IPv6 entry**, read-only: no relay lanes and no **Add a way in…**.
+
+### Profiles
+
+Every profile on the node is a row. The name links to the profile; under it is the protocol.
+
+For Hysteria2 the row shows:
+
+- **Port**: the UDP port on this node;
+- **Domain (SNI)**: the server name in the certificate;
+- **Certificate**: the expiry date (amber with less than 14 days left, red with less than 3), **self-signed, pinned**, or **none: the profile is not running**.
+
+For AmneziaWG the row shows **Port**, **Backend** (kernel or userspace, with its version), **Egress** (**Direct** or **WARP**) and **Devices** ("5 · 2 online"), and a status line with the last handshake.
+
+The **Port** cell of each profile has a small dot with the last port check: works, loses packets or does not answer. It links to **Ways in** → **Direct**, where the [Ports](Nodes#ports) block and **Check ports** are.
+
+Under each profile a **24 h** line says what the node counted of connection attempts on it: connections, **dropped at once** (accepted, then frozen or cut within seconds: what the TSPU's freeze looks like), **key refused** (the key's term ended; a removed or rotated key is unknown to the node and counts among the unknown keys), for Hysteria2 the share of started handshakes that never authenticated (the panel's own checks are left out), for AmneziaWG how many devices never completed a handshake, and unknown keys (scanners send them too). With an agent from v0.1.57, Hysteria2 profiles also say how many connections **froze** (the node kept sending and nothing came back: how a TSPU freeze looks), the average **RTT** and the **loss**; early drops are then not marked as trouble, because most are short checks of the app. Counts only, never an address. A node whose agent does not count connections yet says so once above the profiles: update the agent.
+
+On the right is the state: **Running**, **Starting**, **Failed to start** or **Off**. A profile that failed shows the cause in words and the agent's own error text under it. When the cause is clear, a button fixes it: **Change port** (the dialog opens on a free port), **Set the domain**, or **Open WARP**.
+
+Each row has:
+
+- **Edit**: the port and the **Domain (SNI)** for this node only, and the **Enabled** switch. A profile switched off stays on the node but leaves the subscriptions.
+- **Restart**: restarts only this profile. Its connections drop for a couple of seconds.
+- **Remove**: takes the profile off the node. The dialog says who notices: the users who lose the node at their next subscription update, or, for AmneziaWG, the devices that stop working. Their keys work again if you put the profile back on the same node. If relays pass the profile's servers, the dialog also says how many go with it.
+
+**Add profile** opens the dialog that puts a profile on this node: see [Profiles](Profiles). When the panel has no profile at all, the dialog offers to create a Hysteria2 profile on port 443 (or the first free port) and put it on the node in one go, with **Set up by hand** as the other way.
+
+### Exit
+
+Where people's traffic leaves the node. Top to bottom: the WARP card, **People's traffic** and **DNS choice on the user page** (on a wide screen it stands on the right). WARP is described in [WARP](WARP); the WARP chip in the node's header and every **Open WARP** in the panel lead to its card.
+
+**People's traffic** holds three settings with one **Save**, which sends only what changed; changing the torrent setting restarts the node's Hysteria2 profiles.
+
+**IPv6 exit** (**IPv6 for clients** in earlier versions) is on by default (the way every node worked before), and only the owner changes it. It decides whether people's traffic may leave the server over IPv6; it does not change how they connect to the node. Turn it off when the provider's IPv6 addresses are located in a different country than the node: an app picks IPv4 or IPv6 per site, so people would appear to come from two countries at random (over IPv4 the exit reads as the node's country, over IPv6 as the other one, and Google or YouTube then show the wrong region). With it off, the node answers client IPv6 that would leave through its own uplink with an ICMPv6 "administratively prohibited" instead of dropping it silently, so apps move to IPv4 at once instead of waiting for a timeout. A kernel without the nftables `reject` action cannot do that: the node then drops that IPv6 silently (apps may wait for a timeout; if even that rule is refused, IPv6 is not blocked at all) and writes a warning event, and the tunnels keep working. The agent retries every 10 minutes until `reject` works again, then records a recovery event.
+
+- **AmneziaWG.** The agent adds one reject rule to its own firewall table (`mistgate_awg`) and removes it when you turn the setting back on. The clients' configs do not change: their IPv6 address and the `::/0` route stay in the tunnel, so a person's real IPv6 never leaves outside the VPN. IPv6 addressed to the tunnel's own address is untouched. IPv6 DNS servers of a preset are rejected too, so the device moves on to the IPv4 ones.
+- **Hysteria2.** The node's direct outbound connects over IPv4 only, and a name that has only an IPv6 address does not open. Connections that are already open keep the address family they have; new ones go over IPv4. The node's own name resolving (**DNS resolvers for this node**) works as before.
+- **Exit through WARP is not touched.** Its exit is Cloudflare's, not the node's uplink, so the geolocation of the node's range does not matter there.
+
+The setting needs an agent that reports `client-ipv6/1`. An older agent shows the switch greyed out with "Update this node agent to turn this off", and the panel never sends it the setting; turning IPv6 back on always works. Each change is written to the audit log (`node.update` with `client_ipv6` on or off).
+
+**Block recognized BitTorrent traffic** is off by default. It blocks plaintext BitTorrent that the node's users start, on AmneziaWG in the kernel and on Hysteria2 in its engine, and writes a `torrent_attempt` event without any address. It needs an agent that supports it. See [Torrent protection](Torrent-protection).
+
+**DNS resolvers for this node**: **Server's own resolver** (the default), **Yandex DNS** or **Cloudflare + Google**; a list of your own (up to 8 IP addresses, `ip:port` works too) shows as **Custom DNS** and is edited there. The node and its VPN engines resolve names with them, the names in its users' traffic included. With **Server's own resolver** the node uses whatever the server uses. For a node in Russia pick **Yandex DNS**, so Russian services such as gosuslugi.ru resolve reliably. They are not the DNS presets that apps receive, and the doctor checks the server's own resolver separately: see [DNS](DNS).
+
+**DNS choice on the user page** is a separate block of the node, not to be confused with the resolvers above. Here the owner ticks the DNS presets that people may pick for this server on their page (the order is the order on the page) and marks one as the default for the node. Only the owner changes it, and the change is written to the audit log (`node_dns_options`). A node with no presets offered gives no choice. It matters only when **DNS choice on the page** is on in **Subscriptions** → **User page**, and it reaches AmneziaWG keys and the AmneziaWG proxies of a Mihomo profile; see [DNS](DNS).
+
+### History
+
+What happened on the node, in three parts switched at the top of the tab: **Events**, **Journal** and **Logs**. The part is kept in the address, so a link or a reload opens it again.
+
+#### Events
+
+The history of the node, grouped by day: connected, went quiet, came back, profiles added, started, failed and restarted, settings applied, agent updates and rollbacks, certificate renewals, the AmneziaWG module build, and recognized BitTorrent attempts. Related events are joined into one line. A torrent event includes the inbound and the protocol, never an address (neither the client's nor the destination); the panel adds a user's name only when the node can identify that user reliably.
+
+The chips **All**, **Problems**, **Profiles** and **Agent** filter the list. **Details** opens the raw events behind a line: the event code, the exact time, the source (**node agent**, **panel** or **admin action**) and the parameters. The log is paged: 50 events at a time (25 or 100 on request), newest first, **Older** goes back in time and **Newer** returns to the page you came from; the page is in the address, so a reload or a copied link keeps it. When a filter finds nothing on a page, **Search further** goes to the next, older one.
+
+#### Journal
+
+The node's warnings and errors, saved by the panel for 7 days: what the agent and its engines (Hysteria2, VLESS, AmneziaWG, xray, WARP) wrote at the **Warn** and **Error** levels. Each row is one kind of record in one hour: the time of the latest, the level, the source, the profile when the record names one, how many times it came (**×12**), the message and its details. Client addresses are cut out on the node and again in the panel, so every admin can read the journal; the message is the template the engine logs, without the values of a single connection.
+
+- **24 hours** or **7 days**; **Warnings and errors** or **Errors only**.
+- **Search the journal** looks in the messages and the details on the panel, across all the rows of the period. At most 200 rows are shown, newest first; when there are more, the tab says so.
+
+A node whose agent does not send the journal yet says so: update the agent. On the Cloudflare edition, where the live tail is not available, **Logs** leads here. The same journal is in MCP as `node_journal`.
+
+#### Logs
+
+A live tail of the agent and its engines, relayed by the panel. The last 200 lines arrive first, then new lines as they are written; up to 1000 lines stay on screen.
+
+- **All**, **Info**, **Warn**, **Errors** filter by level; **Search the log** filters by text.
+- **Pause** freezes the screen while new lines keep arriving; **Resume** shows them.
+- **Download** saves what was received as `<node>-agent.log`.
+
+This part works while the agent is connected (**Healthy** or **No traffic**). If the link drops, it reconnects every 5 seconds. Only the owner can read the logs: they contain client addresses. Every admin can read the [Journal](Nodes#journal).
+
+### Doctor
+
+The node's own host checks, grouped into **Needs attention**, **Accepted as normal**, **All good** and **Not checked**, with the fixes the panel can apply and the manual steps for the rest. **Run again** asks the node for a fresh report. The first report comes about 30 seconds after the agent connects; an agent that is too old for the doctor gets a link to **Updates**. See [Health](Health).
+
+### Server
+
+What this machine is. On a wide screen, two columns: on the left one form (**Node**, **Capacity** and **Agent link**) with one **Save** at its end, and the **Agent** card under it; on the right **SSH access** (a node installed over SSH), **Decoy site**, **AmneziaWG backend** and **Host**. The **Danger zone** comes last. On a narrow screen it is one column in the same order.
+
+- **Agent**: the version, **outdated agent** with a link to [Updates](Updates) when it is behind, what an older agent cannot do (see [Agent version and drift](Nodes#agent-version-and-drift)), and **New install command** (the owner only) for a lost certificate or a reinstalled server: see [Add a node](Add-a-node).
+- **SSH access** shows the saved SSH server and login, and **Reveal password** shows the password after a fresh sign-in confirmation; how the password is kept and changed is in [Install a node over SSH](Install-a-node-over-SSH).
+- **Decoy site**: what the node shows to anyone who is not a client; see [Your own decoy site](Your-own-decoy-site).
+- **AmneziaWG backend**: how the node runs AmneziaWG; see [AmneziaWG](AmneziaWG).
+- **Host**: hostname, OS, kernel, architecture, CPUs, RAM, disk, virtualization, IPv6, boot time and the engine versions, as the agent reported them.
 
 | Field | What it does |
 |:--|:--|
@@ -188,9 +255,8 @@ The tab holds, top to bottom, the WARP card, the node's fields, the **SSH access
 | **Drop the agent connection after** | 30–600 s, default 90. If the agent stays silent longer, the panel closes the connection. The node turns grey (**Host blip**) first; **Unreachable** comes after 10 minutes without contact. |
 | **Wait for a command result** | 10–900 s, default 120: how long the panel waits before a command counts as unanswered. |
 | **Agent dial timeout** | 5–120 s, default 15: how long the agent waits when it connects to the panel. |
-| **DNS resolvers for this node** | **Server's own resolver** (the default), **Yandex DNS** or **Cloudflare + Google**; a list of your own (up to 8 IP addresses, `ip:port` works too) shows as **Custom DNS** and is edited there. The node and its VPN engines resolve names with them, the names in its users' traffic included. With **Server's own resolver** the node uses whatever the server uses. For a node in Russia pick **Yandex DNS**, so Russian services such as gosuslugi.ru resolve reliably. |
 
-**Save** sends only what changed. Most settings take effect without a reconnect; changing the torrent setting restarts the node's Hysteria2 profiles.
+**Save** sends only what changed, and the form on **Exit** saves its own fields, so neither overwrites the other. Most settings take effect without a reconnect.
 
 #### Measuring the network capacity
 
@@ -219,20 +285,6 @@ Only the owner can measure (the API refuses tokens and MCP), and each measuremen
 
 A **new node** is measured once automatically: about 45 seconds after its agent connects for the first time after the installation, if **Network capacity** is still 0. That is the only value the panel writes by itself, and only when the field is 0; the result is in the node's events ("Network capacity measured at the first start") and in the audit log (`node.bandwidth_auto`). The panel stores the slower of the two directions, and only if the test measured the upload as well: if only the download answered (the test servers refused the upload), nothing is written and the node gets a warning event ("The first measurement got ... no upload figure"), because on a link that is faster down than up the download alone would overstate the capacity. Press **Measure** and type the number yourself. A node whose agent is too old, or whose test fails, is skipped without a message: press **Measure** yourself or type the number.
 
-**Block recognized BitTorrent traffic** is off by default. It blocks plaintext BitTorrent that the node's users start, on AmneziaWG in the kernel and on Hysteria2 in its engine, and writes a `torrent_attempt` event without any address. It needs an agent that supports it. See [Torrent protection](Torrent-protection).
-
-**IPv6 for clients** is on by default (the way every node worked before), and only the owner changes it. Turn it off when the provider's IPv6 addresses are located in a different country than the node: an app picks IPv4 or IPv6 per site, so people would appear to come from two countries at random (over IPv4 the exit reads as the node's country, over IPv6 as the other one, and Google or YouTube then show the wrong region). With it off, the node answers client IPv6 that would leave through its own uplink with an ICMPv6 "administratively prohibited" instead of dropping it silently, so apps move to IPv4 at once instead of waiting for a timeout. A kernel without the nftables `reject` action cannot do that: the node then drops that IPv6 silently (apps may wait for a timeout; if even that rule is refused, IPv6 is not blocked at all) and writes a warning event, and the tunnels keep working. The agent retries every 10 minutes until `reject` works again, then records a recovery event.
-
-- **AmneziaWG.** The agent adds one reject rule to its own firewall table (`mistgate_awg`) and removes it when you turn the setting back on. The clients' configs do not change: their IPv6 address and the `::/0` route stay in the tunnel, so a person's real IPv6 never leaves outside the VPN. IPv6 addressed to the tunnel's own address is untouched. IPv6 DNS servers of a preset are rejected too, so the device moves on to the IPv4 ones.
-- **Hysteria2.** The node's direct outbound connects over IPv4 only, and a name that has only an IPv6 address does not open. Connections that are already open keep the address family they have; new ones go over IPv4. The node's own name resolving (**DNS resolvers for this node**) works as before.
-- **Exit through WARP is not touched.** Its exit is Cloudflare's, not the node's uplink, so the geolocation of the node's range does not matter there.
-
-The setting needs an agent that reports `client-ipv6/1`. An older agent shows the switch greyed out with "Update this node agent to turn this off", and the panel never sends it the setting; turning IPv6 back on always works. Each change is written to the audit log (`node.update` with `client_ipv6` on or off).
-
-**DNS resolvers for this node** are not the DNS presets that apps receive, and the doctor checks the server's own resolver separately: see [DNS](DNS).
-
-**DNS choice on the user page** is a separate block of the node, not to be confused with the resolvers above. Here the owner ticks the DNS presets that people may pick for this server on their page (the order is the order on the page) and marks one as the default for the node. Only the owner changes it, and the change is written to the audit log (`node_dns_options`). A node with no presets offered gives no choice. It matters only when **DNS choice on the page** is on in **Subscriptions** → **User page**, and it reaches AmneziaWG keys and the AmneziaWG proxies of a Mihomo profile; see [DNS](DNS).
-
 > [!NOTE]
 > AmneziaVPN keys hold the node address they were issued with. After you change **Address**, the devices of the node's AmneziaWG profiles are marked outdated, and the people who connect with keys must import their key again (from their page or from the user card). Subscription apps get the new address at their next update.
 
@@ -247,7 +299,6 @@ Change **Name** and save. The name shows in the panel, in the file names of Amne
 - users stop getting the node in their subscription; their links stay the same;
 - the node's certificate is revoked and its agent is told to stop; the files on the server stay;
 - the node's record stays in the audit log, with its traffic history.
-- the node's [relays](Relays-through-an-entry-node), as entry or as exit, are removed.
 
 To confirm, type the node name. After that the node disappears from the list; its page, if you open it, says "This node is retired". A retired agent cannot connect again. Only the owner can retire a node.
 
@@ -268,13 +319,13 @@ The paths are the defaults of `mistgate-node install`; if you installed with oth
 ## Agent version and drift
 
 - **Outdated agent.** The panel knows the newest agent version it ships. A node that runs an older one is marked **outdated agent** in the list and in its header. Some features need a newer agent: the doctor, WARP, the automatic AmneziaWG module build. Update it from [Updates](Updates).
-- **Capabilities.** An agent lists what it can do, and the panel sends a feature only to an agent that listed it. `user-rate-limit/1` means the agent can share one speed limit among a person's devices on the node (Hysteria2 and VLESS). A node whose agent lacks it holds each device to the smaller of the person's and the device's limits, and the **Settings** tab of the node says so: "The agent on this node cannot share a speed limit between a person's devices…". Update the agent to get the per-person limit. See [Users and groups](Users-and-groups#limits).
+- **Capabilities.** An agent lists what it can do, and the panel sends a feature only to an agent that listed it. `user-rate-limit/1` means the agent can share one speed limit among a person's devices on the node (Hysteria2 and VLESS). A node whose agent lacks it holds each device to the smaller of the person's and the device's limits, and the **Agent** card on the node's **Server** tab says so: "The agent on this node cannot share a speed limit between a person's devices…". Update the agent to get the per-person limit. See [Users and groups](Users-and-groups#limits).
 - **State drift.** The panel sends every node its full desired state and compares a hash of it with what the node applied. When they differ, the panel sends the state again (event "state drifted from the panel, resent"). If the node still applies a different state, it reads **Needs attention** with "the node's state differs from the panel's", and an alert opens. Restart the profiles; if it comes back, read the node's log.
 - **Clock skew.** When the server clock differs from the panel's, the node says so. A wrong clock breaks certificates and handshakes; turn on time sync on the server (`timedatectl set-ntp true`).
 
 ## Who can do what
 
-Every admin sees the nodes. The owner and helpers can change a node's settings and restart its profiles. Installing nodes over SSH, making install commands, revealing and forgetting saved SSH access, retiring nodes, reading logs, putting profiles on nodes, turning **IPv6 for clients** off or on and building the AmneziaWG kernel module are for the owner only. See [Security](Security).
+Every admin sees the nodes. The owner and helpers can change a node's settings and restart its profiles. Installing nodes over SSH, making install commands, revealing and forgetting saved SSH access, retiring nodes, reading logs, putting profiles on nodes, turning **IPv6 exit** off or on and building the AmneziaWG kernel module are for the owner only; so are relays and **Add a way in…** (see [Ways in](Nodes#ways-in)). See [Security](Security).
 
 ---
 

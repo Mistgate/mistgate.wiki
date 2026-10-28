@@ -36,7 +36,7 @@ Mistgate is a self-hosted panel for your own VPN fleet: one binary for the panel
 
 ### Guide
 
-- [Nodes](Nodes): node settings, status and what the agent does on the host.
+- [Nodes](Nodes): the node page, its status and what the agent does on the host.
 - [Profiles](Profiles): what a profile is and how it becomes a server on a node.
 - [Hysteria2](Hysteria2): Hysteria2 profile settings, certificates and obfuscation.
 - [VLESS REALITY](VLESS-REALITY): VLESS profiles over TCP and XHTTP, when to choose them over Hysteria2, how to pick a REALITY target, ports and apps.
