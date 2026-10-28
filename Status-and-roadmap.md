@@ -104,6 +104,26 @@ Every source is off by default. Switch one on and watch the *From Russia* column
 
 The next items in the queue.
 
+### Relays through an entry node
+
+A server that some networks cannot reach directly is offered through another of your nodes as well: the entry only forwards the encrypted traffic, the panel checks the path before people get it and watches it afterwards.
+
+### IPv6 for reachability and as a way in
+
+Reachability checks over IPv6 (in the latest release), then an IPv6 entry for people whose network blocks a node's IPv4, and a new IPv6 address in one click.
+
+### Where your people are
+
+A region in the first-run setup and in Settings: DNS presets, "direct" lists, recommended apps and reachability checks follow the countries you choose. China is the first: Chinese sites direct is in the latest release.
+
+### Ads and trackers blocked on the device
+
+A DNS preset with which the apps drop ad and tracker domains themselves, by the community list category-ads-all, without a third-party DNS.
+
+### Decoys that look like an ordinary self-hosted service
+
+Built-in decoy sites in the style of a status page, a file share or a service's sign-in page, different on every installation so that probers cannot recognise them; a sign-in there always fails and keeps nothing.
+
 ### The Cloudflare edition on a real account
 
 *Preview*
@@ -124,6 +144,18 @@ Bring to the six-Worker edition what it does not have yet:
 ## Later
 
 Planned, but not next in the queue.
+
+### Community routing lists
+
+Ready rule sets maintained by the community (for Russia: a full list of local sites for "direct", and a mode for mobile whitelists), updated by themselves.
+
+### Any geosite or geoip category in a split rule
+
+The split-rule editor suggests every category of the lists, not only countries.
+
+### More protocols
+
+Candidates: TUIC, NaiveProxy, MASQUE and MTProto (a Telegram proxy). Each plugs into the same subscription link through the protocol contract.
 
 ### A Telegram bot beyond alerts
 
