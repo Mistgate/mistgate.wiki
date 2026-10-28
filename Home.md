@@ -34,6 +34,7 @@ Website: [mistgate.app](https://mistgate.app) · Repository: [Mistgate/mistgate]
 - [VLESS and Hysteria2 on one node](VLESS-and-Hysteria2-on-one-node): Where Hysteria2 and VLESS listen on a shared node, what happens when both want TCP 443, how Let's Encrypt renewal depends on it, and how to try VLESS with a few people first.
 - [AmneziaWG](AmneziaWG): AmneziaWG 3.1 and 2.0 profiles, their parameters and mimicry looks, the userspace and kernel backends of a node, and the per-device keys people import into AmneziaVPN.
 - [WARP](WARP): How to send a profile's traffic out through Cloudflare WARP, how to get an account for a node, what fail-closed means, and how to read and fix the WARP link.
+- [Relays through an entry node](Relays-through-an-entry-node): When a relay helps people whose network blocks a node abroad, what it does not solve, what the entry node can see, how to add and check one, the second server it adds to subscriptions, and its limits.
 - [Users and groups](Users-and-groups): How to create and manage users (limits, term, traffic, devices, access), what a group gives, and how to move people between groups.
 - [Subscriptions](Subscriptions): One link per person for every app: which format each app gets and how the panel decides, how servers are named, what the apps show, and the settings of the subscription.
 - [Client apps](Client-apps): Which app to recommend on each platform, what each one receives from the subscription, the one-tap add links and their fallbacks, and how to set the apps up in the admin and through MCP. kl!ck is the desktop app Mistgate recommends.
@@ -93,6 +94,7 @@ Website: [mistgate.app](https://mistgate.app) · Repository: [Mistgate/mistgate]
 - [VLESS и Hysteria2 на одной ноде](VLESS-и-Hysteria2-на-одной-ноде): Где слушают Hysteria2 и VLESS на общей ноде, что происходит, когда обоим нужен TCP 443, как от этого зависит продление Let's Encrypt и как сначала попробовать VLESS на нескольких людях.
 - [AmneziaWG](AmneziaWG-%28RU%29): Профили AmneziaWG 3.1 и 2.0, их параметры и виды маскировки, бэкенды ноды (userspace и модуль ядра) и ключи на каждое устройство, которые люди импортируют в AmneziaVPN.
 - [WARP](WARP-%28RU%29): Как выпустить трафик профиля через Cloudflare WARP, как получить аккаунт для ноды, что значит «закрыто при сбое» и как читать и чинить связь WARP.
+- [Ретрансляция через ноду входа](Ретрансляция-через-ноду-входа): Когда ретрансляция помогает тем, у кого сеть блокирует ноду за границей, чего она не решает, что видит нода входа, как добавить и проверить ретрансляцию, второй сервер в подписках и ограничения.
 - [Пользователи и группы](Пользователи-и-группы): Как создавать пользователей и управлять ими (лимиты, срок, трафик, устройства, доступ), что даёт группа и как переводить людей между группами.
 - [Подписки](Подписки): Одна ссылка на человека для всех приложений: какой формат получает каждое приложение и как панель это решает, как называются серверы, что показывают приложения и какие у подписки настройки.
 - [Приложения-клиенты](Приложения-клиенты): Какое приложение рекомендовать на какой платформе, что получает каждое из подписки, ссылки «добавить в одно касание» и что делать, если они не сработали, как настроить приложения в админке и через MCP. kl!ck — десктопное приложение, которое рекомендует Mistgate.
@@ -152,6 +154,7 @@ Website: [mistgate.app](https://mistgate.app) · Repository: [Mistgate/mistgate]
 - [在同一节点上运行 VLESS 和 Hysteria2](在同一节点上运行-VLESS-和-Hysteria2): 了解 Hysteria2 和 VLESS 在同一节点上使用哪些端口、两者同时需要 TCP 443 时会发生什么、Let’s Encrypt 续期与端口的关系，以及如何先让少数用户试用 VLESS。
 - [AmneziaWG](AmneziaWG-%28ZH%29): 了解 AmneziaWG 3.1 和 2.0 协议配置、参数和伪装样式、节点的用户态与内核后端，以及用户导入 AmneziaVPN 的设备密钥。
 - [WARP](WARP-%28ZH%29): 了解如何让协议配置的流量经 Cloudflare WARP 出口、如何为节点获取账户、「停止转发（不回退直连）」的含义，以及如何查看和修复 WARP 连接。
+- [经入口节点中转](经入口节点中转): 中转在什么情况下能帮到网络封锁了境外节点的用户、它解决不了什么、入口节点能看到什么、如何添加和检测中转、订阅里多出的第二个服务器，以及它的限制。
 - [用户与分组](用户与分组): 如何创建和管理用户（配额、有效期、流量、设备和访问权限）、分组的作用，以及如何在分组间移动用户。
 - [订阅](订阅): 每位用户使用一个链接访问所有应用：每个应用会获取哪种格式、面板如何决定、服务器如何命名、应用会显示什么，以及订阅的各项设置。
 - [客户端应用](客户端应用): 各个平台适合推荐哪些应用、每个应用从订阅中获取什么内容、一键添加链接及其备用方式，以及如何在管理后台和通过 MCP 配置应用。Mistgate 推荐的桌面应用是 kl!ck。

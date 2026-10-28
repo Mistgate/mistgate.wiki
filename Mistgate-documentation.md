@@ -43,6 +43,7 @@ Mistgate is a self-hosted panel for your own VPN fleet: one binary for the panel
 - [VLESS and Hysteria2 on one node](VLESS-and-Hysteria2-on-one-node): who listens where, what happens to the Hysteria2 site and to Let's Encrypt when VLESS takes TCP 443, and how to try VLESS with a few people.
 - [AmneziaWG](AmneziaWG): AmneziaWG 2.0 and 3.1 profiles, userspace or the kernel module, devices and keys.
 - [WARP](WARP): sending a profile's traffic out through Cloudflare WARP.
+- [Relays through an entry node](Relays-through-an-entry-node): when a relay helps people whose network blocks a node, what it cannot solve, what the entry sees, and how to add one.
 - [Users and groups](Users-and-groups): users, groups, devices, traffic limits and terms.
 - [Subscriptions](Subscriptions): one link per person and which format each app gets.
 - [Client apps](Client-apps): which app on which platform, what each receives, one-tap add links, kl!ck, and setting the apps up in the admin and through MCP.
