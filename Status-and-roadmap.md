@@ -122,7 +122,7 @@ A DNS preset with which the apps drop ad and tracker domains themselves, by the 
 
 ### Decoys that look like an ordinary self-hosted service
 
-Built-in decoy sites in the style of a status page, a file share or a service's sign-in page, different on every installation so that probers cannot recognise them; a sign-in there always fails and keeps nothing.
+Built-in decoy sites in the style of a status page, a file share or a service's sign-in page, different on every installation, down to the 404, 429 and robots.txt answers, so that probers cannot recognise them; a sign-in there always fails and keeps nothing.
 
 ### The Cloudflare edition on a real account
 
@@ -140,6 +140,14 @@ Bring to the six-Worker edition what it does not have yet:
 - client-eye tunnel checks;
 - node and panel updates from the admin;
 - live node logs, an Own site decoy for a node, and WARP registration.
+
+### Install from cloud-init
+
+An unattended install of the panel and of a node from a cloud server's user-data, with ready examples for common clouds.
+
+### The doctor checks security updates
+
+A doctor item that warns when the server's automatic security updates are off, with a fix that turns them on.
 
 ## Later
 
