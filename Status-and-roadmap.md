@@ -1,20 +1,19 @@
 *What Mistgate releases already do, what is being tested now, what comes next and what 1.0 needs, and the known limits of the current release.*
 
-Mistgate is in **beta**; the current release is `v0.1.65`. It runs in production, but the API, the stored settings and the node protocol may still change before 1.0. The rest of these docs describe only what the code does today; the plans are on this page. The plans have no dates: "Next" and "Later" give the order, not a schedule.
+Mistgate is in **beta**; the current release is `v0.1.66`. It runs in production, but the API, the stored settings and the node protocol may still change before 1.0. The rest of these docs describe only what the code does today; the plans are on this page. The plans have no dates: "Next" and "Later" give the order, not a schedule.
 
 ## Released
 
-*v0.1.0 – v0.1.65*
+*v0.1.0 – v0.1.66*
 
 Everything below is in a release and in the docs. First what the current release brought, then the rest by admin section.
 
 ### New in the current release
 
-`v0.1.65`
+`v0.1.66`
 
-- **Relays through an entry node.** When some networks cannot reach a server, people get to it through another of your nodes, which only forwards the encrypted traffic. The panel checks the path before a relay is switched on, watches it every 5 minutes and alerts when it breaks; subscriptions get a "… via RU" copy of the server. See [Relays](Relays-through-an-entry-node).
-- **Ways in** on the node page draws how people reach the node as a line, with **Add a way in…** for a node that some networks cannot open. See [Nodes](Nodes).
-- **Reachability over IPv6** through Globalping, a doctor fix for hosts whose firewall drops forwarded traffic, and on VLESS and Hysteria2 an IP the app asked for stays the destination. See [Reachability](Reachability).
+- **IPv6 entry.** A node can give people whose network blocks its IPv4 address one more server at one of its own IPv6 addresses, in every subscription format; the panel checks the address from outside before it is turned on. In this version it is turned on through MCP; its card in the admin comes next. See [Nodes](Nodes#ipv6-entry).
+- **Security fixes from an audit.** Nodes on the link enrol without sending their token and, with a current panel, encrypt their sessions end to end; only the owner moves a node to another address; and smaller fixes to sign-out, passkeys, backups and the node journal. See [Security](Security#how-nodes-reach-the-panel).
 
 ### Profiles
 
@@ -32,6 +31,7 @@ Everything below is in a release and in the docs. First what the current release
 - [Measuring the network capacity](Nodes#measuring-the-network-capacity) of a node's link.
 - [A decoy site per node](Your-own-decoy-site#nodes-three-options): the built-in one, the panel's site or an archive of its own.
 - [Relays through an entry node](Relays-through-an-entry-node): checked before they are switched on, watched every 5 minutes, a copy of the server in subscriptions.
+- [IPv6 entry](Nodes#ipv6-entry): the node's servers at one of its IPv6 addresses, checked from outside before they are turned on (through MCP for now).
 
 ### Users
 
@@ -78,7 +78,7 @@ Everything below is in a release and in the docs. First what the current release
 
 ## Now
 
-*v0.1.34 – v0.1.65*
+*v0.1.34 – v0.1.66*
 
 What the latest releases added is being tested in production; fixes and corrections to the docs come out of it.
 
@@ -106,13 +106,17 @@ Every source is off by default. Switch one on and watch the *From Russia* column
 
 New in v0.1.65. The panel checks a relay from outside the country, so a freeze that only people inside see shows up in kl!ck reports and bsbord, not in the panel's own check. See [Relays](Relays-through-an-entry-node).
 
+### IPv6 entry in production
+
+New in v0.1.66. It is turned on through MCP for now, and only on a node whose IPv6 works at the hoster. Whether people inside a country actually get through over it shows first in kl!ck reports. See [IPv6 entry](Nodes#ipv6-entry).
+
 ## Next
 
 The next items in the queue.
 
 ### IPv6 for reachability and as a way in
 
-Reachability checks over IPv6 (in the latest release), then an IPv6 entry for people whose network blocks a node's IPv4, and a new IPv6 address in one click.
+Reachability checks over IPv6 and the IPv6 entry (through MCP) are in the latest releases; next the entry's card in the admin and a new IPv6 address in one click.
 
 ### Where your people are
 
