@@ -1,18 +1,19 @@
 *What Mistgate releases already do, what is being tested now, what comes next and what 1.0 needs, and the known limits of the current release.*
 
-Mistgate is in **beta**; the current release is `v0.1.68`. It runs in production, but the API, the stored settings and the node protocol may still change before 1.0. The rest of these docs describe only what the code does today; the plans are on this page. The plans have no dates: "Next" and "Later" give the order, not a schedule.
+Mistgate is in **beta**; the current release is `v0.1.69`. It runs in production, but the API, the stored settings and the node protocol may still change before 1.0. The rest of these docs describe only what the code does today; the plans are on this page. The plans have no dates: "Next" and "Later" give the order, not a schedule.
 
 ## Released
 
-*v0.1.0 – v0.1.68*
+*v0.1.0 – v0.1.69*
 
 Everything below is in a release and in the docs. First what the current release brought, then the rest by admin section.
 
 ### New in the current release
 
-`v0.1.68`
+`v0.1.69`
 
-- **Nodes per group.** A group now decides which nodes its people reach, not only which profiles they get: turn a node off in the group and its servers leave every subscription format of everyone in it, the devices' keys stop going to it, and relays through it are not offered. New nodes stay on. See [Users and groups](Users-and-groups#the-groups-tab).
+- **The Telegram proxy (MTProto), experimental.** A node can now be a proxy for the Telegram app: Fake TLS that looks like an ordinary HTTPS site to anyone watching, the node's own domain or another site of your choice as the name in the handshake, and the decoy site for everyone without a key. Each person gets one Telegram key, made on request from their card; it does not count against the device limit, and the `tg://` links are on the person's own page, never in a VPN subscription. The panel checks the server the way Telegram connects. See [MTProto](MTProto-%28Telegram-proxy%29).
+- **Profiles** are a table with filters, and a new profile starts with a choice of protocol, then its form. See [Profiles](Profiles).
 
 ### Profiles
 
@@ -20,6 +21,7 @@ Everything below is in a release and in the docs. First what the current release
 - [AmneziaWG](AmneziaWG) 2.0 and 3.1 in userspace or as a kernel module, several profiles per node.
 - [VLESS](VLESS-REALITY) on xray-core: REALITY over XHTTP or TCP (RAW + Vision), with the node's own site or another site as the target; TLS over XHTTP or WebSocket, direct or behind a CDN.
 - [VLESS and Hysteria2 on one node](VLESS-and-Hysteria2-on-one-node), TCP 443 included.
+- [MTProto](MTProto-%28Telegram-proxy%29), experimental: a proxy for the Telegram app with Fake TLS, one key per person.
 
 ### Nodes
 
@@ -77,7 +79,7 @@ Everything below is in a release and in the docs. First what the current release
 
 ## Now
 
-*v0.1.34 – v0.1.68*
+*v0.1.34 – v0.1.69*
 
 What the latest releases added is being tested in production; fixes and corrections to the docs come out of it.
 
@@ -120,6 +122,10 @@ New in v0.1.67. It installs a package on the server: try it on one node first an
 ### Nodes per group in production
 
 New in v0.1.68. Turning a node off for a group takes it away from everyone in it at once, even from a person who has that node ticked on their own card: a profile on it stops reaching them. See [Users and groups](Users-and-groups#the-groups-tab).
+
+### MTProto in production
+
+New in v0.1.69 and experimental. It has not been tried against real blocking yet: give the link to one or two people first and check that Telegram connects from their networks before you hand it out widely. See [MTProto](MTProto-%28Telegram-proxy%29).
 
 ## Next
 
@@ -176,7 +182,7 @@ The split-rule editor suggests every category of the lists, not only countries.
 
 ### More protocols
 
-Candidates: TUIC, NaiveProxy, MASQUE and MTProto (a Telegram proxy). Each plugs into the same subscription link through the protocol contract.
+Candidates: TUIC, NaiveProxy and MASQUE. Each plugs into the same subscription link through the protocol contract.
 
 ### A Telegram bot beyond alerts
 
