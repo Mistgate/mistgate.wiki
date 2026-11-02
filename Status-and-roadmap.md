@@ -1,18 +1,19 @@
 *What Mistgate releases already do, what is being tested now, what comes next and what 1.0 needs, and the known limits of the current release.*
 
-Mistgate is in **beta**; the current release is `v0.1.70`. It runs in production, but the API, the stored settings and the node protocol may still change before 1.0. The rest of these docs describe only what the code does today; the plans are on this page. The plans have no dates: "Next" and "Later" give the order, not a schedule.
+Mistgate is in **beta**; the current release is `v0.1.71`. It runs in production, but the API, the stored settings and the node protocol may still change before 1.0. The rest of these docs describe only what the code does today; the plans are on this page. The plans have no dates: "Next" and "Later" give the order, not a schedule.
 
 ## Released
 
-*v0.1.0 – v0.1.70*
+*v0.1.0 – v0.1.71*
 
 Everything below is in a release and in the docs. First what the current release brought, then the rest by admin section.
 
 ### New in the current release
 
-`v0.1.70`
+`v0.1.71`
 
-- **Fixes for the Telegram proxy.** The health check of an MTProto server no longer times out on a working proxy, and an MTProto profile goes only to node agents that can run it, so a node with an older agent keeps taking every other change. See [MTProto](MTProto-%28Telegram-proxy%29#add-a-profile).
+- **A calmer Health page.** Alerts fold to one line and open on a click; the UDP-loss and check alerts of one node share one card with a table of their ports; a long list of networks becomes a short line with the full list one click away; a card has one primary button, the fix; muted alerts fold into their own section; History shows one row per event across nodes, by day, with **Show more**. See [Health](Health#buttons-on-an-alert).
+- **Profiles at a glance.** The profile page shows the protocol and its facts by the title, flags and places of its nodes, groups in their colours and each group's share of people; the new-profile cards and the profiles list are quieter. The person's own page says when Telegram last used the Telegram key.
 
 ### Profiles
 
@@ -78,7 +79,7 @@ Everything below is in a release and in the docs. First what the current release
 
 ## Now
 
-*v0.1.34 – v0.1.70*
+*v0.1.34 – v0.1.71*
 
 What the latest releases added is being tested in production; fixes and corrections to the docs come out of it.
 
