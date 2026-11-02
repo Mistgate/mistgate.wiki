@@ -2,6 +2,8 @@
 
 Mistgate is a self-hosted panel for a small VPN fleet that you run on your own servers. This page explains what it does, what it does not do, and the concepts the rest of the documentation is built on.
 
+[![A Mistgate demo: a node is added over SSH from the browser, comes online with a profile and appears at once on a person's page](https://raw.githubusercontent.com/Mistgate/mistgate/main/docs/images/video/hero-poster-en.webp)](https://mistgate.app/video/hero-en.mp4)
+
 ## What Mistgate is
 
 - **Two programs, no Docker.** `mistgate` is the panel. `mistgate-node` is the agent that runs on every VPN server. Both are single Go binaries for Linux (amd64 and arm64).

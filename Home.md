@@ -1,6 +1,6 @@
 # Mistgate documentation · Документация Mistgate · Mistgate 文档
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Mistgate/mistgate/main/docs/images/readme/demo-dark.webp"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Mistgate/mistgate/main/docs/images/readme/demo-light.webp"><img alt="A demo of the Mistgate admin: a new node is added, checked and comes online, and it appears on the person's page at once" src="https://raw.githubusercontent.com/Mistgate/mistgate/main/docs/images/readme/demo-dark.webp" width="100%"></picture>
+<img alt="A demo of the Mistgate admin: a new node is added, checked and comes online, and it appears on the person's page at once" src="https://raw.githubusercontent.com/Mistgate/mistgate/main/docs/images/video/hero-en.webp" width="100%">
 
 **Mistgate** is a self-hosted panel for your own VPN fleet: one binary for the panel, one for the node agent, Hysteria2 and AmneziaWG in one subscription.
 

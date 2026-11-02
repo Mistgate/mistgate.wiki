@@ -2,6 +2,8 @@
 
 Mistgate watches the fleet from two sides. The panel connects to every profile on every node the way a client app does (client-eye checks), and the agent on every node checks its own host (the node doctor). Alerts are derived from both and from the state of the nodes. Everything is on the **Health** page, in the tabs **Alerts**, **Checks** and **Doctor**; the node page has its own **Doctor** tab and shows the checks of that node on its **Overview** tab.
 
+[![Health: the folded alerts, the doctor's one-click fix and the check turning green](https://raw.githubusercontent.com/Mistgate/mistgate/main/docs/images/video/health-poster-en.webp)](https://mistgate.app/video/health-en.mp4)
+
 ## Client-eye checks
 
 ### How a check works
