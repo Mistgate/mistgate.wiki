@@ -32,6 +32,7 @@ Website: [mistgate.app](https://mistgate.app) · Repository: [Mistgate/mistgate]
 - [Hysteria2](Hysteria2): Every Hysteria2 setting in the profile editor, how the node handles the traffic, and what the apps receive and need.
 - [VLESS REALITY](VLESS-REALITY): The VLESS profile: REALITY on TCP and XHTTP, or TLS with XHTTP and WebSocket, direct or behind a CDN. When to choose it over Hysteria2, every setting, the REALITY target, ports, and what the apps receive and need.
 - [VLESS and Hysteria2 on one node](VLESS-and-Hysteria2-on-one-node): Where Hysteria2 and VLESS listen on a shared node, what happens when both want TCP 443, how Let's Encrypt renewal depends on it, and how to try VLESS with a few people first.
+- [MTProto (Telegram proxy)](MTProto-%28Telegram-proxy%29): The MTProto profile: a proxy for the Telegram app only, behind Fake TLS. When it helps and where it does not, the two choices of the name in the handshake, adding a profile, giving a person the link, re-issuing and revoking the key, relays, what the health check proves, and what is not built yet.
 - [AmneziaWG](AmneziaWG): AmneziaWG 3.1 and 2.0 profiles, their parameters and mimicry looks, the userspace and kernel backends of a node, and the per-device keys people import into AmneziaVPN.
 - [WARP](WARP): How to send a profile's traffic out through Cloudflare WARP, how to get an account for a node, what fail-closed means, and how to read and fix the WARP link.
 - [Relays through an entry node](Relays-through-an-entry-node): When a relay helps people whose network blocks a node abroad, what it does not solve, what the entry node can see, how to add and check one, the second server it adds to subscriptions, and its limits.
@@ -92,6 +93,7 @@ Website: [mistgate.app](https://mistgate.app) · Repository: [Mistgate/mistgate]
 - [Hysteria2](Hysteria2-%28RU%29): Все настройки Hysteria2 в редакторе профиля, как нода обращается с трафиком и что получают и что требуют приложения.
 - [VLESS REALITY](VLESS-REALITY-%28RU%29): Профиль VLESS: REALITY поверх TCP и XHTTP или TLS с XHTTP и WebSocket, напрямую или за CDN. Когда выбирать его вместо Hysteria2, все настройки, цель REALITY, порты и что получают и что требуют приложения.
 - [VLESS и Hysteria2 на одной ноде](VLESS-и-Hysteria2-на-одной-ноде): Где слушают Hysteria2 и VLESS на общей ноде, что происходит, когда обоим нужен TCP 443, как от этого зависит продление Let's Encrypt и как сначала попробовать VLESS на нескольких людях.
+- [MTProto (прокси для Telegram)](MTProto-%28прокси-для-Telegram%29): Профиль MTProto: прокси только для приложения Telegram за Fake TLS. Когда он выручает и где бессилен, два варианта имени в рукопожатии, добавление профиля, как дать человеку ссылку, перевыпуск и отзыв ключа, ретрансляции, что доказывает проверка здоровья и что ещё не сделано.
 - [AmneziaWG](AmneziaWG-%28RU%29): Профили AmneziaWG 3.1 и 2.0, их параметры и виды маскировки, бэкенды ноды (userspace и модуль ядра) и ключи на каждое устройство, которые люди импортируют в AmneziaVPN.
 - [WARP](WARP-%28RU%29): Как выпустить трафик профиля через Cloudflare WARP, как получить аккаунт для ноды, что значит «закрыто при сбое» и как читать и чинить связь WARP.
 - [Ретрансляция через ноду входа](Ретрансляция-через-ноду-входа): Когда ретрансляция помогает тем, у кого сеть блокирует ноду за границей, чего она не решает, что видит нода входа, как добавить и проверить ретрансляцию, второй сервер в подписках и ограничения.
@@ -152,6 +154,7 @@ Website: [mistgate.app](https://mistgate.app) · Repository: [Mistgate/mistgate]
 - [Hysteria2](Hysteria2-%28ZH%29): 了解 Hysteria2 协议配置编辑器中的所有设置、节点如何处理流量，以及应用会收到和需要什么。
 - [VLESS REALITY](VLESS-REALITY-%28ZH%29): VLESS 协议配置：通过 TCP 和 XHTTP 使用 REALITY，或通过 XHTTP 和 WebSocket 使用 TLS，可直连或经 CDN 连接。了解何时选择它而不是 Hysteria2、各项设置、REALITY 目标、端口，以及应用会收到和需要什么。
 - [在同一节点上运行 VLESS 和 Hysteria2](在同一节点上运行-VLESS-和-Hysteria2): 了解 Hysteria2 和 VLESS 在同一节点上使用哪些端口、两者同时需要 TCP 443 时会发生什么、Let’s Encrypt 续期与端口的关系，以及如何先让少数用户试用 VLESS。
+- [MTProto（Telegram 代理）](MTProto（Telegram-代理）): MTProto 协议配置：只供 Telegram 应用使用、位于 Fake TLS 之后的代理。何时有用、哪里无效，握手中名称的两种选择，添加协议配置，把链接交给用户，重新签发和吊销密钥，中转，运行状况检测能证明什么，以及哪些功能尚未实现。
 - [AmneziaWG](AmneziaWG-%28ZH%29): 了解 AmneziaWG 3.1 和 2.0 协议配置、参数和伪装样式、节点的用户态与内核后端，以及用户导入 AmneziaVPN 的设备密钥。
 - [WARP](WARP-%28ZH%29): 了解如何让协议配置的流量经 Cloudflare WARP 出口、如何为节点获取账户、「停止转发（不回退直连）」的含义，以及如何查看和修复 WARP 连接。
 - [经入口节点中转](经入口节点中转): 中转在什么情况下能帮到网络封锁了境外节点的用户、它解决不了什么、入口节点能看到什么、如何添加和检测中转、订阅里多出的第二个服务器，以及它的限制。

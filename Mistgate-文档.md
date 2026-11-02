@@ -41,6 +41,7 @@ Mistgate 是供你管理自己的 VPN 集群的自托管面板：一个二进制
 - [Hysteria2](Hysteria2-%28ZH%29)：Hysteria2 协议配置设置、证书和混淆。
 - [VLESS REALITY](VLESS-REALITY-%28ZH%29)：TCP 和 XHTTP 上的 VLESS 协议配置、何时选择它而不是 Hysteria2、如何选择 REALITY 目标、端口和应用。
 - [同一节点上的 VLESS 与 Hysteria2](在同一节点上运行-VLESS-和-Hysteria2)：分别由什么监听端口、VLESS 占用 TCP 443 时 Hysteria2 站点和 Let’s Encrypt 会发生什么，以及如何让少数用户试用 VLESS。
+- [MTProto（Telegram 代理）](MTProto（Telegram-代理）)：仅供 Telegram 应用使用的代理（实验性）：握手中名称的两种选择、用户的密钥和链接、中转，以及它的局限。
 - [AmneziaWG](AmneziaWG-%28ZH%29)：AmneziaWG 2.0 和 3.1 协议配置、用户态或内核模块、设备和密钥。
 - [WARP](WARP-%28ZH%29)：通过 Cloudflare WARP 转发协议配置的流量。
 - [经入口节点中转](经入口节点中转)：中转何时能帮到网络封锁了节点的用户、它解决不了什么、入口能看到什么，以及如何添加。
