@@ -23,7 +23,7 @@ Website: [mistgate.app](https://mistgate.app) · Repository: [Mistgate/mistgate]
 - [Install the panel](Install-the-panel): Download or build Mistgate, prepare the panel with mistgate setup, run it under systemd and sign in for the first time.
 - [Install the Cloudflare edition](Install-the-Cloudflare-edition): Run the panel on Cloudflare Workers instead of a server with mistgate edge deploy: what you need, the API token, the key file you must back up, the first sign-in and what is not available yet. A preview.
 - [Add a node](Add-a-node): Choose between the SSH installation and the manual install, enroll a server with a one-time command, watch it come online, and remove it cleanly later.
-- [Install a node over SSH](Install-a-node-over-SSH): Let the panel install the node agent on a fresh server over SSH, follow, cancel and retry install jobs, and manage the saved SSH access.
+- [Install a node over SSH](Install-a-node-over-SSH): Let the panel install the node agent on a fresh server over SSH with its own key or a password, follow, cancel and retry install jobs, and manage the saved SSH access.
 - [AI agent guide](AI-agent-guide): Three ready prompts; install the panel with a shell-capable agent, add nodes and run the fleet through MCP, and contribute to the code with a coding agent.
 - [First users](First-users): The shortest path from a panel with one connected node to a person with a working connection.
 
@@ -84,7 +84,7 @@ Website: [mistgate.app](https://mistgate.app) · Repository: [Mistgate/mistgate]
 - [Установка панели](Установка-панели): Как скачать или собрать Mistgate, подготовить панель командой mistgate setup, запустить её под systemd и войти в первый раз.
 - [Установка Cloudflare-версии](Установка-Cloudflare-версии): Как запустить панель на Cloudflare Workers вместо сервера командой mistgate edge deploy: что нужно, API-токен, файл с ключами, который обязательно сохранить, первый вход и что пока недоступно. Предварительная версия.
 - [Добавление ноды](Добавление-ноды): Как выбрать между установкой по SSH и ручной установкой, подключить сервер одноразовой командой, дождаться, пока он выйдет на связь, и потом аккуратно его убрать.
-- [Установка ноды по SSH](Установка-ноды-по-SSH): Как панель сама ставит агента ноды на новый сервер по SSH, как следить за заданиями установки, отменять и повторять их и как устроен сохранённый SSH-доступ.
+- [Установка ноды по SSH](Установка-ноды-по-SSH): Как панель сама ставит агента ноды на новый сервер по SSH своим ключом или паролем, как следить за заданиями установки, отменять и повторять их и как устроен сохранённый SSH-доступ.
 - [Инструкция для AI-агента](Инструкция-для-AI-агента): Три готовых промпта; установить панель с агентом, который умеет выполнять команды, подключать ноды и вести флот через MCP и дорабатывать код с coding-агентом.
 - [Первые пользователи](Первые-пользователи): Самый короткий путь от панели с одной подключённой нодой до человека с рабочим подключением.
 
@@ -145,7 +145,7 @@ Website: [mistgate.app](https://mistgate.app) · Repository: [Mistgate/mistgate]
 - [安装面板](安装面板): 下载或构建 Mistgate，使用 mistgate setup 准备面板，通过 systemd 运行，并首次登录。
 - [安装 Cloudflare 版](安装-Cloudflare-版): 使用 mistgate edge deploy 在 Cloudflare 上运行面板，无需服务器；介绍所需条件、API 令牌、必须备份的密钥文件、首次登录和当前不可用的功能。这是预览版。
 - [添加节点](添加节点): 选择 SSH 安装或手动安装，使用一次性命令注册服务器，查看节点上线情况，并在之后彻底移除节点。
-- [通过 SSH 安装节点](通过-SSH-安装节点): 让面板通过 SSH 在新服务器上安装节点 Agent，跟踪、取消和重试安装任务，并管理已保存的 SSH 凭据。
+- [通过 SSH 安装节点](通过-SSH-安装节点): 让面板通过 SSH，使用自己的密钥或密码在新服务器上安装节点 Agent，跟踪、取消和重试安装任务，并管理已保存的 SSH 凭据。
 - [AI 智能体指南](AI-智能体指南): 三段现成提示词：使用可运行 shell 命令的智能体安装面板，通过 MCP 添加节点并管理集群，以及使用编码智能体参与代码开发。
 - [首批用户](首批用户): 从已有一台已连接节点的面板开始，尽快让用户建立可用连接。
 

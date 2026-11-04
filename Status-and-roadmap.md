@@ -216,7 +216,7 @@ The API, API tokens and MCP tools without breaking changes within 1.x. See [API]
 
 - Client-eye checks skip VLESS when the node agent does not report the required capability. Agents before v0.1.34 have no VLESS engine; TLS profiles also require `vless-tls/1` (v0.1.36 or later).
 - **Check ports** looks from one vantage point: another node of the fleet or the panel host. On VLESS ports it runs a TLS handshake with the expected name, not a REALITY handshake.
-- The SSH installation logs in with a password only (keyboard-interactive included); key login is not supported. Use the [manual install](Add-a-node) for such servers.
+- The SSH installation logs in with the panel's own key or a password. The owner's own private key at install, managing `authorized_keys` and closing password login in sshd are not there yet. See [Install a node over SSH](Install-a-node-over-SSH).
 - MCP can now create and update profiles and deploy them to nodes and groups with the owner's approval; create groups in the admin first.
 - Backups go to Cloudflare R2 only, and a restore is the offline `mistgate backup restore` command into a new data directory.
 - The panel does not create a Cloudflare account, a bucket or a token: you supply a bucket-scoped token with read, write and delete access.
