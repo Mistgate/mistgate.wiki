@@ -45,6 +45,7 @@ Website: [mistgate.app](https://mistgate.app) · Repository: [Mistgate/mistgate]
 - [DNS](DNS): What a DNS preset is, how split DNS works, which preset applies to a person, the DNS a person picks for the apps on the link and per server, how each app receives it, and when a change reaches people.
 - [Torrent protection](Torrent-protection): The per-node BitTorrent blocker, what it recognises, how it blocks on AmneziaWG and Hysteria2, what its events show and what it cannot catch.
 - [Your own decoy site](Your-own-decoy-site): Why to replace the built-in decoy page with a small site of your own, what a good one looks like, how to install it with --decoy-dir, and a ready prompt that has an AI agent invent a unique site.
+- [Assistant](Assistant): A cloud model in the admin that answers about your nodes, people and errors and prepares changes you apply. Providers, where the data goes, memory, limits and safety.
 
 ### Operations
 
@@ -106,6 +107,7 @@ Website: [mistgate.app](https://mistgate.app) · Repository: [Mistgate/mistgate]
 - [DNS](DNS-%28RU%29): Что такое DNS-пресет, как работает раздельный DNS (сплит), какой пресет действует у человека, какой DNS человек выбирает для приложений по ссылке и по серверам, как его получает каждое приложение и когда изменения доходят до людей.
 - [Защита от торрентов](Защита-от-торрентов): Блокировка BitTorrent на отдельной ноде — что она распознаёт, как блокирует на AmneziaWG и Hysteria2, что показывают её события и чего она поймать не может.
 - [Свой сайт-ширма](Свой-сайт-ширма): Зачем заменить встроенную страницу-ширму своим небольшим сайтом, каким он должен быть, как подключить его через --decoy-dir и готовый промпт, по которому AI-агент придумает уникальный сайт.
+- [Ассистент](Ассистент): Облачная модель в админке, которая отвечает про ваши ноды, людей и ошибки и готовит изменения, а применяете их вы. Провайдеры, куда уходят данные, память, лимиты и безопасность.
 
 ### Эксплуатация
 
@@ -167,6 +169,7 @@ Website: [mistgate.app](https://mistgate.app) · Repository: [Mistgate/mistgate]
 - [DNS](DNS-%28ZH%29): DNS 预设是什么、DNS 分流如何工作、用户适用哪个预设、用户为订阅类应用和每台服务器选择的 DNS、各应用如何获取 DNS，以及更改何时会生效。
 - [BT 下载拦截](BT-下载拦截): 按节点启用的 BitTorrent 拦截功能、可识别的流量、它如何拦截 AmneziaWG 和 Hysteria2 流量、事件显示的内容，以及它无法拦截的情况。
 - [自有伪装站点](自有伪装站点): 为什么要用自有小型站点替换内置伪装页面、怎样的站点比较合适、如何通过 --decoy-dir 安装，以及可供 AI 智能体创建独特站点的现成提示词。
+- [助手](助手): 管理后台中的云端模型，回答有关节点、用户和错误的问题，并准备更改供你应用。提供商、数据去向、记忆、限制与安全。
 
 ### 运维
 
