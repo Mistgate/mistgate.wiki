@@ -1,19 +1,19 @@
 *What Mistgate releases already do, what is being tested now, what comes next and what 1.0 needs, and the known limits of the current release.*
 
-Mistgate is in **beta**; the current release is `v0.1.79`. It runs in production, but the API, the stored settings and the node protocol may still change before 1.0. The rest of these docs describe only what the code does today; the plans are on this page. The plans have no dates: "Next" and "Later" give the order, not a schedule.
+Mistgate is in **beta**; the current release is `v0.1.78`. It runs in production, but the API, the stored settings and the node protocol may still change before 1.0. The rest of these docs describe only what the code does today; the plans are on this page. The plans have no dates: "Next" and "Later" give the order, not a schedule.
 
 ## Released
 
-*v0.1.0 – v0.1.79*
+*v0.1.0 – v0.1.78*
 
 Everything below is in a release and in the docs. First what the current release brought, then the rest by admin section.
 
 ### New in the current release
 
-`v0.1.79`
+`v0.1.78`
 
-- **Unknown keys on VLESS.** A connection with a key the node does not know (a removed device, an old subscription) is counted under the profile and named in the node's log, so an app with a stale key shows even while the panel's checks pass. Needs the agent v0.1.79. See [Nodes](Nodes#profiles).
-- **Mobile data and stale keys in Troubleshooting.** Why an app that works on Wi-Fi can fail on mobile data, and what to do when one person's app fails while every check is green: see [Troubleshooting](Troubleshooting).
+- **The owner's notes in the Nodes list.** A node's notes show under its name in the table and on the mobile cards, the first two lines with the full text on hover; user pages and subscriptions never carry them. See [Nodes](Nodes#the-nodes-list).
+- **Nodes in mainland China.** China is in the country list, and on a node there the doctor checks `www.baidu.com` and offers AliDNS + DNSPod, as it checks `gosuslugi.ru` and offers Yandex DNS on a node in Russia. See [Health](Health).
 
 ### Profiles
 
@@ -79,7 +79,7 @@ Everything below is in a release and in the docs. First what the current release
 
 ## Now
 
-*v0.1.34 – v0.1.79*
+*v0.1.34 – v0.1.78*
 
 What the latest releases added is being tested in production; fixes and corrections to the docs come out of it.
 
