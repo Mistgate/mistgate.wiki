@@ -100,7 +100,7 @@ claude mcp add --transport http mistgate https://panel.example.com/<prefix>/mcp 
 | `node_metrics` | 只读 | 节点当前的 CPU、RAM、磁盘和网络数据、今日流量、各协议的在线用户，以及今日流量最高的用户。带 `hours`（1 到 720）时还返回按小时的主机负载（CPU 均值与峰值、softirq、RAM、网络、会话；超过 96 小时的窗口按 `bucket_hours` 分组）以及整个窗口的峰值及其所在小时。面板保留 90 天。 对于上报这些数据的 Agent，`resources` 还包含 CPU steal 和 I/O 等待、交换分区、连接跟踪表（条目数、上限、使用率）、TCP 和 UDP 套接字、网卡链路速率以及 Agent 进程本身（CPU、内存、goroutine、线程、打开的文件数与上限）；没有该字段说明 Agent 太旧，无法上报。不带 `node` 时：为每个未退役的节点返回一行当前指标（不含用户排行和历史；已知时包含 steal、conntrack 使用率以及 Agent 的 CPU 和内存）。随时间变化的负载和余量请用 `capacity_report`。 |
 | `node_runtime` | 只读 | `node`（留空 = 所有节点）。节点实际运行的内容与面板期望的对照：期望与已应用的版本号和哈希（12 个字符）、`in_sync`、`drift` 及起始时间、最近一次应用，以及每个 inbound 的 `enabled`（属于期望状态）、`spec_version`、已应用的规格哈希、已应用与实时状态、最近错误和证书到期时间。`attention` 列出不一致之处：`applied_not_desired`（孤儿 inbound 的样子）、`desired_not_applied`、`failed`、`unknown_running`。不返回地址、证书指纹或密钥；不会联系节点。 |
 | `panel_logs` | 管理员 | 面板自身最近的日志记录（内存环形缓冲，保留最近 5000 条，重启后丢失），最新的在前；地址、秘密名称和形似密钥的值已移除，属性只保留白名单中的键。筛选：`min_level`（`debug`、`info`、`warn`、`error`，默认 `info`）、`minutes`（最多 10080）、`query`（消息或属性值的子串，最长 100 个字符，在清理后的文本中匹配）、`component`（`health`、`fleet`、`http` 等）、`code`（精确的错误码）、`request_id`（管理界面在请求失败时显示的代码）、`limit`（默认 100，最多 500）和 `cursor`（上一页的 `next_cursor`）。`level`、`buffered` 和 `capacity` 说明缓冲区的状态。消息来自面板自己的代码和它处理过的数据：属于不可信文本。 |
-| `capacity_report` | 只读 | 每个节点的负载程度以及还能容纳多少人：`hours`（1 到 720，默认 168）和可选的 `node`（只返回该节点，并附带集群汇总）。每个节点：`status`（`ok`、`busy`、`overloaded`，无数据时为 `unknown`）、最先耗尽的 `bottleneck`（`cpu`、`steal`、`bandwidth`、`ram`、`conntrack`、`disk`）、高峰小时（每小时 CPU 均值最高的小时）及其 CPU 和人数、在线人数峰值、每小时 CPU 峰值的第 95 百分位、steal p95、conntrack 和 RAM 峰值、交换分区、磁盘、流量峰值与节点带宽之比（`capacity_source`：所有者设置的带宽，否则为网卡链路速率）、Agent 自身的 CPU 和内存及其每日增长、按小时最小二乘拟合得出的 `cpu_per_100_people_pct` 和 `mbps_per_person`（数据不足以拟合时 `fit` 为 `few_hours`、`flat` 或 `no_trend`）、`headroom_people`（高峰小时 CPU 达到 80% 之前还能增加的人数）以及 `recommendations`（`code`、`severity`、`params`；`cpu_busy` 的 `target` 是余量最大的节点）。`summary`：各状态的节点数、总余量、负载最高和最空闲的节点。缺少的值表示未知（Agent 太旧，无法上报），而不是零。见[负载](节点#负载)。 |
+| `capacity_report` | 只读 | 每个节点的负载程度以及还能容纳多少人：`hours`（1 到 720，默认 168）和可选的 `node`（只返回该节点，并附带集群汇总）。每个节点：`status`（`ok`、`busy`、`overloaded`，无数据时为 `unknown`）、最先耗尽的 `bottleneck`（`cpu`、`steal`、`bandwidth`、`ram`、`conntrack`、`disk`）、高峰小时（每小时 CPU 均值最高的小时）及其 CPU 和人数、在线人数峰值、每小时 CPU 峰值的第 95 百分位（`cpu_peak_p95_pct`，最高的）和第 75 百分位（`cpu_peak_typical_pct`，大多数小时都低于它：状态看的是它，仅凭峰值永远不会把节点判为过载）、steal p95、conntrack 和 RAM 峰值、交换分区、磁盘、流量峰值与节点带宽之比（`capacity_source`：所有者设置的带宽，否则为网卡链路速率）、Agent 自身的 CPU 和内存及其每日增长、按小时最小二乘拟合得出的 `cpu_per_100_people_pct` 和 `mbps_per_person`（数据不足以拟合时 `fit` 为 `few_hours`、`flat` 或 `no_trend`）、`headroom_people`（高峰小时 CPU 达到 80% 之前还能增加的人数）以及 `recommendations`（`code`、`severity`、`params`；`cpu_busy` 的 `target` 是余量最大的节点）。`summary`：各状态的节点数、总余量、负载最高和最空闲的节点。缺少的值表示未知（Agent 太旧，无法上报），而不是零。见[负载](节点#负载)。 |
 | `panel_resources` | 只读 | 面板自身当前的资源占用：进程（占整台机器的 CPU 百分比、常驻内存、Go 堆和总内存、goroutine、线程、打开的文件数与上限、运行时长）、所在机器（CPU 繁忙、steal 和 I/O 等待、load、RAM、交换分区、数据目录所在磁盘）、数据库（文件和 WAL 大小、页数和空闲页数；最多每分钟测量一次）、已连接的 Agent 数与节点总数，以及 `admin_api`：最近 5 分钟管理 API 的调用（请求数、服务器和客户端错误、p95 毫秒）。 |
 | `retention_status` | 管理员 | 面板保存所存数据的时长：每项设置（`journal_days`、`events_info_days`、`events_warn_days`、`audit_days`、`alerts_days`、`check_samples_hours`、`check_daily_days`、`host_history_days`、`traffic_bucket_days`、`node_traffic_hour_days`）的当前值、默认值、范围和单位。 |
 | `node_debug_logs` | 管理员 | 节点的调试抓取（用 `node_debug_capture_plan` / `_apply` 开始），最早的记录在前。指定抓取（`capture_id`）或节点（它最新的抓取）；两者都不给则返回面板保存的抓取列表（24 小时），最新的在前。抓取会给出 `state`：`running`（时间到了记录才会到达）、`done`，或 `expired`（时间已过而节点始终没有发送）。筛选项：`min_level`（`debug`、`info`、`warn`、`error`）、`source`、`query`（消息或属性值的子串，最多 100 个字符，在清理后的文本上匹配）、`limit`（默认 100，最多 500）和 `cursor`（上一次的 `next_cursor`）。记录在节点和面板中都经过清理：地址为 `<ip>`，没有机密名称和密钥，只有一份简短的属性列表。消息来自节点的引擎：属于不可信文本。 `kernel` 来源会读取从抓取开始前 30 分钟到抓取结束期间的内核日志；防火墙数据包日志只计数，不保存。对于使用内核后端的 AWG 节点，选择 `awg` 会在抓取期间启用模块调试，并在摘要中列出 5 秒内未得到响应的握手发起次数。|
@@ -129,7 +129,7 @@ claude mcp add --transport http mistgate https://panel.example.com/<prefix>/mcp 
 | `user_traffic` | 只读 | 已用流量和配额、最近 14 天的数据，以及按节点和协议划分的流量。 |
 | `user_devices` | 只读 | 设备的类型、平台、型号、系统版本、应用、流量、最后在线时间、在线状态及所在节点、设备 ID 的简短指纹；AmneziaWG 还会返回协议配置和隧道地址；已拉黑的设备单独列出。绝不返回密钥或配置文件。 |
 | `subscription_preview` | 只读 | 客户端（客户端 ID 或 User-Agent）会获取的格式，以及该用户有权访问的协议配置（每个都带有包含它的订阅格式）和节点。不返回订阅内容或链接。 |
-| `subscription_settings_get` | 只读 | 每位用户看到的订阅页面：应用、页面选项、按 User-Agent 下发的有序规则、实例 DNS 默认值、链接应用的 DNS 推荐、链接设备数量限制模式、链接中的 AmneziaWG 开关、Happ 延迟检测设置、服务器名称模板、标题、公告、联系链接和更新间隔。另含共享链接用户和链接 AmneziaWG 密钥的实时数量。不含任何用户的链接或密钥。 |
+| `subscription_settings_get` | 只读 | 每位用户看到的订阅页面：应用、页面选项、按 User-Agent 下发的有序规则、实例 DNS 默认值、链接应用的 DNS 推荐、链接设备数量限制模式、链接中的 AmneziaWG 和自动选择服务器开关、Happ 延迟检测设置、服务器名称模板、标题、公告、联系链接和更新间隔。另含共享链接用户和链接 AmneziaWG 密钥的实时数量。不含任何用户的链接或密钥。 |
 | `alerts_list` | 只读 | 活跃告警；设置 `include_history` 后也会返回已关闭的告警（`window_s` 最长为 30 天）。 `min_severity`（`info`、`warning`、`critical`）和 `kind` 可缩小列表范围。 |
 | `health_summary` | 只读 | 简要统计：已部署的合成检查按最新状态的数量，以及活跃告警按严重程度的数量。单条记录请用 `alerts_list` 或 `checks_results`。 |
 | `reachability_history` | 只读 | 可达性页面的国家、地址族、活跃来源，以及每个节点在 1 到 7 天内按来源给出的判定时间线。`family` 为 4（IPv4）或 6（IPv6）。 |
@@ -170,7 +170,7 @@ claude mcp add --transport http mistgate https://panel.example.com/<prefix>/mcp 
 | `subscription_app_remove` | 操作员 | `platform`、`name` | 始终 |
 | `subscription_rules_set` | 操作员 | 完整的有序 `rules` 列表，每项为 `ua_contains` 加 `format`（`base64_uris`、`user_page`、`decoy`、`mihomo_yaml`、`xray_json`、`singbox_json`）；第一个匹配项生效 | 始终 |
 | `subscription_texts_set` | 操作员 | 仅需更改的字段：`title`、`announcement`、`support_url`、`update_interval_hours`、`server_name_template` | 始终 |
-| `subscription_link_limits_set` | 操作员 | `mode`（`track`、`enforce`、`strict`）、`link_awg`（在链接应用中包含 AmneziaWG），或两者。严格模式的计划会报告将被拒绝的共享链接用户；关闭 `link_awg` 会报告下次拉取时将被移除的链接密钥 | 始终 |
+| `subscription_link_limits_set` | 操作员 | `mode`（`track`、`enforce`、`strict`）、`link_awg`（在链接应用中包含 AmneziaWG）、`link_auto_select`（在 Mihomo 和 sing-box 中添加 Auto 分组），或任意组合。严格模式的计划会报告将被拒绝的共享链接用户；关闭 `link_awg` 会报告下次拉取时将被移除的链接密钥 | 始终 |
 | `subscription_page_set` | 操作员 | 仅需更改的字段：`show_announcement`、`show_support`、`show_qr`、`device_self_service`、`page_password`、`dns_choice`、`happ_ping`（`off`、`tcp`）和 `happ_ping_on_open` | 始终 |
 | `dns_settings_set` | 操作员 | `default_preset_id`、有序的 `link_preset_ids` 和 `link_default_preset_id`；只需提供要更改的字段 | 始终 |
 | `group_create` | 操作员 | `name`，可选 `profile_ids`、`dns_preset_id`（留空则使用实例默认值）、`color` 和 `disabled_node_ids`。分组没有备注和配额字段 | 否 |
@@ -194,6 +194,7 @@ claude mcp add --transport http mistgate https://panel.example.com/<prefix>/mcp 
 | `node_update_schedule` | 管理员 | 计划参数：`node_id`、`local_datetime`（使用 `updates_status` 中的偏移量，格式为 `YYYY-MM-DDTHH:mm`，至少提前一分钟且最多提前一年）；计划会固定受信任的版本和偏移量 | 始终 |
 | `node_update_schedule_cancel` | 管理员 | `node_id` | 始终 |
 | `update_timezone` | 管理员 | `timezone_offset_minutes`（UTC 固定偏移量，范围为 -720 到 840，每次递增 15 分钟；`180` 表示 GMT+3） | 始终 |
+| `update_download_timeout` | 管理员 | `timeout_seconds`（300 到 7200 秒；只影响新发送的更新，已经开始的步骤保留发送时捕获的窗口） | 始终 |
 | `log_level` | 管理员 | `level`（`debug`、`info`、`warn` 或 `error`）。设置面板的日志级别，直到下次重启，之后回到 `--log-level` / `MISTGATE_LOG_LEVEL`。不删除任何内容。 | 否 |
 | `node_debug_capture` | 管理员 | `node`、`level`（`debug` 或 `info`，默认 `debug`）、`sources`（最多 8 个日志来源，如 `agent`、`hysteria2`、`xray`、`awg`、`kernel`；为空表示全部）、`duration_s`（1 至 900，默认 300）。节点必须在线，且其 Agent 声明了 `debug/1`；每个节点同一时间只有一个抓取。节点为这些来源提高日志级别，保存最多 20000 条记录（4 MiB），时间到了把清理后的记录发出，并自行恢复级别。用 `node_debug_logs` 读取结果。写入审计日志：谁请求的、节点、来源和时长。 `kernel` 来源会读取从抓取开始前 30 分钟到抓取结束期间的内核日志；防火墙数据包日志只计数，不保存。对于使用内核后端的 AWG 节点，选择 `awg` 会在抓取期间启用模块调试，并在摘要中列出 5 秒内未得到响应的握手发起次数。`kernel` 来源需要 `debug/2`，其他来源仍使用 `debug/1`。| 否 |
 | `retention` | 管理员 | `values`：设置名称及其新值（名称、单位和范围见 `retention_status`）。更短的时间会在下一次每小时清理时永久删除更早的行。 | 总是（需 step-up） |
@@ -211,7 +212,7 @@ claude mcp add --transport http mistgate https://panel.example.com/<prefix>/mcp 
 
 每个 `_plan` 还接收 `reason`：由智能体自行撰写，最多 300 个字符，并以引文形式显示给所有者。没有工具会接收或返回服务器密码：所有者在审批页面选择面板密钥或输入安装密码，轮换后的密码由面板自行生成。`user_create` 绝不会返回新用户的订阅链接；所有者需在管理后台中复制链接。
 
-`rollout_start_plan` 会立即更新一个选定节点，不能启动全体节点更新。只能选择 Agent 支持自更新且版本早于发布包的节点（版本过旧、更新失败或已回滚）；已有滚动更新正在运行或暂停时，会拒绝执行。计划会固定到制定时受信任的签名发布包：执行前发布包发生变化时，执行会失败，需要重新制定计划。所有者批准后，`node_update_schedule_plan` 会为一个节点保存未来的更新计划；制定计划时节点可以离线，新计划会替换该节点的旧计划。保存的任务会固定到相应签名发布版本和 UTC 固定偏移量。到期时如果节点离线，面板最多等待两小时让节点重新连接，之后会将任务标记为错过，绝不会自行启动任务；若签名发布包发生变化，面板会保留任务并继续显示，不会替换为其他发布版本。使用 `node_update_schedule_cancel_plan` 可取消待执行任务。更改 `update_timezone` 只影响新计划；现有任务会保留已保存的时间点和偏移量。
+`rollout_start_plan` 会立即更新一个选定节点，不能启动全体节点更新。只能选择 Agent 支持自更新且版本早于发布包的节点（版本过旧、更新失败或已回滚）；已有滚动更新正在运行或暂停时，会拒绝执行。计划会固定到制定时受信任的签名发布包：执行前发布包发生变化时，执行会失败，需要重新制定计划。所有者批准后，`node_update_schedule_plan` 会为一个节点保存未来的更新计划；制定计划时节点可以离线，新计划会替换该节点的旧计划。保存的任务会固定到相应签名发布版本和 UTC 固定偏移量。到期时如果节点离线，面板最多等待两小时让节点重新连接，之后会将任务标记为错过，绝不会自行启动任务；若签名发布包发生变化，面板会保留任务并继续显示，不会替换为其他发布版本。使用 `node_update_schedule_cancel_plan` 可取消待执行任务。更改 `update_timezone` 只影响新计划；现有任务会保留已保存的时间点和偏移量。`update_download_timeout` 只改变新发送步骤的下载窗口；支持该能力的 Agent 会在命令中收到新值，旧 Agent 继续使用内置限制，已经开始的步骤会保留发送时捕获的窗口。
 
 `subscription_app_upsert` 和 `subscription_app_remove` 会更改每位用户都能看到的页面上的一个应用，按平台和名称（不区分大小写）查找（同一平台上有两个应用同名时会拒绝执行：请在管理后台中更改）。新应用会添加到列表末尾。字段值的验证方式与保存**订阅 → 用户页面**时完全相同：下载链接必须是 http(s)；添加链接模板必须以应用自己的协议开头（`happ://add/{url}`、`myclient://add?url={url_enc}&name={name_enc}`），或使用 http(s)，不得使用 `javascript:`、`data:` 等协议；只能使用已知占位符；应用最多 30 个。此外，智能体提供的文本不能包含不可见格式字符。计划会读取并记住完整设置的状态；如果在执行前有人保存了订阅设置，执行会失败并返回「the subscription settings changed after the plan」，不会覆盖任何内容：请重新制定计划。在 `subscription_settings_get` 和智能体收到的计划副本中，链接查询字符串和较长的路径片段会显示为 `[redacted]`，与其他结果相同；所有者审批卡片会显示完整值。
 
@@ -251,7 +252,7 @@ Telegram 代理是 `user_create` 和 `user_update` 的 `apps` 中的三个开关
 
 | 代码 | 含义 | 工具 |
 |---|---|---|
-| `step_up` | 操作本身要求在管理后台再次确认。 | 滚动更新工具、`node_rollback`、`node_update_schedule` 及其取消工具、`update_timezone`、`retention`、`node_install`、`node_server_password_rotate`、`node_server_key_add`、`node_server_key_remove` |
+| `step_up` | 操作本身要求在管理后台再次确认。 | 滚动更新工具、`node_rollback`、`node_update_schedule` 及其取消工具、`update_timezone`、`update_download_timeout`、`retention``node_install`、`node_server_password_rotate`、`node_server_key_add`、`node_server_key_remove` |
 | `fleet` | 会更改节点上运行的内容或移除用户访问权限。 | `node_fix`、`node_decoy`、`node_ipv6`、`relay`、`group_update`、滚动更新工具、`node_rollback`、`node_update_schedule` 及其取消工具、`node_install`、`node_server_password_rotate`、`node_server_key_add`、`node_server_key_remove`；所有协议配置创建、更新和部署计划 |
 | `bulk` | 一次操作影响超过 3 位用户。 | `user_disable`、`user_reset_traffic` |
 | `traffic` | 它会在节点之间发送大量测试流量。 | `path_speed` |
