@@ -169,6 +169,10 @@ The network (ASN) of each connection, counted per hour, never the address: an ag
 
 The IPv6 entry and the reachability checks over IPv6 are in the releases since v0.1.65. The node agent already keeps an extra address on the server's uplink; the panel's half is missing: replacing the entry's address with a new one from the server's own /64 in one click. See [IPv6 entry](Nodes#ipv6-entry).
 
+### A relay that picks its best exit
+
+Today a relay forwards to one exit server, and the app chooses between whole paths (direct, or through each relay) with the Auto group. Next, a relay gets a group of exits and the panel moves it to the one with the best link, from the loss and delay it already measures between nodes: not more often than a set interval, with the reason and the history on the relay's page, and with a manual pin. See [Relays](Relays-through-an-entry-node). Requested in [#47](https://github.com/Mistgate/mistgate/issues/47).
+
 ### Where your people are
 
 A region in the first-run setup and in Settings: DNS presets, "direct" lists, recommended apps and reachability checks follow the countries you choose. China's pieces are already in (Chinese sites direct since v0.1.64; AliDNS, DNSPod and a Baidu check in the node doctor since v0.1.78); the setting itself is not.
