@@ -204,6 +204,10 @@ Ready rule sets maintained by the community (for Russia: a full list of local si
 
 The split-rule editor suggests every category of the lists, not only countries.
 
+### A choice of the protocol core per node
+
+The protocol cores (Xray, Hysteria2) are built into the node agent, so today a node runs the core its agent was built with. If a core ever changes in a way old client apps cannot follow and that cannot be bridged on the server, the panel will offer two agent builds, one with the older core and one with the newer, and let you pick one per node, with the same signed rollout and rollback. Until then a new core ships with the compatibility old clients need.
+
 ### More protocols
 
 Candidates: TUIC, NaiveProxy and MASQUE. Each plugs into the same subscription link through the protocol contract.
