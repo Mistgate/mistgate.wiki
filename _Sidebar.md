@@ -40,6 +40,7 @@
 
 - [Health](Health)
 - [Reachability](Reachability)
+- [Own probes](Own-probes)
 - [Telegram alerts](Telegram-alerts)
 - [Panel watcher](Panel-watcher)
 - [Updates](Updates)
@@ -105,6 +106,7 @@
 
 - [Здоровье](Здоровье)
 - [Доступность](Доступность)
+- [Свои зонды](Свои-зонды)
 - [Алерты в Telegram](Алерты-в-Telegram)
 - [Наблюдатель панели](Наблюдатель-панели)
 - [Обновления](Обновления)
@@ -170,6 +172,7 @@
 
 - [运行状况](运行状况)
 - [可达性](可达性)
+- [自有探测点](自有探测点)
 - [Telegram 告警](Telegram-告警)
 - [面板监视器](面板监视器)
 - [更新](更新)
