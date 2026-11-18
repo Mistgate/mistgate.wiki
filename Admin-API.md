@@ -176,6 +176,16 @@ The [MTProto](MTProto-%28Telegram-proxy%29) profiles and a person's Telegram key
 
 All four calls are for the owner and helpers, and closed to API tokens, like the other calls that return a credential.
 
+## A person in several groups
+
+A person has one main group (`User.group_id`, with `group_name` and `group_color`) and any number of extra groups: `User.extra_group_ids`, with `extra_group_names` and `extra_group_colors` in step with them (ordered by name). The main group alone decides the DNS preset, the Mihomo template, the response headers and the colour; an extra group only adds access, by the rule of [A person in several groups](Users-and-groups#a-person-in-several-groups).
+
+- `UpdateUserRequest.add_group_ids` and `remove_group_ids` change the extra groups by deltas, so two changes made at once do not undo each other and a repeat does nothing. `group_id` is still the main group; with `group_id` = B and `add_group_ids` = [A] the person gets B as the main group and keeps A as an extra one, and without A the old main group is left. The refusals are `INVALID_ARGUMENT` with `group_in_both`, `main_group` (the main group cannot be removed) and `too_many_groups` (16 groups at most, the main one counted), and `NOT_FOUND` for a group that does not exist.
+- `UpdateUserResponse.impact` (with `dry_run` too) says what the new set of groups does: the profiles gained and lost, and `AccessImpact.gained_node_ids` and `lost_node_ids`, the nodes where the person starts to get something and where they stop getting anything. A change counts as one change of the person against a token's [limit](Admin-API#limits).
+- `ListUsersRequest.group_id` finds the people who have the group as the main or as an extra group, each once.
+- `Group.user_count` counts the people whose main group it is and `Group.extra_user_count` the people who have it as an extra group. `DeleteGroup` is refused (`group_not_empty`) only while people have the group as their main one; the extra members just leave it. The audit row `user_update` carries `groups_added` and `groups_removed`, `group_delete` the number of extra members who left (`extra_left`).
+- Old clients keep working: a client that only knows `group_id` changes the main group, as before. A script that walks `ListUsers(group_id=X)` and sets `group_id=Y` on everybody now moves the extra members as well and makes Y their main group: filter on `User.group_id` in such a script.
+
 ## TrustTunnel
 
 The [TrustTunnel](TrustTunnel) profiles and a person's key use `ProfileService`, `UserService` and a service of their own, `mistgate.trusttunnel.v1.TrustTunnelService`:
@@ -214,7 +224,8 @@ A profile acts as an admin role: **Read only** as read-only, **Operator** as hel
 | `ProvisioningService.ListNodeServerAccess` (connection metadata, never a password) | no | no | yes |
 | `ProvisioningService.GetSSHFingerprint` | no | no | only while the MCP server makes a `node_install` plan |
 | `ProvisioningService.StartNodeProvision`, `RotateNodeServerPassword` | no | no | only through an approved MCP plan |
-| `SubscriptionService.UpdateSubscriptionSettings` (the shared settings: an app of the user page, texts, own response headers, own Mihomo templates; a save that changes a template is the owner's: a helper gets `PERMISSION_DENIED` `mihomo_templates_owner_only`, a token only through the owner's approval of a `subscription_mihomo_template_set` plan) | no | only through an approved MCP plan | only through an approved MCP plan |
+| `SubscriptionService.UpdateSubscriptionSettings` (the shared settings: an app of the user page, texts, own response headers, own Mihomo templates, own routing profiles for Happ and INCY; a save that changes a template or a routing profile is the owner's: a helper gets `PERMISSION_DENIED` `mihomo_templates_owner_only` or `routing_profiles_owner_only`, a token only through the owner's approval of a `subscription_mihomo_template_set` or `subscription_routing_set` plan) | no | only through an approved MCP plan | only through an approved MCP plan |
+| `SubscriptionService.PreviewRoutingProfile` | no | no | no (the admin's reading of a pasted profile; an agent sees the profiles in `subscription_settings_get` and which one a person gets in `subscription_preview`) |
 | `SubscriptionService.PreviewMihomoTemplate` | no | no | no (the admin's preview; an agent reads a template with `subscription_mihomo_template_get` and sees which one a person gets in `subscription_preview`) |
 | `ProfileService.CreateProfile`, `UpdateProfile`, `DeleteProfile`, `CreateInbound`, `DeleteInbound`; `GroupService.UpdateGroup` | no | no | only through an approved MCP plan |
 
@@ -240,7 +251,7 @@ Every token call writes a row to the audit log: "called <procedure>", the HTTP s
 
 ## What responses never contain
 
-- `CreateUser` called with a token returns the user without the subscription link and the page password. `GetSubscriptionLink` is closed to tokens.
+- `CreateUser` called with a token returns the user without the subscription link and the page password. `GetSubscriptionLink` is closed to tokens. `UpdateUser` takes `page_password_action` (`CHANGE`, `REMOVE` or `RESTORE`) for the person's page password: a new password for the same link, the page open on the link alone, the password asked again with a new one. It counts as one change of the person for a token's hourly limit, a repeat that changes nothing is free, and no response carries the password (the owner reads it with `GetSubscriptionLink`). `User.page_open` says that the password was removed.
 - Profile secrets come back masked (`••••`), for every caller.
 - Device keys and configurations (`DeviceService`) and WARP accounts are closed to tokens.
 - A device's ID (HWID) is never stored or returned: `Device.fingerprint` is the first six characters of its hash, enough to tell two identical phones apart.

@@ -176,6 +176,16 @@ func main() {
 
 这四个调用面向所有者和协作者，并对 API 令牌关闭，与其他返回凭据的调用一样。
 
+## 用户属于多个分组
+
+用户有一个主分组（`User.group_id`，以及 `group_name` 和 `group_color`）和任意多个附加分组：`User.extra_group_ids`，以及与之按顺序对应的 `extra_group_names` 和 `extra_group_colors`（按名称排序）。只有主分组决定 DNS 预设、Mihomo 模板、响应头和颜色；附加分组只按[用户属于多个分组](用户与分组#用户属于多个分组)中的规则增加访问权限。
+
+- `UpdateUserRequest.add_group_ids` 和 `remove_group_ids` 以增量方式更改附加分组：同时发生的两次修改不会互相覆盖，重复执行不会有任何效果。`group_id` 仍是主分组；`group_id` = B 且 `add_group_ids` = [A] 时，用户的主分组变为 B，并保留 A 作为附加分组；不带 A 则旧的主分组被移出。拒绝情形为 `INVALID_ARGUMENT`：`group_in_both`、`main_group`（不能移出主分组）和 `too_many_groups`（最多 16 个分组，主分组计入），分组不存在时为 `NOT_FOUND`。
+- `UpdateUserResponse.impact`（`dry_run` 时也有）说明新的分组组合会造成什么：用户获得和失去的协议配置，以及 `AccessImpact.gained_node_ids` 和 `lost_node_ids`——用户开始获得内容的节点和不再获得任何内容的节点。一次更改计为令牌[限制](管理-API#限制)中对该用户的一次更改。
+- `ListUsersRequest.group_id` 会找到以该分组为主分组或附加分组的用户，每人只出现一次。
+- `Group.user_count` 是以其为主分组的用户数，`Group.extra_user_count` 是以其为附加分组的用户数。只有仍有人以该分组为主分组时，`DeleteGroup` 才会被拒绝（`group_not_empty`）；附加成员只是离开。审计记录 `user_update` 带有 `groups_added` 和 `groups_removed`，`group_delete` 带有离开的附加成员数（`extra_left`）。
+- 旧客户端仍可使用：只认识 `group_id` 的客户端像以前一样更改主分组。遍历 `ListUsers(group_id=X)` 并给所有人设置 `group_id=Y` 的脚本，现在也会移动附加成员并使 Y 成为他们的主分组：这类脚本应按 `User.group_id` 过滤。
+
 ## TrustTunnel
 
 [TrustTunnel](TrustTunnel-%28ZH%29) 协议配置和用户的密钥使用 `ProfileService`、`UserService` 和独立的服务 `mistgate.trusttunnel.v1.TrustTunnelService`：
@@ -214,7 +224,8 @@ func main() {
 | `ProvisioningService.ListNodeServerAccess`（连接元数据，不含密码） | 否 | 否 | 是 |
 | `ProvisioningService.GetSSHFingerprint` | 否 | 否 | 仅在 MCP 服务器制定 `node_install` 计划时可用 |
 | `ProvisioningService.StartNodeProvision`, `RotateNodeServerPassword` | 否 | 否 | 仅可通过已批准的 MCP 计划执行 |
-| `SubscriptionService.UpdateSubscriptionSettings`（共享设置：用户页面的应用、文本、自定义响应头、自有 Mihomo 模板；修改模板的保存只属于所有者：协作者会收到 `PERMISSION_DENIED` `mihomo_templates_owner_only`，令牌只能经所有者批准 `subscription_mihomo_template_set` 计划后修改） | 否 | 仅可通过已批准的 MCP 计划执行 | 仅可通过已批准的 MCP 计划执行 |
+| `SubscriptionService.UpdateSubscriptionSettings`（共享设置：用户页面的应用、文本、自定义响应头、自有 Mihomo 模板、自有 Happ 和 INCY 路由配置；修改模板或路由配置的保存只属于所有者：协作者会收到 `PERMISSION_DENIED` `mihomo_templates_owner_only` 或 `routing_profiles_owner_only`，令牌只能经所有者批准 `subscription_mihomo_template_set` 或 `subscription_routing_set` 计划后修改） | 否 | 仅可通过已批准的 MCP 计划执行 | 仅可通过已批准的 MCP 计划执行 |
+| `SubscriptionService.PreviewRoutingProfile` | 否 | 否 | 否（管理面板对粘贴配置的读取；智能体在 `subscription_settings_get` 中查看配置，并在 `subscription_preview` 中查看某人得到哪个） |
 | `SubscriptionService.PreviewMihomoTemplate` | 否 | 否 | 否（管理面板的预览；智能体用 `subscription_mihomo_template_get` 读取模板，并在 `subscription_preview` 中查看某人得到哪个模板） |
 | `ProfileService.CreateProfile`, `UpdateProfile`, `DeleteProfile`, `CreateInbound`, `DeleteInbound`; `GroupService.UpdateGroup` | 否 | 否 | 仅可通过已批准的 MCP 计划执行 |
 
@@ -240,7 +251,7 @@ func main() {
 
 ## 响应中不会包含的内容
 
-- 使用令牌调用 `CreateUser` 时，返回的用户信息不包含订阅链接和页面密码。令牌不能调用 `GetSubscriptionLink`。
+- 使用令牌调用 `CreateUser` 时，返回的用户信息不包含订阅链接和页面密码。令牌不能调用 `GetSubscriptionLink`。`UpdateUser` 接受 `page_password_action`（`CHANGE`、`REMOVE` 或 `RESTORE`）来处理用户页面密码：同一链接换新密码、页面仅凭链接即可打开、重新要求密码并使用新密码。它在令牌的每小时限额中算作对该用户的一次更改，没有实际变化的重复请求不计数，任何响应都不返回密码（所有者通过 `GetSubscriptionLink` 查看）。`User.page_open` 表示密码已被移除。
 - 对所有调用者，协议配置密钥都会以遮蔽形式返回（`••••`）。
 - 令牌不能访问设备密钥和配置（`DeviceService`）及 WARP 账户。
 - 设备 ID（HWID）既不会被保存，也不会被返回：`Device.fingerprint` 是其哈希的前六个字符，足以区分两部相同的手机。

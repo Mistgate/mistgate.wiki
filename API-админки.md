@@ -176,6 +176,16 @@ func main() {
 
 Все четыре вызова — для владельца и помощников и закрыты для API-токенов, как и другие вызовы, возвращающие учётные данные.
 
+## Человек в нескольких группах
+
+У человека одна основная группа (`User.group_id`, с `group_name` и `group_color`) и сколько угодно дополнительных: `User.extra_group_ids` и согласованные с ними по порядку `extra_group_names` и `extra_group_colors` (по названию). Только основная группа решает DNS-пресет, шаблон Mihomo, заголовки ответа и цвет; дополнительная только добавляет доступ по правилу из [Человек в нескольких группах](Пользователи-и-группы#человек-в-нескольких-группах).
+
+- `UpdateUserRequest.add_group_ids` и `remove_group_ids` меняют дополнительные группы дельтами: две одновременные правки не затирают друг друга, а повтор ничего не делает. `group_id` по-прежнему основная группа; с `group_id` = B и `add_group_ids` = [A] человек получает B основной и сохраняет A дополнительной, а без A прежняя основная остаётся. Отказы — `INVALID_ARGUMENT` с `group_in_both`, `main_group` (основную группу убрать нельзя) и `too_many_groups` (не больше 16 групп, основная в счёте), а для несуществующей группы `NOT_FOUND`.
+- `UpdateUserResponse.impact` (и с `dry_run`) говорит, что сделает новый набор групп: какие профили человек получит и потеряет, а `AccessImpact.gained_node_ids` и `lost_node_ids` — на каких нодах он начнёт что-то получать и перестанет получать что-либо. Изменение считается одним изменением человека для [лимита](API-админки#ограничения) токена.
+- `ListUsersRequest.group_id` находит людей, у которых группа основная или дополнительная, каждого один раз.
+- `Group.user_count` — люди, у которых она основная, `Group.extra_user_count` — у кого дополнительная. `DeleteGroup` отказывает (`group_not_empty`) только пока она у кого-то основная; дополнительные участники просто выходят. Запись аудита `user_update` содержит `groups_added` и `groups_removed`, `group_delete` — число вышедших дополнительных участников (`extra_left`).
+- Старые клиенты работают: клиент, знающий только `group_id`, меняет основную группу, как раньше. Скрипт, который обходит `ListUsers(group_id=X)` и всем ставит `group_id=Y`, теперь затронет и дополнительных участников и сделает Y их основной группой: в таком скрипте фильтруйте по `User.group_id`.
+
 ## TrustTunnel
 
 Профили [TrustTunnel](TrustTunnel-%28RU%29) и ключ человека используют `ProfileService`, `UserService` и собственный сервис `mistgate.trusttunnel.v1.TrustTunnelService`:
@@ -214,7 +224,8 @@ func main() {
 | `ProvisioningService.ListNodeServerAccess` (данные подключения, без пароля) | нет | нет | да |
 | `ProvisioningService.GetSSHFingerprint` | нет | нет | только пока MCP-сервер составляет план `node_install` |
 | `ProvisioningService.StartNodeProvision`, `RotateNodeServerPassword` | нет | нет | только через одобренный план MCP |
-| `SubscriptionService.UpdateSubscriptionSettings` (общие настройки: приложение на странице пользователя, тексты, свои заголовки ответа, свои шаблоны Mihomo; сохранение, меняющее шаблон, — дело владельца: помощник получает `PERMISSION_DENIED` `mihomo_templates_owner_only`, токен — только через одобрение владельцем плана `subscription_mihomo_template_set`) | нет | только через одобренный план MCP | только через одобренный план MCP |
+| `SubscriptionService.UpdateSubscriptionSettings` (общие настройки: приложение на странице пользователя, тексты, свои заголовки ответа, свои шаблоны Mihomo, свои профили маршрутизации для Happ и INCY; сохранение, меняющее шаблон или профиль маршрутизации, — дело владельца: помощник получает `PERMISSION_DENIED` `mihomo_templates_owner_only` или `routing_profiles_owner_only`, токен — только через одобрение владельцем плана `subscription_mihomo_template_set` или `subscription_routing_set`) | нет | только через одобренный план MCP | только через одобренный план MCP |
+| `SubscriptionService.PreviewRoutingProfile` | нет | нет | нет (чтение вставленного профиля в админке; агент видит профили в `subscription_settings_get`, а какой профиль получает человек — в `subscription_preview`) |
 | `SubscriptionService.PreviewMihomoTemplate` | нет | нет | нет (превью в админке; агент читает шаблон через `subscription_mihomo_template_get`, а какой шаблон получает человек, видит в `subscription_preview`) |
 | `ProfileService.CreateProfile`, `UpdateProfile`, `DeleteProfile`, `CreateInbound`, `DeleteInbound`; `GroupService.UpdateGroup` | нет | нет | только через одобренный план MCP |
 
@@ -240,7 +251,7 @@ func main() {
 
 ## Чего никогда нет в ответах
 
-- `CreateUser`, вызванный токеном, возвращает пользователя без ссылки подписки и пароля страницы. `GetSubscriptionLink` для токенов закрыт.
+- `CreateUser`, вызванный токеном, возвращает пользователя без ссылки подписки и пароля страницы. `GetSubscriptionLink` для токенов закрыт. `UpdateUser` принимает `page_password_action` (`CHANGE`, `REMOVE` или `RESTORE`) для пароля страницы человека: новый пароль для той же ссылки, страница открывается по одной ссылке, пароль снова спрашивают, уже новый. Это одно изменение человека в часовом лимите токена, повтор, который ничего не меняет, бесплатен, а пароль не приходит ни в одном ответе (владелец читает его через `GetSubscriptionLink`). `User.page_open` говорит, что пароль убран.
 - Секреты профилей приходят скрытыми (`••••`) для любого вызывающего.
 - Ключи и конфигурации устройств (`DeviceService`) и аккаунты WARP для токенов закрыты.
 - ID устройства (HWID) никогда не хранится и не возвращается: `Device.fingerprint` — первые шесть символов его хеша, чтобы отличить два одинаковых телефона.
