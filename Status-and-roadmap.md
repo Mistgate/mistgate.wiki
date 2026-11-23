@@ -62,7 +62,7 @@ Everything below is in a release and in the docs. First what the current release
 - [Response time through an open tunnel and connect time apart from it](Health#what-the-numbers-mean), and a [notice when the panel's host loses UDP](Health#when-the-panels-server-loses-udp).
 - [Alerts](Health#alerts) in the admin and in Telegram.
 - The [panel watcher](Panel-watcher): a Cloudflare Worker checks the panel every minute and writes to Telegram when it does not answer.
-- [Closing an alert](Health#closing) until its problem goes away, and the doctor's [21 checks](Health#the-checks), among them CPU steal, connection tracking and the agent's open files.
+- [Closing an alert](Health#closing) until its problem goes away, and the doctor's [23 checks](Health#the-checks), among them CPU steal, connection tracking and the agent's open files.
 
 ### Updates
 
@@ -87,7 +87,7 @@ Everything below is in a release and in the docs. First what the current release
 - A code audit (v0.1.84) went over sign-in, subscriptions, the node link, MCP and the assistant; the gaps it found are closed. See [Security](Security).
 - A [decoy site](Your-own-decoy-site) at the panel's address hides the admin from strangers.
 - [Encrypted backups](Encrypted-panel-backups) to Cloudflare R2 on a schedule, with retention, or to a file on the owner's computer; restore in the panel or on a new server with the installer.
-- [Panel logs, retention, export and metrics](Troubleshooting#panel-logs-retention-export-and-metrics) for the owner, and an opt-in reveal animation (Beta).
+- [Panel logs, retention, export and metrics](Troubleshooting#panel-logs-retention-export-and-metrics) for the owner, and the reveal animation (on by default, switched off per device in **Settings → Interface**).
 
 ## Now
 
