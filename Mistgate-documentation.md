@@ -86,4 +86,4 @@ Mistgate is a self-hosted panel for your own VPN fleet: one binary for the panel
 
 ---
 
-<sub>[Edit this page](https://github.com/Mistgate/mistgate/edit/main/docs/en/index.md) · [View on mistgate.app](https://mistgate.app/)</sub>
+<sub>[Edit this page](https://github.com/Mistgate/mistgate/edit/main/docs/en/index.md) · [View on mistgate.app](https://mistgate.app/docs/)</sub>

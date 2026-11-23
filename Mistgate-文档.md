@@ -86,4 +86,4 @@ Mistgate 是供你管理自己的 VPN 集群的自托管面板：一个二进制
 
 ---
 
-<sub>[编辑此页](https://github.com/Mistgate/mistgate/edit/main/docs/zh/index.md) · [在 mistgate.app 上查看](https://mistgate.app/zh/)</sub>
+<sub>[编辑此页](https://github.com/Mistgate/mistgate/edit/main/docs/zh/index.md) · [在 mistgate.app 上查看](https://mistgate.app/zh/docs/)</sub>

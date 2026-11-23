@@ -86,4 +86,4 @@ Mistgate — панель для собственного VPN-флота: оди
 
 ---
 
-<sub>[Редактировать страницу](https://github.com/Mistgate/mistgate/edit/main/docs/ru/index.md) · [Страница на mistgate.app](https://mistgate.app/ru/)</sub>
+<sub>[Редактировать страницу](https://github.com/Mistgate/mistgate/edit/main/docs/ru/index.md) · [Страница на mistgate.app](https://mistgate.app/ru/docs/)</sub>
