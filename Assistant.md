@@ -2,8 +2,6 @@
 
 ![The assistant's window: a question, the answer with proposed changes, Approve and apply, and the line that it was applied](https://raw.githubusercontent.com/Mistgate/mistgate/main/docs/images/readme/assistant-dark-en.webp)
 
-# Assistant
-
 The assistant is a chat in the admin with a cloud model you connect with your own API key. Ask it which nodes had problems, why someone cannot connect, who is over the device limit; ask it to make a group, change the subscription texts or turn a profile off for a node. It looks things up with the panel's own tools and prepares every change as a card in the panel's words. **Nothing changes until you press Apply.**
 
 It works with the rights of the admin who talks to it, never more, and it is available on the VPS edition (see [In the Cloudflare edition](Assistant#in-the-cloudflare-edition)).
