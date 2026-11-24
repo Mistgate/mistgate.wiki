@@ -74,7 +74,7 @@ Website: [mistgate.app](https://mistgate.app) · Repository: [Mistgate/mistgate]
 - [MCP server](MCP-server): The panel's built-in MCP server for AI agents, how to connect a client, every tool, the plan and apply flow, and which changes wait for the owner.
 - [Architecture](Architecture): The components of Mistgate, how the panel and the node agents talk, where the data lives, and what each part can and cannot do if it falls into the wrong hands.
 - [FAQ](FAQ): Short answers to common questions about Mistgate: Docker, memory, apps, size, IPv6, Cloudflare, migration, the license and where to report problems.
-- [Comparison with other panels](Comparison-with-other-panels): How Mistgate compares with 3x-ui, Marzban, PasarGuard, Remnawave, Hiddify Manager and s-ui, where the others are ahead, and the sources, as checked on 2026-10-09.
+- [Comparison with other panels](Comparison-with-other-panels): How Mistgate compares with 3x-ui, Marzban, PasarGuard, Remnawave, Hiddify Manager and s-ui, where the others are ahead, and the sources, as checked on 2026-10-09 and in part on 2026-11-24.
 - [Benchmarks](Benchmarks): Memory, CPU, disk, start time and subscription load of Mistgate, 3x-ui, Remnawave and PasarGuard on the same small server, and a one-server test with the VPN core and Hysteria2 traffic. Method, versions and limits included.
 
 ## Русский
@@ -139,7 +139,7 @@ Website: [mistgate.app](https://mistgate.app) · Repository: [Mistgate/mistgate]
 - [MCP-сервер](MCP-сервер): Встроенный MCP-сервер панели для ИИ-агентов, как подключить клиент, все инструменты, схема «план → применить» и какие изменения ждут владельца.
 - [Архитектура](Архитектура): Из каких частей состоит Mistgate, как панель общается с агентами нод, где хранятся данные и что может и чего не может каждая часть, если попадёт в чужие руки.
 - [Частые вопросы](Частые-вопросы): Короткие ответы на частые вопросы о Mistgate: Docker, память, приложения, размер флота, IPv6, Cloudflare, переезд, лицензия и куда сообщать о проблемах.
-- [Сравнение с другими панелями](Сравнение-с-другими-панелями): Чем Mistgate отличается от 3x-ui, Marzban, PasarGuard, Remnawave, Hiddify Manager и s-ui, в чём другие впереди и откуда данные; проверено 9 октября 2026 года.
+- [Сравнение с другими панелями](Сравнение-с-другими-панелями): Чем Mistgate отличается от 3x-ui, Marzban, PasarGuard, Remnawave, Hiddify Manager и s-ui, в чём другие впереди и откуда данные; проверено 9 октября 2026 года и частично 24 ноября 2026 года.
 - [Бенчмарки](Бенчмарки): Память, процессор, диск, время старта и нагрузка на подписки у Mistgate, 3x-ui, Remnawave и PasarGuard на одном небольшом сервере, а также тест, где панель, ядро VPN и трафик Hysteria2 работают на одной машине. Методика, версии и ограничения.
 
 ## 简体中文
@@ -204,5 +204,5 @@ Website: [mistgate.app](https://mistgate.app) · Repository: [Mistgate/mistgate]
 - [MCP 服务器](MCP-服务器): 面向 AI 智能体的面板内置 MCP 服务器、客户端连接方式、全部工具、计划与执行流程，以及哪些变更需要等待所有者审批。
 - [架构](架构): Mistgate 的组件、面板与节点 Agent 如何通信、数据存放位置，以及各部分落入不当人员手中时能做什么、不能做什么。
 - [常见问题](常见问题): 关于 Mistgate 常见问题的简短回答：Docker、内存、应用、规模、IPv6、Cloudflare、迁移、许可证以及问题反馈渠道。
-- [与其他面板对比](与其他面板对比): Mistgate 与 3x-ui、Marzban、PasarGuard、Remnawave、Hiddify Manager 和 s-ui 的对比、其他项目领先之处，以及截至 2026-10-09 核对过的来源。
+- [与其他面板对比](与其他面板对比): Mistgate 与 3x-ui、Marzban、PasarGuard、Remnawave、Hiddify Manager 和 s-ui 的对比、其他项目领先之处，以及截至 2026-10-09 核对过的来源（2026-10-09，部分于 2026-11-24）。
 - [基准测试](基准测试): 在同一台小型服务器上测试 Mistgate、3x-ui、Remnawave 和 PasarGuard 的内存、CPU、磁盘、启动时间和订阅负载，并在单服务器上测试 VPN 核心和 Hysteria2 流量。包含方法、版本和限制。
