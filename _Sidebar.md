@@ -36,6 +36,7 @@
 - [DNS](DNS)
 - [Torrent protection](Torrent-protection)
 - [Your own decoy site](Your-own-decoy-site)
+- [Panel at home behind NAT (subscription host)](Panel-at-home-behind-NAT-%28subscription-host%29)
 - [Assistant](Assistant)
 
 **Operations**
@@ -104,6 +105,7 @@
 - [DNS](DNS-%28RU%29)
 - [Защита от торрентов](Защита-от-торрентов)
 - [Свой сайт-ширма](Свой-сайт-ширма)
+- [Панель дома за NAT (хост подписок)](Панель-дома-за-NAT-%28хост-подписок%29)
 - [Ассистент](Ассистент)
 
 **Эксплуатация**
@@ -172,6 +174,7 @@
 - [DNS](DNS-%28ZH%29)
 - [BT 下载拦截](BT-下载拦截)
 - [自有伪装站点](自有伪装站点)
+- [在家中 NAT 后运行面板（订阅主机）](在家中-NAT-后运行面板（订阅主机）)
 - [助手](助手)
 
 **运维**
