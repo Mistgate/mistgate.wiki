@@ -177,6 +177,10 @@ New in v0.1.81. `block_diagnosis` and `access_report` apply fixed rules to the n
 
 New and not yet tried in production: one node is the subscription host and carries the subscription address and the agents' link on a subdomain, over a bridge the panel opens to the node's own site, so the panel needs no public address. VPS edition only; every agent needs `ws-link/1` and `panel-link/1`, and `link-fetch/1` to update from such a panel. Try it with a spare node first. See [Panel at home behind NAT](Panel-at-home-behind-NAT-%28subscription-host%29).
 
+### Notifications to people
+
+In the code since the v0.2.2 line, not yet in a release and not yet tried in production; no admin screens yet. A Telegram bot of its own tells people about their term, traffic, changes to their access and failures; the owner approves drafts in the admin bot, and when all of a person's servers are down they get one message that is later edited to "restored". The settings go through MCP. Try it with a few people first. See [Notifications to people](Notifications-to-people).
+
 ## Next
 
 The next items in the queue.
@@ -234,7 +238,7 @@ Candidates: TUIC, NaiveProxy and MASQUE. Each plugs into the same subscription l
 
 ### A Telegram bot beyond alerts
 
-Today the bot only sends alerts and links an admin's chat. Later: running the fleet from Telegram, and a bot for users. See [Telegram alerts](Telegram-alerts).
+Today the admin bot sends alerts, links an admin's chat and shows the owner the cards of drafts of notices to people, with buttons; a separate bot for people exists (see [Notifications to people](Notifications-to-people)). Later: running the fleet from Telegram, and screens in the admin for the people's bot. See [Telegram alerts](Telegram-alerts).
 
 ### Subscription mirrors
 

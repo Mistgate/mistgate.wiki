@@ -2,7 +2,7 @@
 
 ![The Integrations page: the bot, the chat that waits for Start, then linked, and a test message sent](https://raw.githubusercontent.com/Mistgate/mistgate/main/docs/images/readme/telegram-dark-en.webp)
 
-The panel can write to your Telegram when something needs a human: a node goes down or comes back, a check fails, a backup fails, a new release is out, an agent's plan waits for your approval. It is **off until the owner sets a bot up**, and it only sends alerts: there are no commands, nothing to approve or change from the chat. An approval stays in the admin, behind a passkey or an authenticator code.
+The panel can write to your Telegram when something needs a human: a node goes down or comes back, a check fails, a backup fails, a new release is out, an agent's plan waits for your approval. It is **off until the owner sets a bot up**, and it sends alerts: there are no commands, nothing to approve or change from the chat. The one thing it also does is show the owner the cards of drafts of notices to people, with the buttons **Send**, **Don't send** and **Edit text** (see [Notifications to people](Notifications-to-people#drafts-for-the-owner)); that sends or drops a notice, it approves no plan. An approval stays in the admin, behind a passkey or an authenticator code. What the panel tells the people who use it goes through another bot.
 
 ## Set up the bot (owner)
 

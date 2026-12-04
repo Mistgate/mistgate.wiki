@@ -51,6 +51,7 @@ Mistgate is a self-hosted panel for your own VPN fleet: one binary for the panel
 - [Subscriptions](Subscriptions): one link per person and which format each app gets.
 - [Client apps](Client-apps): which app on which platform, what each receives, one-tap add links, kl!ck, and setting the apps up in the admin and through MCP.
 - [User page](User-page): the person's own page with instructions, a QR code and traffic.
+- [Notifications to people](Notifications-to-people): the people's Telegram bot, the kinds of notice and their modes, drafts the owner approves, incidents when access is down, and the settings.
 - [DNS](DNS): DNS presets for users and groups, and the DNS of the nodes.
 - [Torrent protection](Torrent-protection): the per-node BitTorrent blocker, what it catches and what its events show.
 - [Your own decoy site](Your-own-decoy-site): replace the built-in decoy page with a small site of your own, and a ready prompt for an AI agent that invents a unique one.
