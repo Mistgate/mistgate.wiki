@@ -331,6 +331,7 @@ What this machine is. On a wide screen, two columns: on the left one form (**Nod
 
 - **Agent**: the version, **outdated agent** with a link to [Updates](Updates) when it is behind, what an older agent cannot do (see [Agent version and drift](Nodes#agent-version-and-drift)), and **New install command** (the owner only) for a lost certificate or a reinstalled server: see [Add a node](Add-a-node).
 - **SSH access** shows the saved SSH server and login, and **Reveal password** shows the password after a fresh sign-in confirmation; how the password is kept and changed is in [Install a node over SSH](Install-a-node-over-SSH).
+- **Protection**: what keeps the server safe, from the doctor's `host_firewall` and `ssh_guard` checks: the firewall (UFW with its incoming policy, Mistgate's and other rules and the profile ports, firewalld with the command that opens the profile ports in it, or none) and the SSH guard with the ports it limits. When UFW keeps people from a profile port, or the guard does not work, the section's menu item shows **!** and the card says why; the owner gets the fix that sets the guard up again. The card only reads; see [Node doctor](Health#node-doctor).
 - **Decoy site**: what the node shows to anyone who is not a client; see [Your own decoy site](Your-own-decoy-site).
 - **AmneziaWG backend**: how the node runs AmneziaWG; see [AmneziaWG](AmneziaWG).
 - **Host**: hostname, OS, kernel, architecture, CPUs, RAM, disk, virtualization, IPv6, boot time and the engine versions, as the agent reported them.
