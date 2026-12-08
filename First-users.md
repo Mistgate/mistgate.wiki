@@ -1,6 +1,13 @@
 *The shortest path from a panel with one connected node to a person with a working connection.*
 
+- **A node is connected.** You added it at the previous step.
+- **A profile on the node.** A protocol and its settings; the node starts a server from it.
+- **A group with the profile.** The group decides which profiles a person gets.
+- **A user in the group.** They get a subscription link, and everything works through it.
+
 A person gets a working connection after four things exist: a connected node, a profile on that node, a group that has the profile, and a user in that group. This page walks through them in that order. It assumes you have already [added a node](Add-a-node), by hand or [over SSH](Install-a-node-over-SSH).
+
+*On the Overview*
 
 ## The first-run checklist
 
@@ -12,6 +19,8 @@ Until all four exist, the Overview shows a **First run** card with the same four
 4. **User and link**
 
 Each step ticks itself from what the panel already has; you never tick anything by hand. A step that is not done has a button that takes you there, and the next step's button is highlighted. When everything is done, the card folds into one line, "All set: a node, a profile, a group and a user", which **Hide** removes (on this device only).
+
+*Profiles → New profile*
 
 ## 1. Create a profile and put it on the node
 
@@ -35,11 +44,15 @@ The node starts the server within seconds. Its **Profiles** tab shows the port, 
 
 The form warns you before you create the profile when Let's Encrypt cannot work on a selected node: "the address is an IP, Let's Encrypt does not work there". Pick the self-signed certificate or fill in the Domain (SNI) in that case. Details: [Profiles](Profiles), [Hysteria2](Hysteria2), [AmneziaWG](AmneziaWG).
 
+*Users → Groups*
+
 ## 2. Check the group
 
 Open **Users → Groups**. The setup wizard created the group "Everyone"; if you kept the tick in step 1, the profile is already in it. Otherwise open the group, tick the profile under **Profiles in the group** and save. From the profile's page, **Where it runs → Add to a group** does the same.
 
 A group without profiles gives no access at all. More: [Users and groups](Users-and-groups).
+
+*Users → New user*
 
 ## 3. Create the user
 
@@ -58,6 +71,8 @@ Open **Users → New user**:
 | More → DNS | the group's preset | A DNS preset for this user only. See [DNS](DNS). |
 
 Press **Create**. The panel says "Alice created · link copied": the subscription link is already on your clipboard.
+
+*User page → Subscription link*
 
 ## 4. Send the link
 
@@ -80,11 +95,14 @@ How you know it works:
 > [!NOTE]
 > **New link** replaces the old link at once; whoever had the old one needs the new one. Do it when a link was shared further than you wanted, and delete the devices you do not recognise in the user's **Devices** list.
 
+*Next*
+
 ## Next
 
-- [Subscriptions](Subscriptions) and [User page](User-page): what each app gets and what the person sees.
+- [Subscriptions](Subscriptions): what each app gets.
+- [User page](User-page): what the person sees.
 - [Health](Health): the client-eye checks start testing the new server right away.
-- [Security](Security) before you give links to other people.
+- [Security](Security): read it before you give links to other people.
 
 ---
 

@@ -1,8 +1,15 @@
 *What Mistgate is and is not, who it is for, and how its parts fit together.*
 
+- **Two programs, no Docker.** `mistgate` is the panel and `mistgate-node` is the agent on every VPN server; both are single Go binaries.
+- **One admin for the whole fleet.** People, protocol setups and servers live in one SQLite database.
+- **The agents dial the panel.** Your servers need no management port.
+- **One link per person.** An app gets its servers in a format it reads; a browser gets the person's own page with instructions.
+
 Mistgate is a self-hosted panel for a small VPN fleet that you run on your own servers. This page explains what it does, what it does not do, and the concepts the rest of the documentation is built on.
 
 [![A Mistgate demo: a node is added over SSH from the browser, comes online with a profile and appears at once on a person's page](https://raw.githubusercontent.com/Mistgate/mistgate/main/docs/images/video/hero-poster-en.webp)](https://mistgate.app/video/hero-en.mp4)
+
+*The essentials*
 
 ## What Mistgate is
 
@@ -16,6 +23,8 @@ Mistgate is a self-hosted panel for a small VPN fleet that you run on your own s
 - **Backups.** Encrypted backups of the panel to your Cloudflare R2 bucket, on a schedule or on demand.
 - **Automation.** Scripts use the same Connect API as the admin with scoped API tokens; AI agents use the built-in MCP server, and risky changes wait for the owner's approval.
 
+*Set your expectations*
+
 ## What it is not
 
 - **Not a VPN service.** You bring the servers and the domain names and you run everything. Mistgate does not rent servers or sell access.
@@ -24,9 +33,13 @@ Mistgate is a self-hosted panel for a small VPN fleet that you run on your own s
 - **Not finished.** This is an early release: the API, the stored settings and the node protocol may still change before 1.0. The data model is sized for about 5000 users and 50 nodes.
 - **Not a one-click installer.** The panel installs with [one command](Install-the-panel#one-line-install) on a server of your own, or by hand from the Linux binaries of a GitHub release or built from source; you bring the server and the domain and create the owner account in your browser. A node is added from the admin, either automatically over SSH or with a one-time install command you run on the server.
 
+*Who it suits*
+
 ## Who it is for
 
 Mistgate is for a person or a small team that runs a few VPN servers for themselves, family, friends or a small community. You should be comfortable with Linux, SSH, systemd and DNS records. Some defaults account for users in Russia and China (Yandex DNS for Russian nodes, AliDNS and DNSPod for Chinese nodes, the doctor's country-specific control domains, split-DNS presets); all of them are settings.
+
+*The glossary*
 
 ## Concepts
 
@@ -48,16 +61,20 @@ How they relate:
 - A **user** gets a **server on a node** when the profile is in the user's **group**, the node is one of the user's nodes, the server is enabled, the user is Active, and one of the user's apps can use the protocol (Hysteria2 and VLESS for the subscription apps; AmneziaWG for AmneziaVPN, and for apps on the mihomo core when the user has AmneziaVPN switched on).
 - Every change to any of these is pushed to the affected nodes at once. Nobody has to restart anything.
 
+*Who talks to whom*
+
 ## How a person's app reaches a node
 
 ![How Mistgate fits together: you use the admin, a person's app fetches its link from the panel, VPN traffic goes from the app to the node and out to the internet, and the node keeps one connection to the panel](https://raw.githubusercontent.com/Mistgate/mistgate/main/docs/en/diagrams/how-it-fits.svg?sanitize=true)
 
 The app talks to the panel only to fetch the link. VPN traffic goes straight from the app to the node and out to the internet; it never passes through the panel.
 
+*Next*
+
 ## Next
 
 - [Requirements](Requirements): what the panel and the nodes need.
-- [Install the panel](Install-the-panel), then [Add a node](Add-a-node) (or [Install a node over SSH](Install-a-node-over-SSH)) and [First users](First-users).
+- [Install the panel](Install-the-panel): then a node, over SSH or by hand, and the first users.
 - [Architecture](Architecture): how the parts talk to each other, in more detail.
 
 ---
