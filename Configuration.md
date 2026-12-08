@@ -1,6 +1,12 @@
 *Every flag of mistgate serve and mistgate setup with its environment variable and default, the other configurable commands, the node agent's flags, and the data directory layout.*
 
+- **There is no config file.** Everything is set by flags of `mistgate serve`.
+- **Addresses in the database.** `mistgate setup` stores the addresses of an installation in the database once.
+- **Environment variables.** Every flag of `mistgate serve` has a `MISTGATE_*` variable.
+
 The panel has no configuration file. `mistgate setup` stores the addresses of an installation in the database once; everything else is a flag of `mistgate serve`, and every flag has a `MISTGATE_*` environment variable. This page lists them all, together with the flags of the node agent and what lives in the data directories. For the commands themselves see [CLI](Command-line).
+
+*Priority*
 
 ## How flags and environment variables combine
 
@@ -8,6 +14,8 @@ The panel has no configuration file. `mistgate setup` stores the addresses of an
 - An environment variable set to an empty string counts as not set, so the default applies. The exceptions are `MISTGATE_SOURCE_URL` (set to empty, it hides the source link) and `MISTGATE_ACME_HTTP` (set to empty, it turns the port 80 listener off).
 - Boolean variables (`MISTGATE_DEV`) accept `1`, `true`, `yes` or `on`, in any case.
 - The repeatable flags `--acme-domain` and `--trusted-proxy` also take comma-separated values. Their environment variables are comma-separated lists and are read only when the flag is not given at all.
+
+*Panel*
 
 ## `mistgate serve`
 
@@ -32,6 +40,8 @@ The panel has no configuration file. `mistgate setup` stores the addresses of an
 Without `--tls-cert` and `--acme-domain` the public listener speaks plain HTTP. That only makes sense behind a reverse proxy that terminates TLS, together with `--trusted-proxy` and `--agent-listen`; see "Behind a reverse proxy" in [Install the panel](Install-the-panel).
 
 Built-in limits that are not flags: each client (an IPv4 address or an IPv6 /64) may make 10 requests a second with a burst of 60 on the public side, 30 a second with a burst of 200 on the admin, and 5 a second with a burst of 30 on the agent endpoint. A request over the limit gets a 429 page in the style of the decoy site.
+
+*First setup*
 
 ## `mistgate setup`
 
@@ -58,6 +68,8 @@ Setup also generates two secrets in every mode: the secret TLS name of the agent
 
 > [!WARNING]
 > `MISTGATE_ADMIN_LISTEN` is read by both `setup` and `serve`. Set it only for an installation that uses the separate admin listener.
+
+*The rest*
 
 ## Other panel commands
 
@@ -90,6 +102,8 @@ Setup also generates two secrets in every mode: the secret TLS name of the agent
 
 The hidden **`mistgate panel-update-helper`** takes `--fetch-latest` (required), `--data-dir` and `--service`. Only the panel updater starts it, as root; the fixed unit `mistgate-panel-update.service` runs it with `--data-dir /var/lib/mistgate --service mistgate.service`.
 
+*Environment*
+
 ## Other environment variables
 
 | Variable | Read by | Meaning |
@@ -100,6 +114,8 @@ The hidden **`mistgate panel-update-helper`** takes `--fetch-latest` (required),
 | `GOMEMLIMIT` | `mistgate-node run` | The Go memory limit, written into the unit by `install` (about 60% of RAM). |
 | `QUIC_GO_DISABLE_ECN` | the panel and `mistgate-node` | Unset, both set it to `1` at start: quic-go then does not mark Hysteria2 packets for ECN. On a path that drops ECN-marked UDP, a marked connection waits a second or more before its first exchanges get through. Set `0` to keep ECN on. |
 | `MISTGATE_PANEL` | the Vite dev server | Development only: where `pnpm dev` proxies the admin API (default `http://127.0.0.1:8081`). Not the same as the agent's `MISTGATE_PANEL` below. |
+
+*Node*
 
 ## Node agent: `mistgate-node`
 
@@ -125,6 +141,8 @@ The hidden **`mistgate panel-update-helper`** takes `--fetch-latest` (required),
 
 `cleanup-net` and `version` take no flags. Everything else about a node (its address, country, DNS, timeouts, AmneziaWG backend, WARP) is set in the admin and reaches the agent over its connection.
 
+*On disk*
+
 ## The panel's data directory
 
 `/var/lib/mistgate` by default. The directory is 0700, and the panel creates every file in it readable by its owner only.
@@ -148,6 +166,8 @@ The database is migrated forward automatically whenever `serve`, `setup`, an `au
 > [!CAUTION]
 > losing `master.key` makes every encrypted secret unreadable, the panel CA's key and the saved SSH passwords of nodes included; losing the whole directory means enrolling every node again. Back it up as described in [Install the panel](Install-the-panel), step 9, and set up [encrypted backups](Encrypted-panel-backups).
 
+*On disk*
+
 ## The node's state directory
 
 `/var/lib/mistgate-node` by default, mode 0700, files 0600.
@@ -163,6 +183,12 @@ The database is migrated forward automatically whenever `serve`, `setup`, an `au
 | `certs/` | The certificates of the servers on the node: Let's Encrypt state and self-signed certificates. |
 | `last_version` | The version that started last. |
 | `update.*`, `awg-prepare.json` | Markers of a self-update in progress and the status of a kernel-module build, present only while they matter. |
+
+Where to go next:
+
+- [CLI](Command-line): The commands themselves and examples.
+- [Security](Security): What lives in the data directory.
+- [Encrypted backups](Encrypted-panel-backups): A copy of the data directory.
 
 ---
 

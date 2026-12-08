@@ -1,6 +1,13 @@
 *Every Hysteria2 setting in the profile editor, how the node handles the traffic, and what the apps receive and need.*
 
+- **One link.** From it the app gets every Hysteria2 server of the person's group.
+- **A token of their own.** Each person has a secret token; the node only knows its hash.
+- **UDP must get through.** To the port, and to the hop range if there is one. If the hoster cuts UDP, the node turns **No traffic**.
+- **Critical settings.** They break the servers people already have until their app updates the subscription; the editor asks before it saves them.
+
 Hysteria2 is a QUIC-based protocol over UDP. In Mistgate it is the protocol of the subscription apps: a person adds one link and gets every Hysteria2 server of their group. Each person has a secret token of their own; the node only knows its hash. This page lists the settings of a Hysteria2 profile and what they do; how a profile is made and put on nodes is on [Profiles](Profiles).
+
+*Reference*
 
 ## Settings
 
@@ -24,11 +31,15 @@ The editor groups the settings into **Basics**, **Obfuscation** and **Advanced**
 
 A new profile always starts with a generated Salamander password and with the client-declared speed ignored.
 
+*Setting*
+
 ## Obfuscation
 
 Salamander wraps every packet so that the QUIC handshake does not look like QUIC; the node and the app share the password. Gecko is another obfuscation of the same Hysteria2 core, which fragments long handshakes; it is marked experimental. With **None** the traffic is plain QUIC. The field's hint says that Happ supports only Salamander so far.
 
 Changing the type or the password breaks the server for everyone until their app updates the subscription. **Generate** makes a new password.
+
+*Setting*
 
 ## Masquerade
 
@@ -36,11 +47,15 @@ Anything that connects without being a Hysteria2 client sees a web site. With **
 
 TCP 443 is also where the node answers Let's Encrypt, so keep it free on nodes with Let's Encrypt profiles. A VLESS profile on TCP 443 of the same node pauses the site and the answer: see [VLESS and Hysteria2 on one node](VLESS-and-Hysteria2-on-one-node).
 
+*Setting*
+
 ## Speed and fairness
 
 A Hysteria2 client can declare its own speed and ask the server to send at that rate (Brutal). One client that declares a huge speed can then take the whole link of the node. With **Ignore the client-declared speed (always BBR)** on, the node ignores the declared speed and uses BBR congestion control, which shares the link fairly. **BBR profile** tunes how fast BBR ramps up.
 
 **Upload ceiling** and **Download ceiling** cap each client of the profile. Speed can also be limited per person and per device, on the user: **Speed per person** (all their devices together, on one node) and **Speed per device** on the user card (experimental; they apply to Hysteria2 and VLESS). A byte passes both. See [Users and groups](Users-and-groups#limits).
+
+*Setting*
 
 ## Port hopping
 
@@ -62,6 +77,8 @@ The domain, the certificate and how they interact with the node address are desc
 
 **Use your own domain here, not a stranger's name.** With obfuscation (the default) the name is not visible in the packets at all, so a borrowed name gives nothing. Without obfuscation a stranger's name works only with a self-signed certificate, and then a probe sees a self-signed certificate for someone else's public name, which gives the node away more than your own domain does. Picking a neighbour's name is only for the REALITY target of a VLESS profile, see [VLESS](VLESS-REALITY#finding-a-site-near-the-node).
 
+*How it works*
+
 ## How the node handles the traffic
 
 - **Sniffing.** The node reads the first bytes for HTTP Host or TLS SNI. Sniffing remains enabled; request attribution and torrent blocking continue to work. If the app asks for a literal IP, the node keeps that IP as the destination; a sniffed name never replaces it.
@@ -69,6 +86,8 @@ The domain, the certificate and how they interact with the node address are desc
 - **Closed destinations.** A user cannot reach private networks, loopback, link-local and cloud metadata addresses, or any address of the node itself through the tunnel.
 - **Users.** Adding, removing or disabling a person changes only the node's list of tokens: nobody else is disconnected. A removed or expired person is cut off at their next packet.
 - **Torrents.** With the node's **Block recognized BitTorrent traffic** on, the node closes an outbound connection or drops a UDP datagram it recognizes as BitTorrent. Changing that setting restarts the node's Hysteria2 profiles. See [Torrent protection](Torrent-protection).
+
+*Subscription*
 
 ## What the apps receive
 
@@ -104,6 +123,8 @@ hysteria2://<token>@de1.example.com:443/?obfs=salamander&obfs-password=<password
 
 `ports` and `hop-interval` are there only with port hopping. For a self-signed certificate the proxy carries `fingerprint` with the pin instead of a domain check.
 
+*Before you hand it out*
+
 ## What the apps need
 
 - An app that reads Hysteria2 share links (Happ and similar) or an app on the mihomo core (Clash Verge, FlClash).
@@ -112,6 +133,12 @@ hysteria2://<token>@de1.example.com:443/?obfs=salamander&obfs-password=<password
 
 > [!NOTE]
 > the panel says a self-signed certificate is verified with the official Hysteria2 client and with Mihomo, and not yet with Happ. Check it on your phone first.
+
+Where to go next:
+
+- [Profiles](Profiles): how a profile is made, put on nodes, and what breaks the servers already handed out
+- [Subscriptions](Subscriptions): which format each app gets
+- [VLESS and Hysteria2 on one node](VLESS-and-Hysteria2-on-one-node): what listens where and how to share the ports
 
 ---
 
