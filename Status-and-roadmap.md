@@ -35,12 +35,12 @@ Everything below is in a release and in the docs. First what the current release
 - [Enrolling a node by command](Troubleshooting#enrollment-fails): `mistgate-node enroll` explains a refused TLS handshake (a CDN or a reverse proxy in front of the panel) and names the flags that fix it.
 - Saved SSH access, encrypted, with a verified password change; the panel's own SSH key, the server's `authorized_keys` from the node card, and access for nodes installed by command.
 - [WARP egress](WARP) that fails closed when the WARP link drops, and [torrent protection](Torrent-protection) on every node.
-- [Check ports](Nodes#ports): UDP delivery and a TCP connection to every port of the node from another node of the fleet.
-- [Measuring the network capacity](Nodes#measuring-the-network-capacity) of a node's link.
+- [Check ports](Ways-in#ports): UDP delivery and a TCP connection to every port of the node from another node of the fleet.
+- [Measuring the network capacity](Server-and-measuring#measuring-the-network-capacity) of a node's link.
 - [A decoy site per node](Your-own-decoy-site#nodes-three-options): the built-in one, the panel's site or an archive of its own.
 - [Relays through an entry node](Relays-through-an-entry-node): checked before they are switched on, watched every 5 minutes, a copy of the server in subscriptions; AmneziaWG servers too, with a key of their own for the path through the entry.
-- [IPv6 entry](Nodes#ipv6-entry): the node's servers at one of its IPv6 addresses, checked from outside before they are turned on.
-- [Resources and load](Nodes#load): what a node and Mistgate itself cost the server, a **Load** view with the room left for more people, a [debug capture](Troubleshooting#debug-capture-of-one-node) of one node, a map of the fleet and the ways in as a graph.
+- [IPv6 entry](Ways-in#ipv6-entry): the node's servers at one of its IPv6 addresses, checked from outside before they are turned on.
+- [Resources and load](List-and-bulk-actions#load): what a node and Mistgate itself cost the server, a **Load** view with the room left for more people, a [debug capture](Troubleshooting#debug-capture-of-one-node) of one node, a map of the fleet and the ways in as a graph.
 
 ### Users
 
@@ -50,34 +50,34 @@ Everything below is in a release and in the docs. First what the current release
 
 ### Subscriptions
 
-- One [subscription link](Subscriptions) per person: a link list for Happ and similar apps, Mihomo YAML for apps on the mihomo core, [Xray JSON and sing-box JSON](Subscriptions#xray-json-and-sing-box-json) for apps on those cores.
-- The [device limit for apps on the link](Subscriptions#device-limit-for-apps-on-the-link) in the modes **Only count**, **Limit** and **Strict**.
+- One [subscription link](Subscriptions) per person: a link list for Happ and similar apps, Mihomo YAML for apps on the mihomo core, [Xray JSON and sing-box JSON](The-link-and-formats#xray-json-and-sing-box-json) for apps on those cores.
+- The [device limit for apps on the link](What-the-apps-receive#device-limit-for-apps-on-the-link) in the modes **Only count**, **Limit** and **Strict**.
 - The [user page](User-page): per-platform instructions, QR codes, `vpn://` keys for AmneziaVPN, and the person's own devices, which they can [rename and remove](User-page#self-service-devices), with a button to copy the link.
 - [DNS presets](DNS), with country lists for "direct" (China: Chinese sites direct) and [ads blocked in the apps](DNS#ads-and-trackers); on the user page, a DNS choice for the link apps and one per server for the keys.
-- [Automatic server choice](Subscriptions#automatic-server-choice): an **Auto** group in the Mihomo and sing-box profiles, and an `Auto` config in Xray JSON, that moves the app to a working server by itself.
+- [Automatic server choice](The-link-and-formats#automatic-server-choice): an **Auto** group in the Mihomo and sing-box profiles, and an `Auto` config in Xray JSON, that moves the app to a working server by itself.
 
 ### Health
 
-- [Client-eye checks](Health#client-eye-checks): every 5 minutes the panel connects to the servers the way an app does, VLESS included (REALITY and TLS, directly or through the CDN).
-- [Connection counters](Nodes#profiles) from the nodes: connections, drops right after connecting, refused keys, handshakes that never complete, time online and unknown keys, per device on a person's page when attribution is available and per profile on the node. Hysteria2 and AmneziaWG event counters, plus VLESS session time and, with an agent from v0.1.79, unknown keys; for Hysteria2 also how connections end (a **frozen** path, a **quiet** client, a close), RTT and loss; counts only, kept 7 days (168 hours).
-- The [node journal](Nodes#journal): the warnings and errors of each node's agent and engines for 7 days, without client addresses, for every admin and in MCP.
-- The [node doctor](Health#node-doctor): host checks and safe fixes, among them [**Refresh the service**](Health#fixes), which rewrites the agent's systemd unit from the admin, a warning when the server's automatic security updates are off, and the fix **Turn on security updates** on Debian and Ubuntu.
+- [Client-eye checks](Client-eye-checks): every 5 minutes the panel connects to the servers the way an app does, VLESS included (REALITY and TLS, directly or through the CDN).
+- [Connection counters](A-node's-page#profiles) from the nodes: connections, drops right after connecting, refused keys, handshakes that never complete, time online and unknown keys, per device on a person's page when attribution is available and per profile on the node. Hysteria2 and AmneziaWG event counters, plus VLESS session time and, with an agent from v0.1.79, unknown keys; for Hysteria2 also how connections end (a **frozen** path, a **quiet** client, a close), RTT and loss; counts only, kept 7 days (168 hours).
+- The [node journal](A-node's-page#journal): the warnings and errors of each node's agent and engines for 7 days, without client addresses, for every admin and in MCP.
+- The [node doctor](Node-doctor): host checks and safe fixes, among them [**Refresh the service**](Node-doctor#fixes), which rewrites the agent's systemd unit from the admin, a warning when the server's automatic security updates are off, and the fix **Turn on security updates** on Debian and Ubuntu.
 - [Reachability](Reachability), a section of its own with each node's week: probes inside Russia through Globalping, cheburcheck's volunteer probes and bsbord's mobile SIM probes (Crimea included, with a monthly cap), the antifilter block lists, a TSPU probe from your own node in Russia and the reports of kl!ck users from their own networks, each switched on separately and off by default, with an alert when a node is unreachable from the country; each node is also measured over its IPv6 address when its IPv6 works.
-- [Response time through an open tunnel and connect time apart from it](Health#what-the-numbers-mean), and a [notice when the panel's host loses UDP](Health#when-the-panels-server-loses-udp).
-- [Alerts](Health#alerts) in the admin and in Telegram.
+- [Response time through an open tunnel and connect time apart from it](Client-eye-checks#what-the-numbers-mean), and a [notice when the panel's host loses UDP](Client-eye-checks#when-the-panels-server-loses-udp).
+- [Alerts](Alerts) in the admin and in Telegram.
 - The [panel watcher](Panel-watcher): a Cloudflare Worker checks the panel every minute and writes to Telegram when it does not answer.
-- [Closing an alert](Health#closing) until its problem goes away, and the doctor's [23 checks](Health#the-checks), among them CPU steal, connection tracking and the agent's open files.
+- [Closing an alert](Alerts#closing) until its problem goes away, and the doctor's [23 checks](Node-doctor#the-checks), among them CPU steal, connection tracking and the agent's open files.
 
 ### Updates
 
 - [What's new](Updates#whats-new): the release notes between your version and the available one, in the interface language.
 - [Signed node agent updates](Updates), one node at a time, now or on a schedule, with a health gate and automatic rollback.
-- [System updates of the servers](Updates#server-operating-system): security updates and a reboot of one node from the panel, which waits for the node to come back and checks its kernel and profiles before it says done, while the node refuses a reboot that is not safe and says why (v0.1.86); or one run for the whole fleet (v0.1.88): the quietest node goes first as a canary, the rest follow one at a time or in batches, a node that says "try later" is retried, and a real failure stops the run with the choices Retry, Skip and continue, Close. Ordinary packages can be installed as well as security updates.
+- [System updates of the servers](Server-operating-system#server-operating-system): security updates and a reboot of one node from the panel, which waits for the node to come back and checks its kernel and profiles before it says done, while the node refuses a reboot that is not safe and says why (v0.1.86); or one run for the whole fleet (v0.1.88): the quietest node goes first as a canary, the rest follow one at a time or in batches, a node that says "try later" is retried, and a real failure stops the run with the choices Retry, Skip and continue, Close. Ordinary packages can be installed as well as security updates.
 - Panel self-update from signed GitHub releases, with a rollback when the new panel does not stay up.
-- [Release channels](Updates#release-channels) (stable, testing, development) for the panel and its nodes, and a backup offered before the panel updates itself.
+- [Release channels](Channels-and-old-agents#release-channels) (stable, testing, development) for the panel and its nodes, and a backup offered before the panel updates itself.
 - [A one-line panel install](Install-the-panel#one-line-install) that verifies the release signature.
 - [Reproducible releases](Releases-and-signing) signed offline from the tag.
-- [A download window for slow links](Updates#one-nodes-update), 30 minutes by default, and each node's download progress in the rollout.
+- [A download window for slow links](Updating-nodes#one-nodes-update), 30 minutes by default, and each node's download progress in the rollout.
 
 ### Integrations
 
@@ -127,11 +127,11 @@ REALITY since v0.1.34, the node's own site as the target since v0.1.35, TLS and 
 
 ### Devices by device ID in production
 
-Existing panels run in **Only count**, so you see who is over the limit before you switch to **Limit**. See [How to move from Only count to Limit](Subscriptions#how-to-move-from-only-count-to-limit).
+Existing panels run in **Only count**, so you see who is over the limit before you switch to **Limit**. See [How to move from Only count to Limit](What-the-apps-receive#how-to-move-from-only-count-to-limit).
 
 ### Xray JSON and sing-box JSON in production
 
-No rule hands out Xray JSON by default: add one for the apps you want, or try an app first with `?format=xray-json` on its link. See [Who gets what](Subscriptions#who-gets-what).
+No rule hands out Xray JSON by default: add one for the apps you want, or try an app first with `?format=xray-json` on its link. See [Who gets what](The-link-and-formats#who-gets-what).
 
 ### A decoy site on every node
 
@@ -147,7 +147,7 @@ New in v0.1.65. The panel checks a relay from outside the country, so a freeze t
 
 ### IPv6 entry in production
 
-New in v0.1.66, with its card in the admin since v0.1.67. Only on a node whose IPv6 works at the hoster. Whether people inside a country actually get through over it shows first in kl!ck reports. See [IPv6 entry](Nodes#ipv6-entry).
+New in v0.1.66, with its card in the admin since v0.1.67. Only on a node whose IPv6 works at the hoster. Whether people inside a country actually get through over it shows first in kl!ck reports. See [IPv6 entry](Ways-in#ipv6-entry).
 
 ### Ads blocked on the device in production
 
@@ -155,7 +155,7 @@ New in v0.1.67. Happ takes the list from its own geo files, by default Loyalsold
 
 ### The security updates fix in production
 
-New in v0.1.67. It installs a package on the server: try it on one node first and read the doctor's result there before you run it on the others. See [Fixes](Health#fixes).
+New in v0.1.67. It installs a package on the server: try it on one node first and read the doctor's result there before you run it on the others. See [Fixes](Node-doctor#fixes).
 
 ### Nodes per group in production
 
@@ -187,7 +187,7 @@ The next items in the queue.
 
 ### Update from another node
 
-A node with a poor link to the panel gets the update file from a neighbouring node of the fleet that already has it. For now there is one fallback source, GitHub. See [Download sources](Updates#download-sources).
+A node with a poor link to the panel gets the update file from a neighbouring node of the fleet that already has it. For now there is one fallback source, GitHub. See [Download sources](Trust-and-the-bundle#download-sources).
 
 ### Which operator a connection comes from
 
@@ -195,7 +195,7 @@ The network (ASN) of each connection, counted per hour, never the address: an ag
 
 ### A new IPv6 address in one click
 
-The IPv6 entry and the reachability checks over IPv6 are in the releases since v0.1.65. The node agent already keeps an extra address on the server's uplink; the panel's half is missing: replacing the entry's address with a new one from the server's own /64 in one click. See [IPv6 entry](Nodes#ipv6-entry).
+The IPv6 entry and the reachability checks over IPv6 are in the releases since v0.1.65. The node agent already keeps an extra address on the server's uplink; the panel's half is missing: replacing the entry's address with a new one from the server's own /64 in one click. See [IPv6 entry](Ways-in#ipv6-entry).
 
 ### One entry, several exits
 
@@ -285,7 +285,7 @@ The API, API tokens and MCP tools without breaking changes within 1.x. See [API]
 - A device ID is what the app reports. Blocking refuses that ID; an app that reports another ID is a new device and takes a free place. To cut off a link that was passed on, issue a new link as well.
 - **Speed per person** is per node, so a person on two nodes at once can get up to twice the limit. Node agents before v0.1.39 hold each device to the smaller of the two limits.
 - In the Cloudflare edition the digest of what was sent to a node must fit one D1 row (2 MB), about 38,000 credentials per node. See [the limits of this edition](Install-the-Cloudflare-edition#not-available-in-this-edition-yet).
-- sing-box JSON has no XHTTP and cannot pin a self-signed Hysteria2 certificate; Gecko and AmneziaWG go out only in Mihomo YAML. A server a format cannot carry is left out of that format. See [What works where](Subscriptions#what-works-where).
+- sing-box JSON has no XHTTP and cannot pin a self-signed Hysteria2 certificate; Gecko and AmneziaWG go out only in Mihomo YAML. A server a format cannot carry is left out of that format. See [What works where](The-link-and-formats#what-works-where).
 - The country check looks from a few probes, not from every network, and the block lists cover Russia only. `listed` means the address is in a registry, not that its traffic is cut.
 - Some defaults are country-specific (Yandex DNS for Russia, AliDNS and DNSPod for China, the doctor's control domains, split-DNS presets); all of them are settings.
 - The assistant sends the conversation, its instructions, your notes and what its tools read to the cloud provider you connect, so that provider's data policy applies. Prices you enter are estimates, and the monthly budget is measured from them. See [Providers and where your data goes](Assistant#providers-and-where-your-data-goes).

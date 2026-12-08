@@ -108,7 +108,7 @@
 2. 等到没有节点再使用面板自己的地址。
 3. 创建一份[加密备份](面板加密备份)。
 4. 在家中用 `mistgate backup restore` 将其恢复到新的数据目录（[在新面板上恢复](面板加密备份#在新面板上恢复)）。
-5. 使用 [`mistgate admin-address`](命令行#mistgate-admin-address) 把管理页面移到本地监听地址，然后启动面板：
+5. 使用 [`mistgate admin-address`](面板命令#mistgate-admin-address) 把管理页面移到本地监听地址，然后启动面板：
 
    ```sh
    mistgate admin-address --admin-listen 127.0.0.1:8081 --data-dir NEW-DIR
@@ -127,7 +127,7 @@ mistgate-node set-panel --link-url wss://sub.example.com/<secret-prefix>/
 systemctl restart mistgate-node
 ```
 
-agent 会轮流尝试新地址和当前地址，并在经由新地址的会话成功后保留新地址（[CLI](命令行#mistgate-node-set-panel)）。
+agent 会轮流尝试新地址和当前地址，并在经由新地址的会话成功后保留新地址（[CLI](节点-Agent-命令#mistgate-node-set-panel)）。
 
 ## 只能通过链接连到面板的 agent
 

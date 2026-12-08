@@ -53,6 +53,11 @@ Mistgate is a self-hosted panel for your own VPN fleet: one binary for the panel
 **Nodes and profiles**
 
 - [Nodes](Nodes): the node page, its status and what the agent does on the host.
+  - [List and bulk actions](List-and-bulk-actions): the columns and filters of the list, who gets a node, actions on several nodes at once, the Load view.
+  - [A node's page](A-node's-page): the header and banner, Overview, Profiles, Exit, History and Doctor.
+  - [Ways in](Ways-in): how people reach a node, the port check, the IPv6 entry.
+  - [Server and measuring](Server-and-measuring): the node's fields, measuring the capacity and the channel, retiring a node.
+  - [Agent version and drift](Agent-version-and-drift): an outdated agent, capabilities, state drift, the clock.
 - [Profiles](Profiles): what a profile is and how it becomes a server on a node.
 
 **Protocols**
@@ -71,6 +76,9 @@ Mistgate is a self-hosted panel for your own VPN fleet: one binary for the panel
 
 - [Users and groups](Users-and-groups): users, groups, devices, traffic limits and terms.
 - [Subscriptions](Subscriptions): one link per person and which format each app gets.
+  - [The link and formats](The-link-and-formats): the link, the six formats, which profile works where, the rules by User-Agent, the protection of links.
+  - [What the apps receive](What-the-apps-receive): headers, server names, the device limit, app versions, what a refused device sees.
+  - [Templates and headers](Templates-and-headers): your own response headers, Mihomo templates, routing for Happ and INCY.
 - [Client apps](Client-apps): which app on which platform, what each receives, one-tap add links, kl!ck, and setting the apps up in the admin and through MCP.
 - [User page](User-page): the person's own page with instructions, a QR code and traffic.
 - [Notifications to people](Notifications-to-people): the people's Telegram bot, the kinds of notice and their modes, drafts the owner approves, incidents when access is down, and the settings.
@@ -91,6 +99,9 @@ Mistgate is a self-hosted panel for your own VPN fleet: one binary for the panel
 **Monitoring**
 
 - [Health](Health): client-eye checks, the node doctor and alerts.
+  - [Client-eye checks](Client-eye-checks): how the panel tests every profile as a real client: the matrix, the numbers, MTProto and the UDP notice.
+  - [Node doctor](Node-doctor): the 23 checks of the host, the ten one-click fixes and accepting a warning.
+  - [Alerts](Alerts): how alerts open and close, their kinds, badges, buttons and muting.
 - [Reachability](Reachability): whether the nodes open from inside a country: Globalping, the block lists, the TSPU probe, each node's week and the alert.
 - [Own probes](Own-probes): a router or a server of yours inside a country checks the nodes from its own network; Keenetic, install, update, remove, what it does and what the provider sees.
 - [Telegram alerts](Telegram-alerts): the bot, linking your chat, what is sent and to whom, and the panel watcher.
@@ -99,6 +110,11 @@ Mistgate is a self-hosted panel for your own VPN fleet: one binary for the panel
 **Updates**
 
 - [Updates](Updates): node self-update, updating a node now or on a schedule, rollbacks, and updating the panel.
+  - [Trust and the bundle](Trust-and-the-bundle): the release key, the signed manifests, where the node bundle comes from and the download sources.
+  - [Updating nodes](Updating-nodes): a rollout with a canary, one node now or later, the safety net, pause, cancel and rollback.
+  - [Updating the panel](Updating-the-panel): the Update panel button, the backup, the self-return, a non-root service and manual updates.
+  - [Channels and old agents](Channels-and-old-agents): Stable, Testing and Development, and the agents that are updated by hand once.
+  - [Server operating system](Server-operating-system): kernels, security updates and reboots of the servers from the panel, and the job codes.
 - [Releases and signing](Releases-and-signing): the release key, reproducible builds, signing and publishing, a bundle of your own.
 
 **Protection**
@@ -119,12 +135,17 @@ Mistgate is a self-hosted panel for your own VPN fleet: one binary for the panel
 **Commands and settings**
 
 - [CLI](Command-line): every `mistgate` and `mistgate-node` command and flag.
+  - [Panel commands](Panel-commands): the commands of `mistgate`: serve, setup, backup, auth, admin-address, mcp, release, edge and version.
+  - [Node agent commands](Node-agent-commands): the commands of `mistgate-node` with their flags and environment variables.
 - [Configuration](Configuration): every `serve` and `setup` flag, every `MISTGATE_*` environment variable, and the data directory layout.
 
 **Automation**
 
 - [API](Admin-API): the Connect API, API tokens and their profiles.
 - [MCP](MCP-server): the MCP server, the stdio proxy, the tools, plan / apply and approvals.
+  - [Read tools](Read-tools): the tools that change nothing, what each returns and which profile sees it.
+  - [Change tools](Change-tools): the plan and apply pairs, the arguments of each tool and where the owner is needed.
+  - [Plan and apply](Plan-and-apply): how plan, then apply works and which changes wait for the owner.
 
 **How it works**
 
@@ -135,6 +156,8 @@ Mistgate is a self-hosted panel for your own VPN fleet: one binary for the panel
 
 - [Comparison with other panels](Comparison-with-other-panels): Mistgate next to 3x-ui, Marzban, PasarGuard, Remnawave, Hiddify Manager and s-ui, with sources.
 - [Benchmarks](Benchmarks): memory, CPU, start time and load of Mistgate next to 3x-ui, Remnawave and PasarGuard on the same small server, with the method and the limits.
+  - [Results](Results): what changed since October, the tables for one panel and for one server with Hysteria2.
+  - [Method and profiling](Method-and-profiling): the profiling of Mistgate, the method of the measurements and the engine benchmark suite.
 
 ---
 
