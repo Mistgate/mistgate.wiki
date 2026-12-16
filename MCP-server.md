@@ -17,6 +17,7 @@ The HTTP endpoint below is available in the VPS edition. The Edge edition does n
 - [Read tools](Read-tools): the tools that change nothing: what each returns and which profile sees it
 - [Change tools](Change-tools): the plan and apply pairs: the arguments of each tool and where the owner is needed
 - [Plan and apply](Plan-and-apply): how the plan, then apply scheme works and which changes wait for the owner
+- [Node check tools](Node-check-tools): the tools that read the node checks and the integrations status
 
 *Endpoint*
 
