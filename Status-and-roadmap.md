@@ -203,7 +203,7 @@ The IPv6 entry and the reachability checks over IPv6 are in the releases since v
 
 ### One entry, several exits
 
-Today a relay forwards to one exit server, and the app chooses between whole paths (direct, or through each relay) with the Auto group. Several relays from one entry to different exits already work this way, each on its own port of the entry. Next, the entry's page creates them in one step: pick the exits, and the app's Auto group keeps choosing the fastest path, also when the panel is offline. The panel does not switch the exit of a relay itself: a path through a relay carries the keys of its exit, so apps would lose the path until their next subscription update. See [Relays](Relays-through-an-entry-node). Requested in [#47](https://github.com/Mistgate/mistgate/issues/47).
+Today a relay forwards to one exit server, and the app chooses between whole paths (direct, or through each relay) with the Auto group. Several relays from one entry to different exits already work this way, each on its own port of the entry. Done in the code, in the next release: the entry's page creates them in one step (**Carry more nodes…**): pick the exits, and the app's Auto group keeps choosing the fastest path, also when the panel is offline. The panel does not switch the exit of a relay itself: a path through a relay carries the keys of its exit, so apps would lose the path until their next subscription update. See [Relays](Relays-through-an-entry-node). Requested in [#47](https://github.com/Mistgate/mistgate/issues/47).
 
 ### Where your people are
 
