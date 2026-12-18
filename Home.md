@@ -45,7 +45,7 @@ Website: [mistgate.app](https://mistgate.app) · Repository: [Mistgate/mistgate]
 - [DNS tunnel](DNS-tunnel): The DNS tunnel profile: an emergency channel for networks where only DNS gets out, such as a mobile network in allow-list mode. What it is and is not, what it needs (a domain of its own, port 53), the two records to add at the registrar, the check, the settings, who receives it, and what is not built yet.
 - [AmneziaWG](AmneziaWG): AmneziaWG 3.1 and 2.0 profiles, their parameters and mimicry looks, the userspace and kernel backends of a node, and the per-device keys people import into AmneziaVPN.
 - [WARP](WARP): How to send a profile's traffic out through Cloudflare WARP, how to get an account for a node, what fail-closed means, and how to read and fix the WARP link.
-- [Relays through an entry node](Relays-through-an-entry-node): When a relay helps people whose network blocks a node abroad, what it does not solve, what the entry node can see, how to add and check one, the second server it adds to subscriptions, and its limits.
+- [Relays through an entry node](Relays-through-an-entry-node): When a relay helps people whose network blocks a node abroad, what it does not solve, what the entry node can see, how to add and check one, one entry carrying several exits, the second server it adds to subscriptions, and its limits.
 - [Users and groups](Users-and-groups): How to create and manage users (limits, term, traffic, devices, access), what a group gives, and how to move people between groups.
 - [Subscriptions](Subscriptions): One link per person for every app: which format each app gets and how the panel decides, how servers are named, what the apps show, and the settings of the subscription.
 - [The link and formats](The-link-and-formats): What the link looks like, which formats the answer comes in and by what rules the panel picks the format for an app.
@@ -137,7 +137,7 @@ Website: [mistgate.app](https://mistgate.app) · Repository: [Mistgate/mistgate]
 - [DNS-туннель](DNS-туннель): Профиль DNS-туннеля: аварийный канал для сетей, где наружу выходит только DNS, например мобильной сети в режиме белого списка. Что это и чем он не является, что ему нужно (свой домен, порт 53), две записи у регистратора, их проверка, настройки, кто его получает и что ещё не сделано.
 - [AmneziaWG](AmneziaWG-%28RU%29): Профили AmneziaWG 3.1 и 2.0, их параметры и виды маскировки, бэкенды ноды (userspace и модуль ядра) и ключи на каждое устройство, которые люди импортируют в AmneziaVPN.
 - [WARP](WARP-%28RU%29): Как выпустить трафик профиля через Cloudflare WARP, как получить аккаунт для ноды, что значит «закрыто при сбое» и как читать и чинить связь WARP.
-- [Ретрансляция через ноду входа](Ретрансляция-через-ноду-входа): Когда ретрансляция помогает тем, у кого сеть блокирует ноду за границей, чего она не решает, что видит нода входа, как добавить и проверить ретрансляцию, второй сервер в подписках и ограничения.
+- [Ретрансляция через ноду входа](Ретрансляция-через-ноду-входа): Когда ретрансляция помогает тем, у кого сеть блокирует ноду за границей, чего она не решает, что видит нода входа, как добавить и проверить ретрансляцию, один вход с несколькими выходами, второй сервер в подписках и ограничения.
 - [Пользователи и группы](Пользователи-и-группы): Как создавать пользователей и управлять ими (лимиты, срок, трафик, устройства, доступ), что даёт группа и как переводить людей между группами.
 - [Подписки](Подписки): Одна ссылка на человека для всех приложений: какой формат получает каждое приложение и как панель это решает, как называются серверы, что показывают приложения и какие у подписки настройки.
 - [Ссылка и форматы](Ссылка-и-форматы): Как выглядит ссылка, какие бывают форматы ответа и по каким правилам панель выбирает формат для приложения.
@@ -229,7 +229,7 @@ Website: [mistgate.app](https://mistgate.app) · Repository: [Mistgate/mistgate]
 - [DNS 隧道](DNS-隧道): DNS 隧道协议配置：给只有 DNS 能出网的网络（例如处于白名单模式的移动网络）准备的应急通道。它是什么、不是什么，需要什么（自己的域名、53 端口），要在注册商处添加的两条记录及其检查，各项设置，谁会收到它，以及尚未实现的部分。
 - [AmneziaWG](AmneziaWG-%28ZH%29): 了解 AmneziaWG 3.1 和 2.0 协议配置、参数和伪装样式、节点的用户态与内核后端，以及用户导入 AmneziaVPN 的设备密钥。
 - [WARP](WARP-%28ZH%29): 了解如何让协议配置的流量经 Cloudflare WARP 出口、如何为节点获取账户、「停止转发（不回退直连）」的含义，以及如何查看和修复 WARP 连接。
-- [经入口节点中转](经入口节点中转): 中转在什么情况下能帮到网络封锁了境外节点的用户、它解决不了什么、入口节点能看到什么、如何添加和检测中转、订阅里多出的第二个服务器，以及它的限制。
+- [经入口节点中转](经入口节点中转): 中转在什么情况下能帮到网络封锁了境外节点的用户、它解决不了什么、入口节点能看到什么、如何添加和检测中转、一个入口承载多个出口、订阅里多出的第二个服务器，以及它的限制。
 - [用户与分组](用户与分组): 如何创建和管理用户（配额、有效期、流量、设备和访问权限）、分组的作用，以及如何在分组间移动用户。
 - [订阅](订阅): 每位用户使用一个链接访问所有应用：每个应用会获取哪种格式、面板如何决定、服务器如何命名、应用会显示什么，以及订阅的各项设置。
 - [链接与格式](链接与格式): 链接的样子、响应有哪些格式，以及面板按什么规则为应用选择格式。
