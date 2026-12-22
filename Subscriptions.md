@@ -40,7 +40,6 @@ Every person has one subscription link. The same link gives a subscription app i
 | **Mihomo templates** | [Templates and headers](Templates-and-headers) |
 | **Routing** | [Templates and headers](Templates-and-headers) |
 | **User page** | [Below on this page](Subscriptions#the-user-page) |
-| **DNS** | [DNS](DNS) |
 
 *Where to go*
 
@@ -93,7 +92,7 @@ Rules are saved as soon as you add, move or remove one. On **Names & texts**, **
 
 ## Who can do what
 
-Every admin can read these settings, including the Mihomo templates, and try a User-Agent or a template preview. The owner and helpers change them, except the Mihomo templates and the routing profiles, which only the owner changes. The DNS tab is described in [DNS](DNS).
+Every admin can read these settings, including the Mihomo templates, and try a User-Agent or a template preview. The owner and helpers change them, except the Mihomo templates and the routing profiles, which only the owner changes. DNS presets have a menu section of their own: see [DNS](DNS).
 
 *Next*
 
@@ -101,7 +100,7 @@ Every admin can read these settings, including the Mihomo templates, and try a U
 
 - [User page](User-page): what a person sees at their link
 - [Client apps](Client-apps): which app on which platform
-- [DNS](DNS): the last tab of the section
+- [DNS](DNS): the presets the apps get with the subscription
 
 ---
 
