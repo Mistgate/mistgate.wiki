@@ -74,7 +74,7 @@ The Xray `Auto` config holds every server and sends traffic through a `leastPing
 
 ## What works where
 
-A server that a format cannot carry is left out of that format without a word, as Gecko is already left out of the link list. The person's page is built from the link list and does not change. The **Subscription formats** line on each profile says the same ([Profiles](Profiles#subscription-formats-of-a-profile)).
+A server that a format cannot carry is left out of that format without a word, as Gecko is already left out of the link list. The person's page is built from the link list and does not change. The **Apps** block in a profile's settings says the same ([Profiles](Profiles#subscription-formats-of-a-profile)).
 
 | Profile | Link list | Mihomo YAML | Xray JSON | sing-box JSON |
 |:--|:--|:--|:--|:--|
@@ -148,7 +148,7 @@ Turned back on, the apps get new keys at their next refresh. While it is off, **
 
 - [What the apps receive](What-the-apps-receive): headers, server names and the device limit
 - [Templates and headers](Templates-and-headers): your own Mihomo profile and your own headers
-- [Profiles](Profiles#subscription-formats-of-a-profile): the Subscription formats line of each profile
+- [Profiles](Profiles#subscription-formats-of-a-profile): where the panel shows it for each profile
 
 ---
 
