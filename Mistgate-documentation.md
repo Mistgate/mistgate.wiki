@@ -211,7 +211,7 @@ You know it works when a device appears in the user's **Devices** list, the pers
 
 - [Health](Health): client-eye checks, the node doctor and alerts.
   - [Client-eye checks](Client-eye-checks): how the panel tests every profile as a real client: the matrix, the numbers, MTProto and the UDP notice.
-  - [Node doctor](Node-doctor): the 23 checks of the host, the ten one-click fixes and accepting a warning.
+  - [Node doctor](Node-doctor): the 26 checks of the host, the eleven one-click fixes and accepting a warning.
   - [Alerts](Alerts): how alerts open and close, their kinds, badges, buttons and muting.
 - [Reachability](Reachability): whether the nodes open from inside a country: Globalping, the block lists, the TSPU probe, each node's week and the alert.
 - [Own probes](Own-probes): a router or a server of yours inside a country checks the nodes from its own network; Keenetic, install, update, remove, what it does and what the provider sees.

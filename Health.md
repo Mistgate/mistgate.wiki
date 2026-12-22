@@ -3,7 +3,7 @@
 [![Health: the folded alerts, the doctor's one-click fix and the check turning green](https://raw.githubusercontent.com/Mistgate/mistgate/main/docs/images/video/health-poster-en.webp)](https://mistgate.app/video/health-en.mp4)
 
 - [Client-eye checks](Client-eye-checks): The panel opens a tunnel to every profile on every node with a built-in client and asks two pages through it. Every 5 minutes, from the panel server.
-- [Node doctor](Node-doctor): The agent of each node runs 23 checks of its own host. They only read; any change is a separate confirmed step. 30 seconds after connecting, then every 10 minutes.
+- [Node doctor](Node-doctor): The agent of each node runs 26 checks of its own host. They only read; any change is a separate confirmed step. 30 seconds after connecting, then every 10 minutes.
 - [Alerts](Alerts): An alert is a function of the current state: it opens for a new condition and closes when the condition is gone. Evaluated every 10 seconds.
 
 *From the country*

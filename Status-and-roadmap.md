@@ -70,7 +70,7 @@ Everything below is in a release and in the docs. First what the current release
 - [Response time through an open tunnel and connect time apart from it](Client-eye-checks#what-the-numbers-mean), and a [notice when the panel's host loses UDP](Client-eye-checks#when-the-panels-server-loses-udp).
 - [Alerts](Alerts) in the admin and in Telegram.
 - The [panel watcher](Panel-watcher): a Cloudflare Worker checks the panel every minute and writes to Telegram when it does not answer.
-- [Closing an alert](Alerts#closing) until its problem goes away, and the doctor's [23 checks](Node-doctor#the-checks), among them CPU steal, connection tracking and the agent's open files.
+- [Closing an alert](Alerts#closing) until its problem goes away, and the doctor's [26 checks](Node-doctor#the-checks), among them CPU steal, connection tracking and the agent's open files.
 
 ### Updates
 

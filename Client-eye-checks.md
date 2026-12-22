@@ -175,7 +175,7 @@ A green cell means that, within the last few minutes, a client from the panel's 
 
 ## Next steps
 
-- [Node doctor](Node-doctor): 23 checks of the host and one-click fixes.
+- [Node doctor](Node-doctor): 26 checks of the host and one-click fixes.
 - [Alerts](Alerts): How they open, close and get muted.
 - [Troubleshooting](Troubleshooting): What to do when a check fails.
 
