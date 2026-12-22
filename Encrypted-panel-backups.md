@@ -1,6 +1,6 @@
 *Configure Cloudflare R2 backups, keep the recovery identity offline, and restore a panel into a fresh data directory.*
 
-![The Restore from a backup window: the file is checked, the summary compared with now, the restore, the panel is back](https://raw.githubusercontent.com/Mistgate/mistgate/main/docs/images/readme/backups-dark-en.webp)
+![The Restore from a backup window: the file is checked, the summary compared with now, the restore, the panel is back](https://raw.githubusercontent.com/Mistgate/mistgate/main/docs/images/readme/backups.webp)
 
 - **Off until configured.** Until the owner sets backups up, nothing is uploaded.
 - **Encrypted before sending.** The archive is encrypted with age: Cloudflare stores ciphertext, not the database contents.

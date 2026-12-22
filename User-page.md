@@ -4,7 +4,7 @@
 - **Who it is for.** You send people to it. They need no account and no admin.
 - **Where it is set.** The page's options and the apps it recommends are set on the **User page** tab of **Subscriptions**.
 
-![A person's card in the admin: traffic, the subscription link and the window with its QR code](https://raw.githubusercontent.com/Mistgate/mistgate/main/docs/images/readme/link-dark-en.webp)
+![A new person in the admin: their link and its QR code, then the page that opens from the link and Add a device](https://raw.githubusercontent.com/Mistgate/mistgate/main/docs/images/readme/link.webp)
 
 The user page is what a browser gets at a person's subscription link: a page made for that person, with their status, their traffic and simple steps to connect. It is the page you send people to; they do not need an account or the admin. Its options and the apps it recommends are set on the **User page** tab of **Subscriptions** (see [Subscriptions](Subscriptions)).
 

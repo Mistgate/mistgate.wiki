@@ -4,7 +4,7 @@
 - **Two pages through the tunnel.** The first proves the tunnel carries traffic, the second shows where it leaves for the internet.
 - **Three numbers.** Response, connection and time from scratch. All are measured on the panel server, not on the person's device.
 
-![The client-eye checks table: nodes against protocols with the delay through each tunnel, and a failing node opened to show why](https://raw.githubusercontent.com/Mistgate/mistgate/main/docs/images/readme/health-dark-en.webp)
+![The client-eye checks table: nodes against protocols with the delay through each tunnel, and a failing node opened to show why](https://raw.githubusercontent.com/Mistgate/mistgate/main/docs/images/readme/health.webp)
 
 *Device*
 

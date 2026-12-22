@@ -4,7 +4,7 @@
 - **The account belongs to a node.** A node has at most one WARP account, and every profile with the WARP exit on that node goes through it.
 - **Fail-closed.** A profile with the WARP exit never leaves directly: if WARP is not there, it carries no traffic.
 
-![The WARP card of a node: the tunnel is up and the egress check passes, then the tunnel goes down and the card offers a restart](https://raw.githubusercontent.com/Mistgate/mistgate/main/docs/images/readme/warp-dark-en.webp)
+![The WARP card of a node: the tunnel does not come up, Restart WARP, then it is up and the egress check passes](https://raw.githubusercontent.com/Mistgate/mistgate/main/docs/images/readme/warp.webp)
 
 By default a profile's traffic leaves a node from the node's own address. With WARP it leaves through Cloudflare's network instead: sites see a Cloudflare address, not your hoster's. A node has at most one WARP account, and every profile with the WARP exit on that node goes through it. Hysteria2, VLESS and AmneziaWG profiles can use it.
 

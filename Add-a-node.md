@@ -1,6 +1,6 @@
 *Choose between the SSH installation and the manual install, enroll a server with a one-time command, watch it come online, and remove it cleanly later.*
 
-![A New node window: the server's address, then the login, the checks and the install steps one after another until the node is connected](https://raw.githubusercontent.com/Mistgate/mistgate/main/docs/images/readme/addnode-dark-en.webp)
+![A New node window: the server's address, then the login, the checks and the install steps one after another until the node is connected](https://raw.githubusercontent.com/Mistgate/mistgate/main/docs/images/readme/addnode.webp)
 
 - **SSH when it can, the command when it cannot.** SSH is the usual path; the command suits a server the panel cannot reach over SSH, or when you want to run the commands yourself.
 - **An old panel shows the fields at once.** If the window opens directly on the name, country and address fields, the panel predates the SSH installation: update it first (see [panel updates](Updates)).
