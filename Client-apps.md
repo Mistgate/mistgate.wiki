@@ -1,10 +1,10 @@
 *Which app to recommend on each platform, what each one receives from the subscription, the one-tap add links and their fallbacks, and how to set the apps up in the admin and through MCP. kl!ck is the desktop app Mistgate recommends.*
 
-- **Ready-made apps.** Mistgate has no client of its own: people connect with existing apps, and the panel hands each app what it reads.
+- **Ready-made apps.** Mistgate has its own app, for Windows only so far; on other platforms people connect with existing apps, and the panel hands each app what it reads.
 - **One link.** One subscription link serves every app; the panel picks the format by the app's User-Agent.
 - **The list can be changed.** An app can be added, removed, reordered and marked as recommended.
 
-Mistgate has no client of its own. People connect with existing apps, and the panel hands each app what it reads. This page says which app fits which platform, what each one receives, how the one-tap **Add** button of the [user page](User-page) works, and how you set the apps up.
+Mistgate has its own app, for Windows only so far; a macOS version is in the works. On other platforms people connect with existing apps, and the panel hands each app what it reads. This page says which app fits which platform, what each one receives, how the one-tap **Add** button of the [user page](User-page) works, and how you set the apps up.
 
 *Platforms*
 
