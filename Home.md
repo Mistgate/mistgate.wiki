@@ -64,7 +64,7 @@ Website: [mistgate.app](https://mistgate.app) · Repository: [Mistgate/mistgate]
 
 - [Health](Health): The panel checks every profile as a real client, the agent of each node checks its own host, and alerts are built from both and from the state of the nodes.
 - [Client-eye checks](Client-eye-checks): For every profile on a node the panel opens a tunnel with a built-in client and asks two pages through it.
-- [Node doctor](Node-doctor): The agent of every node runs 26 checks of its own host. They only read; any change is a separate confirmed step.
+- [Node doctor](Node-doctor): The agent of every node runs 26 checks of its own host (25 in v0.2.3, without the node resolver). They only read; any change is a separate confirmed step.
 - [Alerts](Alerts): An alert is a function of the current state: it opens for a new condition and closes when the condition is gone.
 - [Reachability](Reachability): Whether the nodes open from inside a country, Russia by default; the Reachability section, its five sources (Globalping, the block lists, the TSPU probe, cheburcheck, bsbord), how they join into one verdict per node with its week, and the alert.
 - [Own probes](Own-probes): A router or a server you control inside a country checks your nodes from its own network; what a Keenetic needs, one-line install, check, update, remove and revoke, what the probe does and does not do on a router, and what its provider sees.
@@ -156,7 +156,7 @@ Website: [mistgate.app](https://mistgate.app) · Repository: [Mistgate/mistgate]
 
 - [Здоровье](Здоровье): Панель проверяет каждый профиль как приложение пользователя, а агент на каждой ноде проверяет собственный хост. Из этого и из состояния нод складываются алерты.
 - [Проверки глазами клиента](Проверки-глазами-клиента): Для каждого профиля на ноде панель поднимает туннель встроенным клиентом и через него запрашивает две страницы.
-- [Доктор ноды](Доктор-ноды): Агент каждой ноды прогоняет 26 проверок своего хоста. Они только читают, а любое изменение — отдельный подтверждаемый шаг.
+- [Доктор ноды](Доктор-ноды): Агент каждой ноды прогоняет 26 проверок своего хоста (в v0.2.3 — 25, без резолвера ноды). Они только читают, а любое изменение — отдельный подтверждаемый шаг.
 - [Алерты](Алерты): Алерт — функция текущего состояния: для нового условия он открывается, без условия закрывается.
 - [Доступность](Доступность): Открываются ли ноды изнутри страны, по умолчанию России; раздел «Доступность», пять его источников (Globalping, списки блокировок, ТСПУ-зонд, cheburcheck, bsbord), как они складываются в вердикт каждой ноды с её неделей, и алерт.
 - [Свои зонды](Свои-зонды): Роутер или сервер под вашим контролем внутри страны проверяет ваши ноды из своей сети; что нужно Keenetic, установка одной командой, проверка, обновление, удаление и отзыв, что зонд делает и чего не делает на роутере и что видит провайдер.
@@ -248,7 +248,7 @@ Website: [mistgate.app](https://mistgate.app) · Repository: [Mistgate/mistgate]
 
 - [运行状况](运行状况): 面板像客户端应用一样检查每个协议配置，每个节点上的 Agent 检查自身主机；告警根据这两类检测结果和节点状态生成。
 - [客户端视角检测](客户端视角检测): 面板为节点上的每个协议配置用内置客户端建立隧道，并通过隧道请求两个页面。
-- [节点诊断](节点诊断): 每个节点的 Agent 对自身主机运行 26 项检查。检查只读取内容，任何更改都是单独确认的步骤。
+- [节点诊断](节点诊断): 每个节点的 Agent 对自身主机运行 26 项检查（v0.2.3 为 25 项，不含节点解析器）。检查只读取内容，任何更改都是单独确认的步骤。
 - [告警](告警): 告警是当前状态的函数：出现新条件时打开，条件消失时关闭。
 - [可达性](可达性): 能否从某个国家境内（默认俄罗斯）访问节点；「可达性」部分、它的五个来源（Globalping、封锁名单、TSPU 探测、cheburcheck、bsbord）、它们如何并入每个节点的结论及其最近一周，以及告警。
 - [自有探测点](自有探测点): 在某国境内由你控制的路由器或服务器，从它自己的网络检查你的节点；Keenetic 需要什么、一行命令安装、检查、更新、删除和吊销，探测点在路由器上做什么和不做什么，以及它的网络服务商能看到什么。

@@ -204,6 +204,12 @@ The admin shows "Not available in the Cloudflare edition yet" in the places belo
 | Updating the panel | There is no self-update: update by running the command again (below). |
 | Own decoy site | A node cannot get the **Own site** decoy: this edition does not store uploaded bundles. |
 | TSPU probe | The [TSPU probe](Reachability#tspu-probe) of the country check does not run: a run takes minutes and the scheduled jobs of this edition have seconds. The card says it is unavailable. Globalping and the block lists work. |
+| Node checks | The **Checks** tab of a node and the fleet comparison do not work. |
+| [TrustTunnel](TrustTunnel), Mist and the [DNS tunnel](DNS-tunnel) | Profiles of these protocols are not available. |
+| System updates of servers | [System updates](Server-operating-system) from the panel do not work. |
+| Own probes | [Own probes](Own-probes) are not available. |
+| Sites nearby | **Find sites nearby** for a REALITY target does not work. |
+| Subscription host | A [subscription host](Panel-at-home-behind-NAT-%28subscription-host%29) (a panel at home behind NAT) cannot be set up. |
 
 ### Limits that matter for devices
 
